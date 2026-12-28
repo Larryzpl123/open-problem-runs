@@ -211,12 +211,12 @@ Computed directly with GMP (`fermat_digit_sum.py`). Values for n = 20 to 27 matc
 
 **Lemma.** For every finite 2-group G, 2^⌈d/2⌉ divides t.
 - By Frobenius–Schur, t is the sum of ν(χ)χ(1) over the irreducible complex characters χ, with ν(χ) in {1, 0, −1}.
-- The 2^d homomorphisms λ from G to {±1} act on these characters by χ ↦ λχ. The action preserves χ(1), and it preserves ν(χ) because λ(g^2) = 1.
-- Let χ(1) = 2^m and let the stabilizer of χ have order 2^j. If λχ = χ, then λ is a constituent of χ·conj(χ). Distinct λ are distinct constituents, so 2^j ≤ χ(1)^2 and m ≥ j/2.
-- The orbit of χ contributes ν(χ)·2^(d−j+m). Since j ≤ d, the exponent is at least d − j/2 ≥ d/2, hence at least ⌈d/2⌉.
+- G/G^2 is elementary abelian of rank d, so there are exactly 2^d homomorphisms λ from G to {±1}. They act on these characters by χ ↦ λχ. The action preserves χ(1), and it preserves ν(χ) because λ(g^2) = 1.
+- Let χ(1) = 2^m. The stabilizer of χ is a subgroup, so it has order 2^j for some j ≤ d. If λχ = χ, then ⟨χ·conj(χ), λ⟩ = ⟨χ, λχ⟩ = 1, so λ is a constituent of χ·conj(χ) with multiplicity 1. Comparing degrees gives 2^j ≤ χ(1)^2, so m ≥ j/2.
+- The characters split into orbits, and t is the sum of the orbit contributions. The orbit of χ has 2^(d−j) members and contributes ν(χ)·2^(d−j+m). The exponent is an integer and is at least d − j/2 ≥ d/2, so it is at least ⌈d/2⌉. Hence 2^⌈d/2⌉ divides every contribution, and so divides t.
 
 **Theorem.** If every involution of G is central, then d ≤ 2z.
-- The solutions of x^2 = 1 then form the subgroup Ω_1(Z(G)), which has order 2^z. So t = 2^z, and the lemma gives ⌈d/2⌉ ≤ z.
+- The solutions of x^2 = 1 then form the subgroup Ω_1(Z(G)). A finite abelian 2-group of rank z has exactly 2^z such elements, so t = 2^z, and the lemma gives ⌈d/2⌉ ≤ z.
 - The factor 2 cannot be lowered: for G = Q8^k, z = k and d = 2k.
 
 **Relation to the literature.** The result is not new in substance.
