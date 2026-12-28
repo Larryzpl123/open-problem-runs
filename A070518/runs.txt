@@ -1,0 +1,2 @@
+DONE primes_tested=455046764 pass_modp=227518935 candidates=0
+DONE primes_tested=676606787 pass_modp=222088102 candidates=0

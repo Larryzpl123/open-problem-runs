@@ -1,0 +1,4 @@
+FOUND z=0 (a=1)
+FOUND z=2 (a=3)
+FOUND z=23 (a=24)
+tested=18100028 found=3

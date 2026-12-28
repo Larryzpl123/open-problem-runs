@@ -1,0 +1,188 @@
+# open-problem-runs
+
+Computational experiments on open problems listed in [google-deepmind/formal-conjectures](https://github.com/google-deepmind/formal-conjectures), done for fun in December 2026.
+
+**How this was made.** All code, computations and write-ups in this repository were produced by Claude (Anthropic), working under the direction of Peilin Larry Zhong. Every claimed result was checked by at least two independent implementations or by an exact verification step, as described in each section. Mathematical errors are possible; issues are welcome.
+
+**What this is not.** Nothing here resolves an open problem. The results are extended verification ranges, two independent re-checks of results already claimed by others, and one small observation (A153330, Conjecture 3).
+
+## Summary
+
+| Problem | Result | Previously recorded |
+|---|---|---|
+| [A063880](#a063880) σ(n) = 2·usigma(n) | Only primitive term with powerful part ≤ 10^30 is 108 | < 10^18 (OEIS) |
+| [A108301](#a108301) digit sum of Fermat numbers | a(28) to a(32) computed, none prime | data to n = 27 (OEIS) |
+| [A116150](#a116150) Σ (3^j + (−2)^j) | Composite for all 432 ≤ n ≤ 30000 | last prime a(431); data to n = 1000 |
+| [A109227](#a109227) prime indicator string read in base 10 | Composite for all 122 ≤ n ≤ 3415 | a(2), a(121) prime; no range recorded |
+| [A153330](#a153330) Collatz step differences, Conjecture 3 | Follows from the bound cited for Conjecture 2 | Conjecture 2 cited as solved (PR #10156) |
+| [A195441](#a195441) a(n−1) = rad(n+1) | No 10th solution for n ≤ 10^11 | about 10^7 (Kellner) |
+| [A113609](#a113609) p^a − r^b = 2 | Only 25, 27 for p^a ≤ 10^27 | 10^6 (OEIS) |
+| [A109905](#a109905) no prime k(n−k)+1 | No new n for 10^9 < n ≤ 1.26·10^9 | 10^9 (OEIS) |
+| [A070518](#a070518) Φ_n(n) squarefree | No square factor found in the searched range | no search past n = 28341 recorded |
+| [MO 432432](#mathoverflow-432432) z^3 + 1 powerful | No new z with \|z\| ≤ 10^13 | \|z\| ≤ 2·10^7 (MO comments) |
+| [Erdős 686](#erdős-686) N = 4 and N = 25 | No representation in the searched range | k ≤ 4 excluded (PR #7915) |
+| [A391791](#a391791) two-basket coin game | a(23) to a(27) computed; conjecture holds | data to n = 22 (OEIS) |
+| [A399658](#a399658) visit-count walk | No vertex of deficit 4 for k ≤ 2·10^6 | n ≤ 10^5 (OEIS) |
+| [Disjoint Golomb rulers](#disjoint-golomb-rulers-conjecture-5) Conjecture 5 | Implies an open ruler-length hypothesis | verified for I ≤ 7 |
+
+Two results already claimed elsewhere were independently re-checked: [A251758](#re-checks) and [A092243](#re-checks).
+
+## A063880
+
+**Question.** Numbers n with σ(n) = 2·usigma(n). Conjectures: every term is ≡ 108 (mod 216), and 108 is the only primitive term.
+
+**Reduction.** σ(n)/usigma(n) is multiplicative and equals 1 on squarefree parts. So membership depends only on the powerful part P of n: it is required that ∏ σ(p^e)/(p^e + 1) = 2 over p^e ‖ P. Both conjectures are equivalent to: P = 108 is the only powerful solution.
+
+**Search 1, exhaustive by size (`search_bounded.c`).**
+- Depth-first search over powerful P ≤ 10^30. The ratio only increases as factors are added, so a branch is cut once it exceeds 2. A branch is also cut when no admissible extension within the remaining budget can reach 2.
+- Primes up to 2·10^8 are enumerated. Any larger prime q can multiply the ratio by less than 1 + 1/(q − 1). The program flags every node whose ratio is close enough to 2 for such a completion to matter.
+- At 10^30 the flagged nodes are 108 itself (ratio exactly 2, so any extra factor overshoots) and the pure powers 2^29 to 2^44. For 2^a the remaining budget allows a single large prime q with exponent 2. That would require 3q^2 − Mq + 3 = 0 with M = 2^(a+1) − 1. The discriminant M^2 − 36 is a square only if (M − k)(M + k) = 36, which has no solution with M a large odd number.
+- Floating point is used only as a filter. Every candidate is re-checked with exact fractions (`verify_exact.py`), which removed near misses such as 2^3·5^2·157^2·12211^2·34025581^2 (off from 2 by about 10^-15).
+- Scale: 3.5·10^10 nodes at 10^30.
+
+**Search 2, last prime unbounded (`search_last_prime.c`).** For every powerful prefix P0 ≤ 10^16, solve exactly for one further prime factor q^2 or q^3 of any size. The condition reduces to a quadratic in q whose discriminant must be a perfect square. Only 108 appears.
+
+```
+gcc -O3 -march=native A063880/search_bounded.c -o sb -lm && ./sb 28 | python3 A063880/verify_exact.py
+gcc -O3 -march=native A063880/search_last_prime.c -o sl -lm && ./sl 16
+```
+
+## A108301
+
+**Question.** Is the digit sum of the Fermat number 2^(2^n) + 1 prime for any n > 11?
+
+Computed directly with GMP (`fermat_digit_sum.py`). Values for n = 20 to 27 match OEIS.
+
+| n | digits | digit sum | factorization |
+|---|---|---|---|
+| 28 | 80,807,125 | 363,621,635 | 5·13·1811·3089 |
+| 29 | 161,614,249 | 727,264,094 | 2·23·83·239·797 |
+| 30 | 323,228,497 | 1,454,462,846 | 2·17·47·910177 |
+| 31 | 646,456,994 | 2,909,138,567 | 29·9137·10979 |
+| 32 | 1,292,913,987 | 5,818,129,073 | 31·6397·29339 |
+
+## A116150
+
+**Question.** a(n) = Σ_{j=1..n} (3^j + (−2)^j) is prime for n = 11, 17, 71, 91, 431. What is the next n?
+
+- Identity: 6·a(n) = 3^(n+2) + (−2)^(n+2) − 13, and a(n) ≡ n (mod 2).
+- `search.py` removes terms with a prime factor ≤ 47 and runs a base-2 Fermat test on the rest. A failed Fermat test proves compositeness.
+- Sanity check: for n ≤ 600 it finds exactly the five known primes.
+- **Result: a(n) is composite for every 432 ≤ n ≤ 30000.**
+- Heuristic note: divisibility of a(n) by small primes is strongly correlated across primes. The measured sieve survival rate is about 0.67 times that of a random integer (an independence assumption would wrongly give about 0.094). With this correction about 2.6 primes were expected in the range, so finding none is unlucky (probability about 7%), not anomalous.
+
+## A109227
+
+**Question.** a(n) is the 0/1 string of prime indicators for 1..p_n, read as a decimal number (so a(n) = a(n−1)·10^(p_n − p_{n−1}) + 1). a(2) and a(121) are prime. Are there more?
+
+- Terms with n ≡ 0 (mod 3) are divisible by 3 (the digit sum is n). Others are trial-divided by primes 7 to 10^5, then given a base-2 Fermat test.
+- Sanity check: n = 121 is recovered.
+- **Result: a(n) is composite for every 122 ≤ n ≤ 3415** (a(3415) has about 31,750 digits).
+
+## A153330
+
+**Sequence.** a(n) = s(n+1) − s(n), where s is the number of Collatz steps to reach 1. Conjecture 2 (Lu): 1, 6, 16 occur once and 3 occurs twice. Conjecture 3 (Lu): apart from 1, 3, 6, every |a(n)| has the form 5x + 8y with x, y ≥ 0.
+
+**Background.** PR #10156 on formal-conjectures cites Nikzad, Frinkle and Bagherzadeh (Hexagon 2611.00033) for Conjecture 2. The key input is a computer-assisted bound: writing d = a(n) and j for the difference in odd-step counts, 3/4 < 6^j/2^d < 4/3 for all n except 1, 2, 4, 5, 8.
+
+**Observation: Conjecture 3 follows from the same bound.**
+- Derivation: with E, O the even and odd step counts, 2^E/(3^O n) = ρ(n) = ∏ (1 + 1/(3x)) over the odd iterates x. Dividing the identities for n and n+1 gives 6^j/2^d = (n/(n+1))·ρ(n)/ρ(n+1).
+- `check_admissible.py` lists every d for which some integer j puts 6^j/2^d strictly inside (3/4, 4/3). Every admissible d has |d| of the form 5x + 8y.
+- The values of |d| ≤ 27 not of that form are 1, 2, 3, 4, 6, 7, 9, 11, 12, 14, 17, 19, 22, 27. Every integer ≥ 28 is of that form, since 27 is the Frobenius number of 5 and 8.
+- The only delicate case is d = 3, where j = 1 gives exactly 3/4, on the boundary. It is excluded by the strict inequality in the cited bound, which is the same fact needed for the "3 occurs twice" part of Conjecture 2.
+- The exceptional n = 1, 2, 4, 5, 8 give a(n) = 1, 6, 3, 3, 16, matching the exceptions in Conjecture 3.
+- **Caveat:** this inherits the computer-assisted part of the cited paper, which was not independently verified here.
+
+**Computation (`collatz_diff_search.c`).** For n < 10^10: no counterexample to Conjecture 2 or 3, and 6^j/2^d stays inside (3/4, 4/3) except at the five listed n.
+
+## A195441
+
+**Question (Kellner).** The n ≥ 1 with a(n−1) = rad(n+1) are exactly 3, 5, 8, 9, 11, 27, 29, 35, 59. Kellner proved the set is finite, but the proof is not effective.
+
+- Uses the Kellner–Sondow formula: a(n−1) is the product of the primes p ≤ (n+1)/(2 + ((n−1) mod 2)) whose base-p digit sum of n is at least p. `verify.py` checks this against the definition for small n.
+- `search.c` rules out n by exhibiting such a prime that does not divide n+1. Only 50 values of n survive the fast sieve, and each is then checked exactly.
+- **Result: no 10th solution for n ≤ 10^11** (`run_1e11.txt`).
+
+## A113609
+
+**Question.** Is there q ≥ 10^6 with q and q+2 both prime powers and neither prime? This is p^a − r^b = 2 with odd primes p, r and a, b ≥ 2, a case of Pillai's equation.
+
+- `search.c` enumerates every p^a with a ≥ 3 up to 10^27 and checks q ± 2. Two squares cannot differ by 2, so at least one exponent is ≥ 3.
+- `brute_check.py` checks all perfect powers up to 10^12 independently.
+- **Result: only (25, 27)** (`run_1e27.txt`).
+
+## A109905
+
+**Question.** a(n) is the largest prime of the form k(n−k)+1 with 1 ≤ k ≤ n/2, or 0 if there is none. Is there n with a(n) = 0 besides 1, 6, 30, 54?
+
+- `search.c` uses deterministic 64-bit Miller–Rabin. `verify.py` reproduces {1, 6, 30, 54} for n ≤ 20000 and spot-checks random n near 10^9.
+- **Result: no new n for 10^9 < n ≤ 1.26·10^9** (`run_tail.txt`; OEIS records none up to 10^9). The largest k ever needed to reach a prime in this range was 1440.
+
+## A070518
+
+**Question.** a(n) = Φ_n(n). Known: 283411^2 divides a(28341). What is the least n > 28341 with a(n) not squarefree?
+
+- For n > 1, a prime p divides Φ_n(n) only if ord_p(n) = n, which forces p = kn + 1. In that case v_p(Φ_n(n)) = v_p(n^n − 1), and k = 1 is impossible for n > 2. So a square factor needs a prime p = kn + 1 with k ≥ 2, ord_p(n) = n and n^n ≡ 1 (mod p^2). `xcheck.py` confirms this criterion against exact values for n ≤ 300.
+- `search.c` tests every pair with k^2·n ≤ 2·10^10. Equivalently, for every 28341 < n ≤ 5·10^9 it excludes square factors p^2 with p ≤ sqrt(2·10^10·n).
+- Control: for n ≤ 28341 it finds exactly n = 28341, p = 283411.
+- **Result: no square factor found in that range** (`runs.txt`, about 1.1·10^9 primes tested). This cannot settle the question by itself, since a larger prime square could divide a smaller term.
+
+## MathOverflow 432432
+
+**Question.** Is there an integer z other than −1, 0, 2, 23 with |z^3 + 1| powerful?
+
+- Write a = z + 1 and b = a^2 − 3a + 3, so z^3 + 1 = ab with gcd(a, b) dividing 3. `search.c` enumerates every a whose 3-free part is powerful, both signs, |a| ≤ 10^13. It trial-divides b by primes ≡ 1 (mod 3) up to b^(1/5); after that the cofactor must be 1, a square or a cube, so the test is exact.
+- `brute.c` independently factors all |z| ≤ 3·10^5 and finds exactly −1, 0, 2, 23.
+- **Result: no new z with |z| ≤ 10^13** (`run_1e13.txt`).
+
+## Erdős 686
+
+**Question (variants `four` and `twenty_five`).** Can 4 or 25 be written as ∏(m+i)/∏(n+i), i = 1..k, with k ≥ 2 and m ≥ n + k? PR #7915 excludes k ≤ 4 for both.
+
+- `search.c` solves for m with a floating-point filter and checks candidates exactly modulo two 64-bit primes. It recovers the known witnesses for 9 (k = 3, n = 11, m = 25) and 16 (k = 3, n = 4, m = 13).
+- A proven lower bound on n follows from m ≥ n + k.
+- **Result: no representation** for k = 5 to 12 with n ≤ 10^9, or for k = 13 to 2000 with n ≤ n_min + 10k^2 + 10^6 (`runs_N4.txt`, `runs_N25.txt`).
+
+## A391791
+
+**Question.** In the two-basket coin game, is coin ⌊(n+3)/2⌋ the optimal opening for n > 9?
+
+- Exact dynamic programming (`coin.cpp`): W(S, d) = max_c W(S − c, d + c) + max_c W(S − c, |d − c|), layered by |S|. `./coin test` checks a(1..22) against OEIS.
+- New values: a(23) = 884741548, a(24) = 1922512940, a(25) = 4164198462, a(26) = 8991285493, a(27) = 19359647588. In every case the conjectured opening is the unique best one (`p23.txt` to `p25.txt`, `n26_n27.txt`).
+- n = 28 needs about 33 GB of RAM and was not run.
+
+## A399658
+
+**Question.** For a walk whose jump sizes are visit counts, is a(n) ≥ n^2 − 5n?
+
+- `walk.cpp` computes a layered deficit structure that matches direct simulation for n ≤ 3000 (`./walk test`). The OEIS author's suggested route is a maximum deficit ≤ 3 at every vertex.
+- **Result: no vertex of deficit 4 for k ≤ 2·10^6**, plus powers of two to 2^26 and 4904 hand-picked dangerous k ≤ 8·10^6.
+- Note: the conjecture as formalized only needs the *average* deficit to be ≤ 3, which is much weaker. The largest average observed for k ≤ 20000 is about 2.19 (at k = 2^14).
+
+## Disjoint Golomb rulers, Conjecture 5
+
+**Question (Xu–Xiu–Fan–Liang).** For I ≥ 4, can [1, I(I+2)] be partitioned into I Golomb rulers with I+2 marks each?
+
+**Observation.**
+- Every ruler in such a partition has length ≤ I(I+2) − 1. With m = I + 2, Conjecture 5 therefore implies G(m) ≤ m^2 − 2m − 1 for all m ≥ 6, where G(m) is the optimal Golomb ruler length.
+- Even G(m) < m^2 for all m is open; it is "Hypothesis B" of [Rokicki and Dogon](https://cube20.org/golomb/indexp2.html).
+- Rokicki and Dogon report no known ruler of length < m^2 for m = 492,116 to 492,118. So whether Conjecture 5 holds at I ≈ 492,114 to 492,116 depends on their open hypotheses.
+
+**Small cases.**
+- `mirror_sat.py` imposes the mirror symmetry x ↦ N + 1 − x pairing the rulers. With it, SAT finds I = 6 in seconds.
+- Odd I cannot have a mirror-symmetric partition, because a Golomb ruler symmetric about its center has at most 2 marks.
+- I = 8 with mirror symmetry was still running after more than 9 hours without a result.
+
+## Re-checks
+
+Independent implementations confirming results that others already claimed on formal-conjectures:
+
+- **A251758** (PR #8297 and others). 35336848261 = 11·13·17·19·23·29·31·37 is the least x ≥ 2 with ⌊x^2/s(x)⌋ = 8.
+  - Proof idea: T(n) = s/n^2 = Σ 1/(d_i d_{i+1}) over consecutive divisors, and a(n) = 8 iff 1/9 < T ≤ 1/8.
+  - T > 1/p for composite n with smallest prime p, so p ≥ 11. A telescoping tail bound then gives a pruned exhaustive search.
+  - `search_general_K.c` agrees with `brute.c` for many K up to 10^6.
+- **A092243** (PRs #8403, #8626). The prime-gap tug-of-war score first becomes positive again after n = 250000 at n = 261150 (a(250000) = −139, a(261150) = 1), confirmed by three implementations.
+
+## License
+
+MIT, see [LICENSE](LICENSE).

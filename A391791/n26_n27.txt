@@ -1,0 +1,6 @@
+n=26  a(n)=8991285493  conjectured best opening 14
+  best opening 14: 8991285493, runner-up 15: 8991126275
+  conjecture holds (unique best opening)
+n=27  a(n)=19359647588  conjectured best opening 15
+  best opening 15: 19359647588, runner-up 14: 19357275683
+  conjecture holds (unique best opening)
