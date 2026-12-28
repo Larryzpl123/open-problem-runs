@@ -26,6 +26,7 @@ Computational experiments on open problems listed in [google-deepmind/formal-con
 | [A391791](#a391791) two-basket coin game | a(23) to a(27) computed; conjecture holds | data to n = 22 (OEIS) |
 | [A399658](#a399658) visit-count walk | No vertex of deficit 4 for k ≤ 2·10^6 | n ≤ 10^5 (OEIS) |
 | [Disjoint Golomb rulers](#disjoint-golomb-rulers-conjecture-5) Conjecture 5 | Implies an open ruler-length hypothesis | verified for I ≤ 7 |
+| [Kourovka 16.14](#kourovka-1614) rank of G/G^2 vs. rank of Z(G) for 2-groups | No counterexample of order ≤ 256 | no range recorded |
 
 Two results already claimed elsewhere were independently re-checked: [A251758](#re-checks) and [A092243](#re-checks).
 
@@ -201,6 +202,30 @@ Computed directly with GMP (`fermat_digit_sum.py`). Values for n = 20 to 27 matc
 - `mirror_sat.py` imposes the mirror symmetry x ↦ N + 1 − x pairing the rulers. With it, SAT finds I = 6 in seconds.
 - Odd I cannot have a mirror-symmetric partition, because a Golomb ruler symmetric about its center has at most 2 marks.
 - I = 8 with mirror symmetry was still running after more than 9 hours without a result.
+
+## Kourovka 16.14
+
+**Question (Berkovich).** Let G be a finite 2-group in which every involution is central. Is the rank of G/G^2 at most twice the rank of Z(G)?
+
+- All 58,760 groups of order 2 to 256 in GAP's SmallGroups library were checked. 5,226 of them satisfy the hypothesis.
+- Method 1 (`structural.g`) uses GAP's own algorithms for conjugacy classes, centre and rank.
+- Method 2 (`export.g`, `table_check.c`) takes only a presentation from GAP. It builds the full multiplication table in C, verifies the group axioms, and evaluates both sides element by element.
+- The two methods agree on every group. Both rely on the SmallGroups library being complete.
+- **Result: no counterexample of order ≤ 256** (`summary.txt`).
+- The factor 2 cannot be lowered: Q8 has rank 2 for G/G^2 and a centre of rank 1. Equality holds for 38 groups in the range.
+- The hypothesis matters: 3,583 of the groups that fail it have rank G/G^2 larger than 2·rank Z(G).
+
+```
+cd Kourovka-16.14
+for x in 2:1 4:2 8:5 16:14 32:51 64:267 128:2328 256:56092; do
+  args="ORD:=${x%:*}; A:=1; B:=${x#*:};"
+  gap -q -A --nointeract -c "$args OUT:=\"/tmp/s_${x%:*}.txt\";" structural.g
+  gap -q -A --nointeract -c "$args OUT:=\"/tmp/p_${x%:*}.txt\";" export.g
+done
+cat /tmp/s_*.txt > /tmp/all_s.txt
+gcc -O3 table_check.c && cat /tmp/p_*.txt | ./a.out > /tmp/all_t.txt
+python3 summary.py /tmp/all_s.txt /tmp/all_t.txt
+```
 
 ## Re-checks
 

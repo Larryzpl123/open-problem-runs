@@ -1,0 +1,14 @@
+groups 58760 disagreements between methods 0
+order  groups  hypothesis  counterexamples  d=2z
+    2       1           1                0     0
+    4       2           2                0     0
+    8       5           4                0     1
+   16      14           8                0     1
+   32      51          20                0     1
+   64     267          69                0     4
+  128    2328         353                0     8
+  256   56092        4769                0    23
+total satisfying hypothesis 5226 counterexamples 0
+(z, d): count {(1, 1): 8, (1, 2): 6, (2, 2): 90, (2, 3): 147, (2, 4): 32, (3, 2): 46, (3, 3): 743, (3, 4): 1834, (3, 5): 542, (4, 2): 1, (4, 3): 109, (4, 4): 1492, (4, 5): 117, (4, 6): 3, (5, 3): 3, (5, 4): 13, (5, 5): 25, (5, 6): 5, (6, 5): 1, (6, 6): 5, (6, 7): 1, (7, 7): 2, (8, 8): 1}
+control: groups with d > 2z when the hypothesis is dropped: 3583
+equality, orders <= 64: {8: [4], 16: [9], 32: [20], 64: [54, 238, 239, 245]}
