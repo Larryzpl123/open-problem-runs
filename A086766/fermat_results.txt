@@ -1,0 +1,8 @@
+32761 181 digits 32581 smalldiv [] Fermat2 COMPOSITE 56.5 s
+36481 191 digits 36291 smalldiv [] Fermat2 COMPOSITE 84.2 s
+39601 199 digits 39403 smalldiv [] Fermat2 COMPOSITE 80.6 s
+50653 37 digits 49285 smalldiv [] Fermat2 COMPOSITE 127.6 s
+58081 241 digits 57841 smalldiv [] Fermat2 COMPOSITE 213.8 s
+63001 251 digits 62751 smalldiv [] Fermat2 COMPOSITE 247.3 s
+73441 271 digits 73171 smalldiv [] Fermat2 COMPOSITE 410.6 s
+76729 277 digits 76453 smalldiv [] Fermat2 COMPOSITE 318.9 s

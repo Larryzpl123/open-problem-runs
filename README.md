@@ -4,7 +4,7 @@ Computational experiments on open problems listed in [google-deepmind/formal-con
 
 **How this was made.** All code, computations and write-ups in this repository were produced by Claude (Anthropic), working under the direction of Peilin Larry Zhong. Every claimed result was checked by at least two independent implementations or by an exact verification step, as described in each section. Mathematical errors are possible; issues are welcome.
 
-**What this is not.** Nothing here resolves an open problem. The results are extended verification ranges, two independent re-checks of results already claimed by others, and one small observation (A153330, Conjecture 3).
+**What this is not.** Nothing here resolves an open problem. The results are extended verification ranges, two independent re-checks of results already claimed by others, and two small observations (A153330 Conjecture 3, and a structure theorem for A086766).
 
 ## Summary
 
@@ -21,6 +21,8 @@ Computational experiments on open problems listed in [google-deepmind/formal-con
 | [A070518](#a070518) Φ_n(n) squarefree | No square factor found in the searched range | no search past n = 28341 recorded |
 | [MO 432432](#mathoverflow-432432) z^3 + 1 powerful | No new z with \|z\| ≤ 10^13 | \|z\| ≤ 2·10^7 (MO comments) |
 | [Erdős 686](#erdős-686) N = 4 and N = 25 | No representation in the searched range | k ≤ 4 excluded (PR #7915) |
+| [A086766](#a086766) repeated-concatenation primes | Structure theorem; no a(10^m) ≠ 0 for 2 ≤ m ≤ 555 | m ≤ 275 (OEIS) |
+| [A067599](#a067599) n equal to its own factorization string | No fixed point for 2 ≤ n ≤ 10^9 | n < 3·10^6 (OEIS) |
 | [A391791](#a391791) two-basket coin game | a(23) to a(27) computed; conjecture holds | data to n = 22 (OEIS) |
 | [A399658](#a399658) visit-count walk | No vertex of deficit 4 for k ≤ 2·10^6 | n ≤ 10^5 (OEIS) |
 | [Disjoint Golomb rulers](#disjoint-golomb-rulers-conjecture-5) Conjecture 5 | Implies an open ruler-length hypothesis | verified for I ≤ 7 |
@@ -142,6 +144,33 @@ Computed directly with GMP (`fermat_digit_sum.py`). Values for n = 20 to 27 matc
 - `search.c` solves for m with a floating-point filter and checks candidates exactly modulo two 64-bit primes. It recovers the known witnesses for 9 (k = 3, n = 11, m = 25) and 16 (k = 3, n = 4, m = 13).
 - A proven lower bound on n follows from m ≥ n + k.
 - **Result: no representation** for k = 5 to 12 with n ≤ 10^9, or for k = 13 to 2000 with n ≤ n_min + 10k^2 + 10^6 (`runs_N4.txt`, `runs_N25.txt`).
+
+## A086766
+
+**Question.** a(n) is the least r > 0 such that n written r times in a row, followed by the digit 1, is prime (0 if none). Conjecture 1 asks for the least m > 1 with a(10^m) ≠ 0. Conjecture 3 asks for the least odd prime p with (10^(p^2) − 1)/(10^p − 1) = Φ_{p^2}(10) prime.
+
+**Structure theorem (proved).**
+- Let x = 10^(m+1). The candidate for r is (x^(r+1) − 1)/(x − 1).
+- If r + 1 = ab is composite, (x^a − 1)/(x − 1) is a proper factor, so r + 1 must be a prime q.
+- The candidate then equals the product of Φ_d(10) over the divisors d of (m+1)q that do not divide m+1. Each factor exceeds 1.
+- **Hence a(10^m) is either 0 or q − 1, and it is nonzero exactly when m + 1 = q^k (k ≥ 1) and Φ_{q^(k+1)}(10) is prime.** This contains Firoozbakht's earlier result that a(10^m) = r implies (r+1) | (m+1).
+- No covering set or algebraic factorization can rule these out wholesale: for p > 3 every prime factor of Φ_{p^j}(10) is ≡ 1 (mod p^j).
+
+**Computation.**
+- `a_check.py` reproduces the first 100 OEIS terms and checks the closed form.
+- `parse_kamada.py` reads Makoto Kamada's table of Φ_n(10) for n ≤ 300000 ([stdkmd.net](https://stdkmd.net/), file Phin10.txt). Among prime powers q^j ≤ 300000 with j ≥ 2, every Φ_{q^j}(10) is composite except j = 2, q = 2.
+- Of these, 124 have a known factor in the table and 30 are composite only by a failed primality test. 14 of the 30 were re-confirmed here with an independent base-2 Fermat test (`fermat_check.py`, `fermat_results.txt`); the remaining 16 rely on Kamada's results.
+- **Result:** no m in [2, 555] has a(10^m) ≠ 0, and no odd prime p ≤ 547 makes Φ_{p^2}(10) prime. The first open case for both is p = 557 (Φ_{557^2}(10), about 309,700 digits).
+
+## A067599
+
+**Question.** Write the prime factorization of n as p1 e1 p2 e2 … (primes increasing, exponents always written) and read it as a decimal number. Is any n ≥ 2 equal to its own encoding?
+
+- `brute.c` checks every n up to 10^9 and also prints a few known encodings as a self-test: none is a fixed point.
+- Search for large solutions, adapting Davis's method for Conway's variant: write n = m·p with p prime and larger than every prime of m. The condition becomes (m − 10)·p = enc(m)·10^(d+1) + 1, where d is the number of digits of p. So 10^(d+1) must lie in one residue class modulo m − 10 (a discrete logarithm condition), and the size constraint forces m to have large exponents so that enc(m) is short.
+- Pipeline: `cand.py` (size filter for m ≤ 10^8) → `dlog.py` (solvable residue classes) → `ptest.py` (probable-prime tests of the resulting p). `dfs2.py` and `ptest2.py` do the same for smooth m ≤ 10^20 built from primes 3 to 59.
+- **Result:** no fixed point for n ≤ 10^9, and no prime p in any candidate family searched (198 candidates up to 30,000 digits from m ≤ 10^8, and 21 from smooth m ≤ 10^20). The case where the largest prime has exponent ≥ 2 was not searched beyond the brute-force range.
+- Heuristically infinitely many fixed points are expected, but the first one is probably very large.
 
 ## A391791
 
