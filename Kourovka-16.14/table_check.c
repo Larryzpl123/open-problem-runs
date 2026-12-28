@@ -1,6 +1,7 @@
 /* Method 2: no group theory from GAP beyond the presentation itself.
    Builds the full multiplication table from the output of export.g, proves it is a
    group table, then evaluates both sides of the question element by element.
+   Also checks the lemma: 2^ceil(d/2) divides the number of x with x^2 = 1.
    gcc -O3 table_check.c && ./a.out < p.txt > t.txt
    Output has the same format as structural.g: order id hyp d z */
 #include <stdio.h>
@@ -45,14 +46,16 @@ int main(void){
     for(int k=0;k<n;k++) for(int x=0;x<N;x++){ int xg=M[x][1<<k];
       for(int y=0;y<N;y++) if(M[xg][y]!=M[x][M[1<<k][y]]){fprintf(stderr,"assoc %d %d\n",N,id);return 1;} }
     /* The question itself. */
-    int hyp=1, zinv=1; char S[256]={0}; int L[256], m=0;
+    int hyp=1, zinv=1, t=0; char S[256]={0}; int L[256], m=0;
     for(int x=0;x<N;x++){
+      t+=M[x][x]==0;
       int central=1; for(int y=0;y<N&&central;y++) central=M[x][y]==M[y][x];
       if(x&&M[x][x]==0){ if(central) zinv++; else hyp=0; }
     }
     /* G^2: closure of {1} under right multiplication by squares */
     S[0]=1; L[m++]=0;
     for(int i=0;i<m;i++) for(int x=0;x<N;x++){ int t=M[L[i]][M[x][x]]; if(!S[t]){S[t]=1;L[m++]=t;} }
+    if(t%(1<<(lg(N/m)+1)/2)){fprintf(stderr,"lemma fails %d %d\n",N,id);return 1;}
     printf("%d %d %d %d %d\n",N,id,hyp,lg(N/m),lg(zinv));  /* rank Z = log2 |Omega_1(Z)| */
   }
   return 0;

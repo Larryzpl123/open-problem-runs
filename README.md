@@ -4,7 +4,7 @@ Computational experiments on open problems listed in [google-deepmind/formal-con
 
 **How this was made.** All code, computations and write-ups in this repository were produced by Claude (Anthropic), working under the direction of Peilin Larry Zhong. Every claimed result was checked by at least two independent implementations or by an exact verification step, as described in each section. Mathematical errors are possible; issues are welcome.
 
-**What this is not.** Nothing here resolves an open problem. The results are extended verification ranges, two independent re-checks of results already claimed by others, and two small observations (A153330 Conjecture 3, and a structure theorem for A086766).
+**What this is not.** Nothing here is a major result. One listed problem, [Kourovka 16.14](#kourovka-1614), is answered with a short proof, but the answer already follows from published work. The rest are extended verification ranges, two independent re-checks of results already claimed by others, and two small observations (A153330 Conjecture 3, and a structure theorem for A086766).
 
 ## Summary
 
@@ -26,7 +26,7 @@ Computational experiments on open problems listed in [google-deepmind/formal-con
 | [A391791](#a391791) two-basket coin game | a(23) to a(27) computed; conjecture holds | data to n = 22 (OEIS) |
 | [A399658](#a399658) visit-count walk | No vertex of deficit 4 for k ≤ 2·10^6 | n ≤ 10^5 (OEIS) |
 | [Disjoint Golomb rulers](#disjoint-golomb-rulers-conjecture-5) Conjecture 5 | Implies an open ruler-length hypothesis | verified for I ≤ 7 |
-| [Kourovka 16.14](#kourovka-1614) rank of G/G^2 vs. rank of Z(G) for 2-groups | No counterexample of order ≤ 256 | no range recorded |
+| [Kourovka 16.14](#kourovka-1614) rank of G/G^2 vs. rank of Z(G) for 2-groups | Yes, short proof; also follows from published work | listed as open (Kourovka Notebook v52) |
 
 Two results already claimed elsewhere were independently re-checked: [A251758](#re-checks) and [A092243](#re-checks).
 
@@ -207,13 +207,27 @@ Computed directly with GMP (`fermat_digit_sum.py`). Values for n = 20 to 27 matc
 
 **Question (Berkovich).** Let G be a finite 2-group in which every involution is central. Is the rank of G/G^2 at most twice the rank of Z(G)?
 
-- All 58,760 groups of order 2 to 256 in GAP's SmallGroups library were checked. 5,226 of them satisfy the hypothesis.
-- Method 1 (`structural.g`) uses GAP's own algorithms for conjugacy classes, centre and rank.
-- Method 2 (`export.g`, `table_check.c`) takes only a presentation from GAP. It builds the full multiplication table in C, verifies the group axioms, and evaluates both sides element by element.
-- The two methods agree on every group. Both rely on the SmallGroups library being complete.
-- **Result: no counterexample of order ≤ 256** (`summary.txt`).
-- The factor 2 cannot be lowered: Q8 has rank 2 for G/G^2 and a centre of rank 1. Equality holds for 38 groups in the range.
-- The hypothesis matters: 3,583 of the groups that fail it have rank G/G^2 larger than 2·rank Z(G).
+**Answer: yes.** Write d for the rank of G/G^2, z for the rank of Z(G), and t for the number of x in G with x^2 = 1.
+
+**Lemma.** For every finite 2-group G, 2^⌈d/2⌉ divides t.
+- By Frobenius–Schur, t is the sum of ν(χ)χ(1) over the irreducible complex characters χ, with ν(χ) in {1, 0, −1}.
+- The 2^d homomorphisms λ from G to {±1} act on these characters by χ ↦ λχ. The action preserves χ(1), and it preserves ν(χ) because λ(g^2) = 1.
+- Let χ(1) = 2^m and let the stabilizer of χ have order 2^j. If λχ = χ, then λ is a constituent of χ·conj(χ). Distinct λ are distinct constituents, so 2^j ≤ χ(1)^2 and m ≥ j/2.
+- The orbit of χ contributes ν(χ)·2^(d−j+m). Since j ≤ d, the exponent is at least d − j/2 ≥ d/2, hence at least ⌈d/2⌉.
+
+**Theorem.** If every involution of G is central, then d ≤ 2z.
+- The solutions of x^2 = 1 then form the subgroup Ω_1(Z(G)), which has order 2^z. So t = 2^z, and the lemma gives ⌈d/2⌉ ≤ z.
+- The factor 2 cannot be lowered: for G = Q8^k, z = k and d = 2k.
+
+**Relation to the literature.** The result is not new in substance.
+- The proof of Theorem 1.3 in B. Sambale, *Exponent and p-rank of finite p-groups and applications*, Arch. Math. 103 (2014), 11–20, gives |C : Φ(C)| ≤ 2^(2r), where E is a maximal elementary abelian normal subgroup of rank r and C is its centralizer. It counts involutions and uses a theorem of MacWilliams (Theorem 37.1 in Berkovich, *Groups of Prime Power Order*, Vol. 1). See also [arXiv:2305.02037](https://arxiv.org/abs/2305.02037).
+- When every involution is central, E = Ω_1(G) and C = G, which is the statement asked.
+- The text of Theorem 37.1 was not consulted, so the proof above may coincide with the one there.
+- The proof has not yet been checked by a human mathematician.
+
+**Computer check.** All 58,760 groups of order 2 to 256 in GAP's SmallGroups library; 5,226 satisfy the hypothesis.
+- `structural.g` uses GAP's own algorithms. `export.g` and `table_check.c` take only a presentation from GAP, build the full multiplication table, verify the group axioms and evaluate everything element by element. The two agree on every group (`summary.txt`).
+- There is no counterexample to the theorem, and `table_check.c` also confirms the lemma for every group. Equality d = 2z holds for 38 groups.
 
 ```
 cd Kourovka-16.14
