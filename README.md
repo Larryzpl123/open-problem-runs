@@ -12,7 +12,7 @@ Computational experiments on open problems listed in [google-deepmind/formal-con
 |---|---|---|
 | [A063880](#a063880) σ(n) = 2·usigma(n) | Only primitive term with powerful part ≤ 10^30 is 108 | < 10^18 (OEIS) |
 | [A108301](#a108301) digit sum of Fermat numbers | a(28) to a(32) computed, none prime | data to n = 27 (OEIS) |
-| [A116150](#a116150) Σ (3^j + (−2)^j) | Composite for all 432 ≤ n ≤ 30000 | last prime a(431); data to n = 1000 |
+| [A116150](#a116150) Σ (3^j + (−2)^j) | Composite for all 432 ≤ n ≤ 60000 | last prime a(431); data to n = 1000 |
 | [A109227](#a109227) prime indicator string read in base 10 | Composite for all 122 ≤ n ≤ 3415 | a(2), a(121) prime; no range recorded |
 | [A153330](#a153330) Collatz step differences, Conjecture 3 | Follows from the bound cited for Conjecture 2 | Conjecture 2 cited as solved (PR #10156) |
 | [A195441](#a195441) a(n−1) = rad(n+1) | No 10th solution for n ≤ 10^11 | about 10^7 (Kellner) |
@@ -71,8 +71,8 @@ Computed directly with GMP (`fermat_digit_sum.py`). Values for n = 20 to 27 matc
 - Identity: 6·a(n) = 3^(n+2) + (−2)^(n+2) − 13, and a(n) ≡ n (mod 2).
 - `search.py` removes terms with a prime factor ≤ 47 and runs a base-2 Fermat test on the rest. A failed Fermat test proves compositeness.
 - Sanity check: for n ≤ 600 it finds exactly the five known primes.
-- **Result: a(n) is composite for every 432 ≤ n ≤ 30000.**
-- Heuristic note: divisibility of a(n) by small primes is strongly correlated across primes. The measured sieve survival rate is about 0.67 times that of a random integer (an independence assumption would wrongly give about 0.094). With this correction about 2.6 primes were expected in the range, so finding none is unlucky (probability about 7%), not anomalous.
+- **Result: a(n) is composite for every 432 ≤ n ≤ 60000.**
+- Heuristic note: divisibility of a(n) by small primes is strongly correlated across primes. The measured sieve survival rate is about 0.67 times that of a random integer (an independence assumption would wrongly give about 0.094). With this correction about 3.0 primes were expected in the range, so finding none is unlucky (probability about 5%), not anomalous.
 
 ## A109227
 
@@ -201,7 +201,7 @@ Computed directly with GMP (`fermat_digit_sum.py`). Values for n = 20 to 27 matc
 **Small cases.**
 - `mirror_sat.py` imposes the mirror symmetry x ↦ N + 1 − x pairing the rulers. With it, SAT finds I = 6 in seconds.
 - Odd I cannot have a mirror-symmetric partition, because a Golomb ruler symmetric about its center has at most 2 marks.
-- I = 8 with mirror symmetry was still running after more than 9 hours without a result.
+- I = 8 with mirror symmetry was still running after more than 16 hours without a result.
 
 ## Kourovka 16.14
 
