@@ -25,7 +25,7 @@ Computational experiments on open problems listed in [google-deepmind/formal-con
 | [A067599](#a067599) n equal to its own factorization string | No fixed point for 2 ≤ n ≤ 10^9 | n < 3·10^6 (OEIS) |
 | [A391791](#a391791) two-basket coin game | a(23) to a(27) computed; conjecture holds | data to n = 22 (OEIS) |
 | [A399658](#a399658) visit-count walk | No vertex of deficit 4 for k ≤ 2·10^6 | n ≤ 10^5 (OEIS) |
-| [Disjoint Golomb rulers](#disjoint-golomb-rulers-conjecture-5) Conjecture 5 | Implies an open ruler-length hypothesis | verified for I ≤ 7 |
+| [Disjoint Golomb rulers](#disjoint-golomb-rulers-conjecture-5) Conjecture 5 | Holds for I = 8; implies an open ruler-length hypothesis | verified for I ≤ 7 |
 | [Kourovka 16.14](#kourovka-1614) rank of G/G^2 vs. rank of Z(G) for 2-groups | Yes, short proof; also follows from published work | listed as open (Kourovka Notebook v52) |
 
 Two results already claimed elsewhere were independently re-checked: [A251758](#re-checks) and [A092243](#re-checks).
@@ -201,7 +201,11 @@ Computed directly with GMP (`fermat_digit_sum.py`). Values for n = 20 to 27 matc
 **Small cases.**
 - `mirror_sat.py` imposes the mirror symmetry x ↦ N + 1 − x pairing the rulers. With it, SAT finds I = 6 in seconds.
 - Odd I cannot have a mirror-symmetric partition, because a Golomb ruler symmetric about its center has at most 2 marks.
-- I = 8 with mirror symmetry was still running after more than 16 hours without a result.
+- **I = 8: a partition exists.** `python3 mirror_sat.py 8 0 kissat404` found one after about 25 hours (90,914 s). `verify_I8.py` checks it directly: the rulers partition [1, 80], each has 10 marks and distinct differences, and x ↦ 81 − x swaps the rulers in pairs.
+  - {1,8,11,33,37,38,49,51,57,72}, {9,24,30,32,43,44,48,70,73,80}
+  - {3,16,20,26,31,34,58,60,67,79}, {2,14,21,23,47,50,55,61,65,78}
+  - {4,10,12,36,41,52,53,56,66,75}, {6,15,25,28,29,40,45,69,71,77}
+  - {13,19,22,27,42,46,63,64,74,76}, {5,7,17,18,35,39,54,59,62,68}
 
 ## Kourovka 16.14
 
