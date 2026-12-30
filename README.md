@@ -27,7 +27,7 @@ Computational experiments on open problems listed in [google-deepmind/formal-con
 | [A399658](#a399658) visit-count walk | No vertex of deficit 4 for k ≤ 2·10^6 | n ≤ 10^5 (OEIS) |
 | [Disjoint Golomb rulers](#disjoint-golomb-rulers-conjecture-5) Conjecture 5 | Holds for I = 8; implies an open ruler-length hypothesis | verified for I ≤ 7 |
 | [Kourovka 16.14](#kourovka-1614) rank of G/G^2 vs. rank of Z(G) for 2-groups | Yes, short proof; also follows from published work | listed as open (Kourovka Notebook v52) |
-| [Kourovka 19.108](#kourovka-19108) zeros of characters of p-groups | Open; a natural extension of Wilde's metabelian proof fails as stated | metabelian case proved (Wilde 2019) |
+| [Kourovka 19.108](#kourovka-19108) zeros of characters of p-groups | Open; a natural extension of Wilde's metabelian proof fails as stated, even for the modules that arise | metabelian case proved (Wilde 2019) |
 
 Two results already claimed elsewhere were independently re-checked: [A251758](#re-checks) and [A092243](#re-checks).
 
@@ -267,15 +267,16 @@ python3 summary.py /tmp/all_s.txt /tmp/all_t.txt
 - In both, x has order 27, [A,H] has exponent 27, and Wilde's B gives exp D(B) = 3. `check_howell.py` (Howell forms over Z/27) and `check_hnf.py` (integer Hermite normal forms) compute this independently.
 - `check_howell.py` also finds exp D(B) = 3 for seven other natural choices of B, listed in the script (one implementation). Not every B was tried.
 
-**Why the route is not closed.**
-- In a minimal counterexample to Proposition 2.1 one may assume that the intersection of the kernels of the λ^h is trivial, as in Wilde's proof. Then a ↦ (λ(ah))_{h∈H}, with values read in Z/p^e, embeds A into (Z/p^e)^H, so A = v·Z[H] for a function v : H → Z/p^e. Its fixed points C_A(H) are constant functions, so C_A(H) is cyclic.
-- In both examples C_A(H) is not cyclic. What is still needed is Lemma 2.7′ for modules of the form v·Z[H], and this is open.
+**It also fails for the modules that matter, so module structure alone is not enough.**
+- In a minimal counterexample to Proposition 2.1 one may assume that the intersection of the kernels of the λ^h is trivial, as in Wilde's proof. Then a ↦ (λ(ah))_{h∈H}, with values read in Z/p^e, embeds A into (Z/p^e)^H, so A = v·Z[H] for a function v : H → Z/p^e. Its fixed points C_A(H) are constant functions, so C_A(H) is cyclic. In both examples above C_A(H) is not cyclic.
+- `example3.json` is of this form: H = SmallGroup(27,3) and A = v·(Z/27)[H] with x = v. Here C_A(H) is cyclic of order 3, x has order 27, [A,H] has exponent 27, and Wilde's B again gives exp D(B) = 3. Both scripts compute this independently.
+- This does not contradict Proposition 2.1 for non-abelian H, or 19.108. Here |A| = 3^42, while a minimal counterexample has |A| < p^e·|H : C_H(λ)|. A proof along this route would have to use that bound, or other information about the characters.
 
 ```
 cd Kourovka-19.108
 gap -q --nointeract tables.g          # rewrites tables.txt (SmallGroup(27,3), element order of GAP's Elements)
-for i in 1 2; do python3 check_howell.py tables.txt example$i.json; done
-for i in 1 2; do python3 check_hnf.py tables.txt example$i.json; done   # slower
+for i in 1 2 3; do python3 check_howell.py tables.txt example$i.json; done
+for i in 1 2 3; do python3 check_hnf.py tables.txt example$i.json; done   # slower
 ```
 
 ## Re-checks

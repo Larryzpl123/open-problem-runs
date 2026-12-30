@@ -1,5 +1,7 @@
 """Independent check of exponent of D(B) for Wilde's B, using integer Hermite normal forms (sympy).
 
+Same input formats as check_howell.py.
+
 Shares no linear-algebra code with check_howell.py.
 Usage: python3 check_hnf.py tables.txt example1.json
 """
@@ -76,7 +78,11 @@ def block(L, m):
             out.append([0] * (n * i) + list(map(int, o)) + [0] * (n * (m - 1 - i)))
     return out
 
-I = lattice([(np.array(g) @ rho[h]) % N for g in d['ideal_generators'] for h in range(n)])
+if 'v' in d:
+    v = np.array(d['v']) % N
+    I = lattice(kernel([(v @ rho[h]) % N for h in range(n)], [], n) and [np.array(k_) for k_ in kernel([(v @ rho[h]) % N for h in range(n)], [], n)])
+else:
+    I = lattice([(np.array(g) @ rho[h]) % N for g in d['ideal_generators'] for h in range(n)])
 
 def order(v):
     for t in range(e + 1):
