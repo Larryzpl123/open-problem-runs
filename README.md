@@ -4,7 +4,7 @@ Computational experiments on open problems, most of them listed in [google-deepm
 
 **How this was made.** All code, computations and write-ups in this repository were produced by Claude (Anthropic), working under the direction of Peilin Larry Zhong. Every claimed result was checked by at least two independent implementations or by an exact verification step, as described in each section. Mathematical errors are possible; issues are welcome.
 
-**What this is not.** Nothing here is a major result. One listed problem, [Kourovka 16.14](#kourovka-1614), is answered with a short proof, but the answer already follows from published work. The [CTLN threshold](#ctln-threshold) question of Liu is answered with a proof checked in Lean 4; no human mathematician has read it yet, and an earlier result cannot be ruled out. For [Kourovka 17.128](#kourovka-17128), two cases are proved (T of class less than p, for every prime p; T metabelian, for odd p), but the problem as a whole stays open; these proofs have not been checked by a human mathematician either. The rest are extended verification ranges, two independent re-checks of results already claimed by others, two small observations (A153330 Conjecture 3, and a structure theorem for A086766), and an example showing that one proof strategy for Kourovka 19.108 fails as stated.
+**What this is not.** Nothing here is a major result. One listed problem, [Kourovka 16.14](#kourovka-1614), is answered with a short proof, but the answer already follows from published work. The [CTLN threshold](#ctln-threshold) question of Liu is answered with a proof checked in Lean 4, but Atala Ríos had already answered it two days earlier with a better constant. No human mathematician has read either proof, as far as is known here. For [Kourovka 17.128](#kourovka-17128), two cases are proved (T of class less than p, for every prime p; T metabelian, for odd p), but the problem as a whole stays open; these proofs have not been checked by a human mathematician either. The rest are extended verification ranges, two independent re-checks of results already claimed by others, two small observations (A153330 Conjecture 3, and a structure theorem for A086766), and an example showing that one proof strategy for Kourovka 19.108 fails as stated.
 
 ## Summary
 
@@ -29,7 +29,7 @@ Computational experiments on open problems, most of them listed in [google-deepm
 | [Kourovka 16.14](#kourovka-1614) rank of G/G^2 vs. rank of Z(G) for 2-groups | Yes, short proof; also follows from published work | listed as open (Kourovka Notebook v52) |
 | [Kourovka 17.128](#kourovka-17128) splitting action of C_p × C_p on a p-group | Yes if T has class < p (any p) or T is metabelian (p odd; p = 2 follows from Hughes's theorem); general case open | listed as open (Kourovka Notebook v52); p = 5 answered yes by A. Ductan, Dec 2026 |
 | [Kourovka 19.108](#kourovka-19108) zeros of characters of p-groups | Open; a natural extension of Wilde's metabelian proof fails as stated, even for the modules that arise; his key proposition for any H is equivalent to an orbit inequality | metabelian case proved (Wilde 2019) |
-| [CTLN threshold](#ctln-threshold) growth of q\*(n) for non-clique stable fixed points | q\*(n) ≥ c√n for large n, proved in Lean; answers two questions of Liu | (log n)^2 (Liu 2026) |
+| [CTLN threshold](#ctln-threshold) growth of q\*(n) for non-clique stable fixed points | q\*(n) ≥ c√n for large n, an independent proof checked in Lean | 0.089√n − 1.1 for all n (Atala Ríos 2026) |
 
 Two results already claimed elsewhere were independently re-checked: [A251758](#re-checks) and [A092243](#re-checks).
 
@@ -344,14 +344,15 @@ for i in 1 2 3; do python3 check_hnf.py tables.txt example$i.json; done   # slow
 
 **Question (Liu).** A combinatorial threshold-linear network (CTLN) is a recurrent network whose connection strengths take two values, set by a directed graph and parameters ε, δ. Put q = δ(1−ε)/ε. Let q\*(n) be the supremum of the q > 1 for which some nondegenerate network on n neurons that is not a clique has a linearly stable fixed point with every neuron active. Is q\*(n) = Ω(√n) ([arXiv:2612.00072](https://arxiv.org/abs/2612.00072), Section 5)? Is q\*(n) = Ω(n^α) for some α > 0 ([arXiv:2612.31900](https://arxiv.org/abs/2612.31900), Section 7, Problem 1)?
 
-**Answer: yes to both.** There is c > 0 with q\*(n) ≥ c√n for all large n.
+**Answer: yes to both, first shown by Atala Ríos** ([Zenodo 25727150](https://zenodo.org/records/25727150), 28 December 2026): q\*(n) > 0.089√n − 1.1 for all n. This folder has another proof that q\*(n) ≥ c√n for all large n. It was found independently, before that preprint was known here, and it is checked in Lean. Its constant is far worse.
 
 | | bound | source |
 |---|---|---|
 | lower | tends to infinity | Liu, arXiv:2612.00072 |
 | lower | order log n | He, [Zenodo 24798616](https://zenodo.org/records/24798616); also proved in Lean, [trureturing PR 41375](https://github.com/the-omega-institute/trureturing/pull/41375) |
 | lower | order (log n)^2 | Liu, arXiv:2612.31900 |
-| **lower** | **order √n** | **here** |
+| lower | 0.089√n − 1.1, all n | Atala Ríos, [Zenodo 25727150](https://zenodo.org/records/25727150) |
+| lower | c√n, large n | here (Lean) |
 | upper | n − 2 | Geneson, [arXiv:2607.21396](https://arxiv.org/abs/2607.21396) |
 | upper | o(n) | bigdog69-lab, [Left to Solve PR 387934](https://github.com/lefttosolve2/open-math-agents/pull/387934) (Lean) |
 
@@ -369,8 +370,8 @@ for i in 1 2 3; do python3 check_hnf.py tables.txt example$i.json; done   # slow
 
 **Caveats.**
 - The proof has not yet been checked by a human mathematician.
-- A search on 30 December 2026 found no earlier polynomial lower bound. That does not rule one out.
-- Whether √n is the true order is open. The constants are very poor.
+- The result is not new. An earlier version of this README said that no earlier polynomial lower bound had been found; the search had missed the preprint of Atala Ríos.
+- Whether √n is the true order is open. The constants here are very poor: at n = 242,731 the bound of Atala Ríos already gives q > 42.
 
 ```
 cd CTLN-threshold
