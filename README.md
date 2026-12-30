@@ -4,7 +4,7 @@ Computational experiments on open problems, most of them listed in [google-deepm
 
 **How this was made.** All code, computations and write-ups in this repository were produced by Claude (Anthropic), working under the direction of Peilin Larry Zhong. Every claimed result was checked by at least two independent implementations or by an exact verification step, as described in each section. Mathematical errors are possible; issues are welcome.
 
-**What this is not.** Nothing here is a major result. One listed problem, [Kourovka 16.14](#kourovka-1614), is answered with a short proof, but the answer already follows from published work. The [CTLN threshold](#ctln-threshold) question of Liu is answered with a proof checked in Lean 4, but Atala Ríos had already answered it two days earlier with a better constant. No human mathematician has read either proof, as far as is known here. For [Kourovka 17.128](#kourovka-17128), two cases are proved (T of class less than p, for every prime p; T metabelian, for odd p), but the problem as a whole stays open; these proofs have not been checked by a human mathematician either. The rest are extended verification ranges, two independent re-checks of results already claimed by others, two small observations (A153330 Conjecture 3, and a structure theorem for A086766), and an example showing that one proof strategy for Kourovka 19.108 fails as stated.
+**What this is not.** Nothing here is a major result. One listed problem, [Kourovka 16.14](#kourovka-1614), is answered with a short proof, but the answer already follows from published work. The [CTLN threshold](#ctln-threshold) question of Liu is answered with a proof checked in Lean 4, but Atala Ríos had already answered it two days earlier with a better constant. No human mathematician has read either proof, as far as is known here. For [Kourovka 17.128](#kourovka-17128), some cases are proved (T of class less than p; P = TA of class less than 3p − 2; T metabelian, for odd p; T of class at most 12 for p = 7, with a computation), but the problem as a whole stays open; these proofs have not been checked by a human mathematician either. The rest are extended verification ranges, two independent re-checks of results already claimed by others, two small observations (A153330 Conjecture 3, and a structure theorem for A086766), and an example showing that one proof strategy for Kourovka 19.108 fails as stated.
 
 ## Summary
 
@@ -27,7 +27,7 @@ Computational experiments on open problems, most of them listed in [google-deepm
 | [A399658](#a399658) visit-count walk | No vertex of deficit 4 for k ≤ 2·10^6 | n ≤ 10^5 (OEIS) |
 | [Disjoint Golomb rulers](#disjoint-golomb-rulers-conjecture-5) Conjecture 5 | Holds for I = 8; implies an open ruler-length hypothesis | verified for I ≤ 7 |
 | [Kourovka 16.14](#kourovka-1614) rank of G/G^2 vs. rank of Z(G) for 2-groups | Yes, short proof; also follows from published work | listed as open (Kourovka Notebook v52) |
-| [Kourovka 17.128](#kourovka-17128) splitting action of C_p × C_p on a p-group | Yes if T has class < p (any p) or T is metabelian (p odd; p = 2 follows from Hughes's theorem); general case open | listed as open (Kourovka Notebook v52); p = 5 answered yes by A. Ductan, Dec 2026 |
+| [Kourovka 17.128](#kourovka-17128) splitting action of C_p × C_p on a p-group | Yes if T has class < p, if P = TA has class < 3p − 2, or if T is metabelian (p odd; p = 2 follows from Hughes's theorem); for p = 7 also if T has class ≤ 12 (computer-assisted); general case open | listed as open (Kourovka Notebook v52); p = 5 answered yes by A. Ductan, Dec 2026 |
 | [Kourovka 19.108](#kourovka-19108) zeros of characters of p-groups | Open; a natural extension of Wilde's metabelian proof fails as stated, even for the modules that arise; his key proposition for any H is equivalent to an orbit inequality | metabelian case proved (Wilde 2019) |
 | [CTLN threshold](#ctln-threshold) growth of q\*(n) for non-clique stable fixed points | q\*(n) ≥ c√n for large n, an independent proof checked in Lean | 0.089√n − 1.1 for all n (Atala Ríos 2026) |
 
@@ -252,21 +252,26 @@ python3 summary.py /tmp/all_s.txt /tmp/all_t.txt
 
 **Question (Jabara).** Let T be a finite p-group and A an elementary abelian group of automorphisms of T of order p^2, such that every element of P = TA outside T has order p. Must T have exponent p?
 
-**Status: open in general; two special cases are settled here.**
+**Status: open in general; some special cases are settled here.**
 - **Theorem 1.** If T has nilpotency class less than p, then T has exponent p.
 - **Theorem 2.** For odd p, if T is metabelian, then T has exponent p. (For p = 2 the answer is yes for every T, by Hughes's theorem.)
+- **Theorem 3.** If P = TA has nilpotency class less than 3p − 2, then T has exponent p (every prime p; for p = 5 first proved by A. Ductan).
+- **Theorem 4 (computer-assisted).** For p = 7, if T has nilpotency class at most 12, then T has exponent 7.
 - Proofs are in [`proof.md`](Kourovka-17.128/proof.md). They have not been checked by a human mathematician.
-- So a counterexample needs T of class at least p and derived length at least 3.
+- So a counterexample needs T of class at least p (at least 13 for p = 7), T of derived length at least 3, and P of class at least 3p − 2.
 
 **Idea.**
 - It is enough to look at P generated by A and one element c of T.
 - Theorem 1: the Lazard correspondence turns T into a Lie ring. Replacing x by nx for n = 1, …, p − 1 separates the homogeneous parts of the relation x·x^b⋯x^(b^(p−1)) = 1, so the sum of x over each subgroup of order p in A is 0. Adding these up over the p + 1 subgroups gives px = 0.
 - Theorem 2: linear algebra in the graded Lie algebra of T shows that the T generated by the conjugates of c has class at most p − 1. Then Theorem 1 applies.
+- Theorem 3: in a counterexample of smallest class n, c^p lies in the last term of the lower central series of P. The automorphisms a → a^r, b → b^s, c → c^u and b → b·a^t fix or scale c^p, and this leaves only commutators with at least p entries c, p − 1 entries a and p − 1 entries b.
+- Theorem 4: for p = 7 a computation in a graded Lie algebra leaves one possible place for c^7, with 7 entries c, 6 entries a and 6 entries b. There c^7 equals an explicit Lie polynomial V, and the program finds V = 0.
 
 **Relation to known results.**
 - If T had exponent greater than p, P would be a counterexample to the Hughes conjecture, so known cases of that conjecture apply. It holds for p = 2 (Hughes) and p = 3 (Straus and Szekeres 1958), for metabelian P (Hogan and Kappe 1969) and for P of class less than 2p − 1 (Macdonald 1971); see the survey in [Havas and Vaughan-Lee](https://staff.itee.uq.edu.au/havas/hughes/hpp.pdf).
-- Theorems 1 and 2 restrict T instead of P. In the group of order 5^97 below, T is metabelian and P has class 9 = 2p − 1, so P is outside Macdonald's bound.
-- A web search found no earlier statement of Theorems 1 or 2. MathSciNet and zbMATH were not searched.
+- Theorems 1 and 2 restrict T instead of P. In the group of order 5^97 below, T is metabelian and P has class 9 = 2p − 1, so P is outside Macdonald's bound. Theorem 3 replaces Macdonald's 2p − 1 by 3p − 2 for the groups P of this problem. It uses that A is elementary abelian, so [a,b] = 1. Without this the bound 2p − 1 is sharp for p = 5, 7 and 11 (same survey): there the counterexamples of class 2p − 1 come from commutators with one entry c, which vanish when [a,b] = 1.
+- **Theorem 3** for p = 5 is due to Amos Ductan: `codex-check/ANSWER.md` in [his repository](https://github.com/amosductan/kourovka-17-128-p5) (29 December 2026) proves that a counterexample has class at least 13 = 3p − 2. The version here extends his argument to every prime p.
+- A search of the web, OpenAlex (including the papers that cite Macdonald 1971, Khukhro 1987 and 2012, and Havas and Vaughan-Lee 2009) and the Kourovka Notebook found no earlier statement of Theorems 1, 2 and 4, or of Theorem 3 for p > 5. MathSciNet, zbMATH and Khukhro's book on nilpotent groups and their automorphisms were not checked.
 
 **The case p = 5 (not first here).**
 - Amos Ductan published a computer-assisted "yes" for p = 5 shortly before this computation was run: [repository](https://github.com/amosductan/kourovka-17-128-p5), [Zenodo](https://doi.org/10.5281/zenodo.25768462).
@@ -276,6 +281,7 @@ python3 summary.py /tmp/all_s.txt /tmp/all_t.txt
 **Checks (`results.txt`).**
 - `step_check.py` solves the linear system in the proof of Theorem 2 exactly. The only solution is 0 for all bidegrees tested: total degree up to 9 for p = 3, up to 10 for p = 5 and up to 8 for p = 7.
 - `lie.cpp` computes the graded Lie algebra and predicts the group order for each class. `pquotient.py` computes the same orders from group presentations with the ANU p-Quotient program. They agree for p = 5 (5^209), for p = 5 with T metabelian (5^97), and for p = 7 with T metabelian up to class 8 (7^341).
+- `p7.py` with `engine.py` does the computation for Theorem 4. The relations are sampled at random, which can only make the computed space too large, so a zero result is safe. Two seeds agree. The dimensions predict the orders 7^5, 7^10, 7^20, 7^44, 7^94, 7^187, 7^407 for classes 2 to 8, the same as the ANU p-Quotient program gives for the group itself.
 
 ```
 cd Kourovka-17.128
@@ -284,10 +290,12 @@ g++ -O2 -o lie lie.cpp
 MET=1 ./lie 5 6 9 9                            # T metabelian: 5^97
 PM=20 MET=1 ./lie 7 7 7 7                      # T metabelian, p = 7, complete up to class 8
 python3 step_check.py
+python3 p7.py store 2024                       # Theorem 4; needs numpy and numba, about 11 minutes, 0.8 GB in ./store
 # the next lines need the program pq from https://github.com/gap-packages/anupq in this folder
 python3 pquotient.py full 5 13 1500 9 1
 python3 pquotient.py metabelian 5 11 1500 1
 python3 pquotient.py metabelian 7 8 900 1
+python3 pquotient.py full 7 8 600 1 1
 ```
 
 ## Kourovka 19.108

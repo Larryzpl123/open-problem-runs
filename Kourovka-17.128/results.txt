@@ -98,3 +98,37 @@ $ python3 step_check.py
 p 3 all bidegrees up to total 9 dimensions: {0}
 p 5 all bidegrees up to total 10 dimensions: {0}
 p 7 all bidegrees up to total 8 dimensions: {0}
+$ python3 pquotient.py full 7 8 600 1 1
+full p=7: 57 relators (0 metabelian), seed 1
+  class 1: order 7^3
+  class 2: order 7^5
+    c^7 = IDENTITY
+  class 3: order 7^10
+    c^7 = IDENTITY
+  class 4: order 7^20
+    c^7 = IDENTITY
+  class 5: order 7^44
+    c^7 = IDENTITY
+  class 6: order 7^94
+    c^7 = IDENTITY
+  class 7: order 7^187
+    c^7 = IDENTITY
+  class 8: order 7^407
+    c^7 = IDENTITY
+$ python3 p7.py store 2024      # lines for single components omitted
+== k=2 total 114, by a+b degree 0..16: 0 2 4 10 16 22 28 16 16 0 0 0 0 0 0 0 0
+== k=3 total 692, by a+b degree 0..16: 0 2 7 18 37 74 111 138 132 90 58 12 13 0 0 0 0
+== k=4 total 3290, by a+b degree 0..16: 0 2 8 26 72 164 316 484 660 670 449 256 100 68 15 0 0
+== k=5 total 12900, by a+b degree 0..16: 0 2 8 38 117 316 700 1332 2171 2760 2654 1466 826 312 150 48 0
+== k=6 total 40195, by a+b degree 0..16: 0 0 8 42 164 506 1324 2922 5465 8418 9748 6696 3010 1214 566 112 0
+== k=7 total 102176, by a+b degree 0..16: 0 0 5 44 197 730 2184 5432 11619 20258 27576 21020 8730 2982 1335 64 0
+L(2;i,j) = 0 for all i+j = 16: True
+L(3;i,j) = 0 for all i+j = 16: True
+L(4;i,j) = 0 for all i+j = 16: True
+L(5;i,j) = 0 for all i+j = 16: True
+L(6;i,j) = 0 for all i+j = 16: True
+L(7;i,j) = 0 for all i+j = 16: True
+group orders 7^n for classes 1..8 predicted from the dimensions, n = 3 5 10 20 44 94 187 407
+L(7;6,6): dimension at most 760; V: 183416 words, 157368 nonzero coefficients, 666 letter contents
+V = 0 in L(7;6,6): True
+controls: V with random weights on the letter contents nonzero 50/50, single letter contents nonzero 49/50
