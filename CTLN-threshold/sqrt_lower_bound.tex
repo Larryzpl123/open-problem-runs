@@ -1,0 +1,226 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem,hyperref,microtype}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newcommand{\one}{\mathbf 1}\newcommand{\Z}{\mathbb Z}\newcommand{\C}{\mathbb C}\newcommand{\R}{\mathbb R}
+\DeclareMathOperator{\re}{Re}
+\newcommand{\eps}{\varepsilon}
+\title{A square-root lower bound for the non-clique\\ stability threshold of CTLNs}
+\author{Found and written by Claude (Anthropic), directed by Peilin Larry Zhong}
+\date{December 2026. Not peer reviewed.}
+\begin{document}\maketitle
+
+\begin{abstract}
+For a combinatorial threshold-linear network (CTLN) with parameters $\eps,\delta$ let $q=\delta(1-\eps)/\eps$, and let $q^*(n)$ be the supremum of the $q>1$ for which some nondegenerate non-clique CTLN on $n$ neurons has a linearly stable fixed point with full support. The known lower bound is of order $(\log n)^2$ (Liu), and the known upper bound is $o(n)$. We prove $q^*(n)\ge c\sqrt n$ for an absolute constant $c>0$ and all large $n$. This answers positively a question of Liu, and in particular shows that $q^*$ grows at least like a power of $n$.
+\end{abstract}
+
+\section{Statement and reduction}
+Let $N\in\{0,1\}^{n\times n}$ have zero diagonal, $N\ne0$; $N_{ij}=1$ means that the edge $j\to i$ is missing. The CTLN with non-edge matrix $N$ and parameters $\eps,\delta>0$, $\eps<\delta/(1+\delta)$, has
+\[A=I-W=\eps I+(1-\eps)J+(\eps+\delta)N,\qquad J=\one\one^T .\]
+The legal range is $q>1$. The full support carries a linearly stable fixed point iff $Ax=\one$ has a solution $x>0$ and all eigenvalues of $A$ have positive real part. The network is nondegenerate if every principal submatrix of $A$, and every matrix obtained from one by replacing a column with $\one$, is nonsingular.
+
+\begin{theorem}\label{main}
+There are absolute constants $c_0>0$ and $n_0$ such that $q^*(n)\ge c_0\sqrt n$ for all $n\ge n_0$.
+\end{theorem}
+
+\begin{lemma}\label{red}
+Let $c>2$, and suppose
+\begin{enumerate}[label=(\roman*),nosep]
+\item $(I+cN)v=\one$ has a solution $v>0$;
+\item there is no $\lambda\in\C$ with $\re\lambda\le-1/c$ for which some $u\ne0$, $\mu\in\C$ satisfy $Nu=\lambda u+\mu\one$, $\one^Tu=0$.
+\end{enumerate}
+Then for $q=c-1$ there are legal $\eps,\delta$ with ratio exactly $q$ for which the CTLN of $N$ is nondegenerate and has a linearly stable full-support fixed point. Hence $q^*(n)\ge c-1$.
+\end{lemma}
+\begin{proof}
+Let $P$ be the orthogonal projection onto $\one^\perp$. If $P(I+cN)u=\nu u$ with $0\ne u\in\one^\perp$, then $Nu-\lambda u\in\C\one$ for $\lambda=(\nu-1)/c$, so (ii) says that $T:=P(I+cN)|_{\one^\perp}$ has all eigenvalues in the open right half plane. In particular $I+cN$ is nonsingular: if $z^T(I+cN)=0$ then $z^T\one=z^T(I+cN)v=0$, so $z\in\one^\perp$ and $z^TTu=0$ for all $u\in\one^\perp$, whence $z=0$.
+
+Put $\delta=q\eps/(1-\eps)$, $\beta=1+\delta/\eps=1+q/(1-\eps)$, $t=(1-\eps)/\eps$. Then $A/\eps=I+\beta N+tJ$, and $\beta\to c$, $t\to\infty$ as $\eps\to0$. In an orthonormal basis whose first vector is $\one/\sqrt n$, all entries of $A/\eps$ converge except the $(1,1)$ entry, which is $nt+O(1)$. So one eigenvalue tends to $+\infty$ and the others converge to those of $T$. Hence $A$ has all eigenvalues in the right half plane for small $\eps$. Also $y=(I+\beta N)^{-1}\one\to v>0$, and $x=\eps^{-1}y/(1+t\one^Ty)>0$ solves $Ax=\one$.
+
+Nondegeneracy (Liu, arXiv:2612.00072, Lemma 2.1): along $\delta=q\eps/(1-\eps)$ each of the finitely many determinants in question is a rational function of $\eps$. At $\eps=1+q$ we have $\eps+\delta=0$, so an $r\times r$ principal submatrix becomes $(1+q)I-qJ$, with determinant $(1+q)^{r-1}(1+q-rq)\neq0$ because $q>1$; after replacing a column by $\one$ the determinant is $(1+q)^{r-1}$. So none of these functions vanishes identically, and only finitely many $\eps$ are excluded.
+\end{proof}
+
+\section{A family of networks}
+Fix a finite set $\mathcal A$, subsets $S(\alpha),D(\alpha)\subset\mathcal A$ for $\alpha\in\mathcal A$, and $\varnothing\ne H\subset\mathcal A$, such that the digraph with arcs $\alpha\to\beta$ for $\beta\in S(\alpha)\cup D(\alpha)$ is acyclic. The vertices of the network are a \emph{hub} $h$, $K$ \emph{clones}, the $\alpha\in\mathcal A$, and a \emph{partner} $\alpha'$ for each $\alpha$. So $n=1+K+2|\mathcal A|$. The supports of the rows of $N$ are
+\[h:\ H,\qquad \text{clone}:\ \{h\},\qquad \alpha':\ \{h\}\cup S(\alpha),\qquad \alpha:\ \{\alpha'\}\cup D(\alpha).\]
+
+\emph{Walks.} In $\mathcal A$ a step $\alpha\to\beta$ with $\beta\in S(\alpha)$ has weight $2$, one with $\beta\in D(\alpha)$ has weight $1$. (If $\beta$ lies in both, these are two different steps; this will not occur.) Let $\nu_k(\alpha)$ be the number of walks of weight $k$ starting at $\alpha$, $f_k=\sum_{\alpha\in H}\nu_k(\alpha)$, and let $s_\alpha=\#\{\gamma:\alpha\in S(\gamma)\}$. Put
+\[\varphi_\alpha=\lambda^{-2}\sum_{k\ge0}\nu_k(\alpha)\lambda^{-k},\quad \Phi=\sum_{\alpha\in H}\varphi_\alpha,\quad E=\lambda^2+\lambda+1,\quad K'=K+|\mathcal A|+1 .\]
+
+\begin{lemma}\label{spec}
+If $\lambda\ne0$ and some $u\ne0,\mu$ satisfy $Nu=\lambda u+\mu\one$, $\one^Tu=0$, then $F(\lambda)=0$, where
+\[F=(K'+\lambda)(\lambda+1+\lambda\Phi)+W,\qquad W=-E+E\sum_{\alpha\in\mathcal A}(\lambda+s_\alpha)\varphi_\alpha .\]
+\end{lemma}
+\begin{proof}
+Let $\zeta=u_h-\mu$, $\kappa=\zeta-\lambda\mu$. The rows give $\lambda u_{\rm clone}=\zeta$; $\lambda u_{\alpha'}=\zeta+\sum_{S(\alpha)}u_\beta$; $\lambda u_\alpha=u_{\alpha'}-\mu+\sum_{D(\alpha)}u_\beta$. Hence $\lambda^2u_\alpha=\kappa+\sum_{S(\alpha)}u_\beta+\lambda\sum_{D(\alpha)}u_\beta$, and since $\lambda^2\varphi_\alpha=1+\sum_{S(\alpha)}\varphi_\beta+\lambda\sum_{D(\alpha)}\varphi_\beta$, acyclicity gives $u_\alpha=\kappa\varphi_\alpha$. The hub row is $\lambda u_h+\mu=\kappa\Phi$; with $u_h=\kappa+\lambda\mu+\mu$ it becomes $\mu E=\kappa(\Phi-\lambda)$. If $\kappa=\mu=0$ then $u=0$. If $(E,\Phi-\lambda)=(0,0)$, then $\lambda+1+\lambda\Phi=E=0$ and $W=0$, so $F(\lambda)=0$. Otherwise we may scale so that $\kappa=E$, $\mu=\Phi-\lambda$. Then $\zeta=\lambda+1+\lambda\Phi$, $u_h=1+(\lambda+1)\Phi$, and
+\[0=\lambda\,\one^Tu=\lambda+\lambda(\lambda+1)\Phi+(K+|\mathcal A|)\zeta+E\sum_\alpha\Bigl(\lambda\varphi_\alpha+\sum_{\beta\in S(\alpha)}\varphi_\beta\Bigr).\]
+As $(1+\lambda)\zeta=(\lambda+1)^2+\lambda(\lambda+1)\Phi$ and $(\lambda+1)^2-\lambda=E$, the right side is $F(\lambda)$.
+\end{proof}
+
+\begin{lemma}\label{pos}
+Let $c\ge4$. Define $g_\alpha=1+c^2\sum_{S(\alpha)}g_\beta-c\sum_{D(\alpha)}g_\beta$ recursively, $\hat g_\alpha=1+c^2\sum_{S(\alpha)}g_\beta$, and $g_H=\sum_Hg_\alpha$. If $g_\alpha>0$ and $\hat g_\alpha\le c\,g_H$ for all $\alpha$, then (i) of Lemma~\ref{red} holds.
+\end{lemma}
+\begin{proof}
+Let $x=(1-\frac1c+\frac1{c^2})/(c\,g_H+\frac1{c^2})>0$ and $a=(1-x)/c$. Since $c\,g_H\ge\hat g_\alpha\ge1$ we get $x\hat g_\alpha<1$ for all $\alpha$, and $x<1$. Put $v_h=(1-a)/c$, $v_{\rm clone}=a$, $v_\alpha=xg_\alpha$, $v_{\alpha'}=a-cx\sum_{S(\alpha)}g_\beta=(1-x\hat g_\alpha)/c$. All are positive ($0<a<1$). The clone and $\alpha'$ rows of $(I+cN)v=\one$ hold because $1-cv_h=a$. Row $\alpha$: $1-cv_{\alpha'}-cx\sum_{D(\alpha)}g_\beta=x\hat g_\alpha-cx\sum_{D(\alpha)}g_\beta=xg_\alpha$. Row $h$: $v_h+cxg_H=1$ is the definition of $x$.
+\end{proof}
+
+\section{Polynomials with roots in a thin strip}
+Let $L_0=2$, $L_1=X$, $L_{d}=XL_{d-1}+L_{d-2}$ (Lucas polynomials), so $L_d(w-1/w)=w^d+(-1/w)^d$ and
+\[L_d=\sum_{0\le j\le d/2}\ell_{d,j}X^{d-2j},\qquad \ell_{d,j}=\tfrac{d}{d-j}\tbinom{d-j}{j}\quad(d\ge1).\]
+Fix $\rho=100$. Let $C_0=1$ and $C_d(\lambda)=\rho^dL_d(\lambda/\rho)=\sum_j\rho^{2j}\ell_{d,j}\lambda^{d-2j}$ for $d\ge1$; $C_d$ is monic. Set $\ell_{0,0}=1$ from now on.
+
+\begin{lemma}\label{zero}
+Let $m\ge10$, $0<K'\le n$, $n\ge\rho$, $0<a\le\frac54$, $|\eta_i|\le\frac12$, and
+\[\Pi(\lambda)=nC_m+naC_{m-1}+\sum_{i=0}^{m-2}\eta_i(K'+\lambda)C_{m-2-i}.\]
+Then $\Pi$ has no zero with $\re\lambda\le-4\rho/m$.
+\end{lemma}
+\begin{proof}
+Write $\lambda=\rho(w-1/w)$ with $|w|=R=e^y\ge1$. Then $|\re\lambda|\le2\rho\sinh y$, so $\sinh y\ge2/m$ and $y\ge1.9/m$. We have $|C_d|\le2\rho^dR^d$ for $d\ge 0$, $|C_m|\ge\rho^mR^m(1-R^{-2m})$, $R^{-2m}\le0.03$, $|C_{m-1}|\le1.04\,\rho^{m-1}R^{m-1}$, and $|\lambda|\le2\rho R$. Therefore
+\[\frac{|\Pi(\lambda)|}{n\rho^mR^m}\ge0.97-\frac{1.04a}{\rho}-\sum_{d=0}^{m-2}\Bigl(1+\frac{2\rho R}n\Bigr)(\rho R)^{d-m}
+\ge0.97-\frac{1.3}{\rho}-\frac{3}{\rho(\rho-1)}>0.\qedhere\]
+\end{proof}
+
+\noindent\textbf{Facts about $\ell_{d,j}$.} Let $m\geq 10$ be even, $M=m/2$,
+\[G_\ell=\rho^{2\ell}\ell_{m,\ell}\ (0\le\ell\le M),\quad O_\ell=\rho^{2\ell}\ell_{m-1,\ell}\ (0\le\ell\le M-1),\quad r_\ell=\tfrac{G_{\ell+1}}{G_\ell},\ r^\circ_\ell=\tfrac{O_{\ell+1}}{O_\ell}.\]
+\begin{enumerate}[label=(L\arabic*),nosep]
+\item $\dfrac{\ell_{d,j+1}}{\ell_{d,j}}=\dfrac{(d-2j)(d-2j-1)}{(j+1)(d-j-1)}$. So $r_\ell$, $r^\circ_\ell$ are decreasing, $r_\ell\le G_1/(\ell+1)$, $r^\circ_\ell\le O_1/(\ell+1)$, with $G_1=\rho^2m$, $O_1=\rho^2(m-1)$.
+\item $\ell_{d,j}=\ell_{d-1,j}+\ell_{d-2,j-1}$ for $d\ge3$. So $O_\ell\le G_\ell$, and $\ell_{d-2P,\,j-P}\le\ell_{d,j}$ for $1\le P\le j\le d/2$.
+\item $\dfrac{G_{k}}{O_{k-1}}=\rho^2\,\dfrac{m}{m-1}\cdot\dfrac{m+1-2k}{k}$ for $1\le k\le M$. So $G_k\le2\rho^2mO_{k-1}$ and $O_{k-1}\le\rho^{-2}\frac m2\,G_k$.
+\item $\ell_{m,M}=2$, $\ell_{m-1,M-1}=m-1$. By log-concavity (L1), for $m$ large, $G_\ell\ge G_2$ for $2\le\ell\le M$, $G_\ell\ge G_1$ for $\ell \geq 1$, and the same for $O$ (with $\ell\le M-1$).
+\item For $\ell\ge1,\ j\ge1$, $\ell+j\le M$: $\dfrac{G_{\ell+j}}{G_\ell}\le\min\Bigl(\dfrac{G_j}{\ell+1},\dfrac{G_{j+1}}{G_1}\Bigr)$, and likewise for $O$. Indeed the left side is $r_\ell r_{\ell+1}\cdots r_{\ell+j-1}$; compare with $r_\ell\cdot r_1\cdots r_{j-1}=r_\ell G_j/G_1$ and with $r_1\cdots r_j$.
+\end{enumerate}
+
+\section{Graded nets that realise prescribed integers}
+From here on $m$ is even and large, and $C,C_1,C_2,\dots$ denote constants depending only on $\rho=100$, i.e.\ absolute constants.
+
+Let $(\Gamma_\ell)_{1\le\ell\le I}$ be $(G_\ell)_{\ell\le M}$ or $(O_\ell)_{\ell\le M-1}$. Define $b_1=0$ and, for $\ell\ge1$, $q_\ell=\Gamma_\ell/2^{b_\ell}$, $Q_\ell=\lfloor\frac78q_\ell\rfloor-1$, $\Sigma_\ell=\lceil\frac98q_\ell\rceil-Q_\ell-1$; for $\ell\ge2$ let $b_\ell$ be the largest integer $b\ge0$ with
+\[2^b\le\Gamma_\ell/32\quad\text{and}\quad2^{\,b-b_{\ell-1}}\le Q_{\ell-1}.\]
+Then $q_\ell\ge32$, hence $Q_\ell\ge\frac{13}{16}q_\ell$.
+
+\begin{lemma}\label{q}
+For $\ell\ge2$: (a) $q_\ell\le\max(64,\frac52\Gamma_\ell/\Gamma_{\ell-1})$. (b) If $b_\ell<b_{\ell-1}$ then $q_\ell<64$ and $\Gamma_\ell<\Gamma_{\ell-1}$. (c) $b_\ell\ge b_2$. (d) $2^{b_2}\ge\frac12Q_1\ge\frac25\Gamma_1$.
+\end{lemma}
+\begin{proof}
+The integer $b_\ell+1$ violates one of the two conditions. If the first, $q_\ell<64$. If the second, $2^{b_\ell+1}>2^{b_{\ell-1}}Q_{\ell-1}$, so $q_\ell<2\Gamma_\ell/(2^{b_{\ell-1}}Q_{\ell-1})\le\frac{32}{13}\Gamma_\ell/\Gamma_{\ell-1}$. This is (a). If $b_\ell+1\le b_{\ell-1}$ the second condition holds for $b_\ell+1$, so the first fails and $\Gamma_\ell<32\cdot2^{b_\ell+1}\le32\cdot2^{b_{\ell-1}}\le\Gamma_{\ell-1}$. For (c), $2^{b_2}\le\Gamma_2/32\le\Gamma_\ell/32$ by (L4), and inductively $b_2\le b_{\ell-1}$, so $b=b_2$ is admissible. For (d), $\Gamma_2/\Gamma_1\geq \rho^2m/3$ is large, so the second condition is the binding one at $\ell=2$, and $Q_1\ge\frac{13}{16}\Gamma_1$.
+\end{proof}
+
+\noindent\textbf{Nodes.} The net has, at each level $\ell$ and for each side $Z\in\{X,Y\}$, \emph{on-nodes}: one node of value $2^t$ for each $0\le t<b_\ell$ (\emph{small} nodes) and $Q_\ell$ nodes of value $2^{b_\ell}$ (\emph{big} nodes, numbered $0,\dots,Q_\ell-1$). It also has $\Sigma_\ell$ \emph{switches} and, if $\ell\ge2$, one \emph{remainder node} $R_\ell$. Switches and $R_\ell$ will have no children.
+
+\noindent\textbf{Parents.} For $\ell\ge2$ and $t\le b_\ell$ let $\mathcal P^Z_\ell(t)$ be the set consisting of one side-$Z$ on-node of value $2^t$ at level $\ell-1$ (number $0$ if it is big) when $t\le b_{\ell-1}$, and of the side-$Z$ big nodes $0,\dots,2^{t-b_{\ell-1}}-1$ at level $\ell-1$ when $t>b_{\ell-1}$; these exist by the second condition. For $t<b_\ell$ let $\mathcal R^Z_\ell(t)$ be the small node of value $2^t$ if $t<b_{\ell-1}$, and the big nodes with numbers $2^k-1,\dots,2^{k+1}-2$, $k=t-b_{\ell-1}$, otherwise. For fixed $Z,\ell$ the sets $\mathcal R^Z_\ell(t)$ are disjoint. The $S$-parents are:
+\begin{itemize}[nosep]
+\item on-node of side $Z$ and value $2^t$ at level $\ell$: $\mathcal P^Z_\ell(t)$;
+\item switch at level $\ell$: $\mathcal P^X_\ell(b_\ell)$ if it is \emph{selected}, $\mathcal P^Y_\ell(b_\ell)$ if not;
+\item $R_\ell$: $\bigcup_{t<b_\ell}\mathcal R^{Z_t}_\ell(t)$ with $Z_t=X$ if the binary digit $t$ of a chosen integer $0\le\varrho_\ell<2^{b_\ell}$ is $1$, and $Z_t=Y$ otherwise.
+\end{itemize}
+
+\noindent\textbf{The network.} Take one net for $(G_\ell)_{\ell\le M}$ (\emph{even net}) and one for $(O_\ell)_{\ell\le M-1}$ (\emph{odd net}), with parameters $b^\circ_\ell,Q^\circ_\ell,\dots$. $H$ consists of the $X$ on-nodes and the selected switches of level $1$ of the even net. Let $Q_*=2^{b_2}\le Q_1$ (even net). Each level-$1$ node of the odd net has exactly one parent, a $D$-parent: on-node number $i$ of side $Z$ gets the even level-$1$ node of side $Z$ and number $i\bmod Q_*$; switch number $i$ gets the node of number $(Q_1^\circ+i)\bmod Q_*$, of side $X$ if selected and of side $Y$ if not. The digits (selected switches and the $\varrho_\ell$) are free.
+
+\begin{lemma}\label{net}
+\begin{enumerate}[label=(\alph*),nosep]
+\item $f_{2\ell-2}$ is the number $V_\ell$ of walks from $H$ to level $\ell$ of the even net and $f_{2\ell-1}$ the number $V^\circ_\ell$ of walks from $H$ to level $\ell$ of the odd net. For any integers with $\frac78G_\ell\le V_\ell<\frac98G_\ell$, $\frac78O_\ell\le V^\circ_\ell<\frac98O_\ell$ the digits can be chosen to realise them.
+\item $\sum_\alpha\nu_k(\alpha)$ and $\sum_\alpha s_\alpha\nu_k(\alpha)$ do not depend on the digits. So $W$ does not depend on the digits.
+\item $f_k=0$ and $\nu_k=0$ for $k>m-2$. Odd weights occur only for walks starting at level $1$ of the even net, where $s_\alpha=0$.
+\item $|\mathcal A|\le C_1m^2$ and $\sum_\alpha(|S(\alpha)|+|D(\alpha)|)\le C_1m^2$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) By induction an $X$ on-node of value $2^t$ is reached from $H$ by exactly $2^t$ walks and a $Y$ on-node by none. So $V_\ell=(2^{b_\ell}-1)+Q_\ell2^{b_\ell}+\sigma_\ell2^{b_\ell}+\varrho_\ell$, where $\sigma_\ell$ is the number of selected switches (no $\varrho$ for $\ell=1$); it takes all integer values between $(Q_\ell+1)2^{b_\ell}-1\le\frac78G_\ell$ and $(Q_\ell+\Sigma_\ell+2)2^{b_\ell}-2\ge\frac98G_\ell-1$. For $\ell=1$ the range is $[Q_1,\lceil\frac98G_1\rceil-1]$. The odd net is the same, since each $X$ on-node of its first level is reached once.
+
+(b) Parents of on-nodes are on-nodes of the same side, and exchanging $X$ and $Y$ is an automorphism of the digraph of on-nodes that preserves $s$ and the type of steps. So for each on-node the number of walks of weight $k$ \emph{ending} there, also when each walk is weighted by $s$ of its first node, is the same as for its mirror image. Switches and remainder nodes have no children, their number of parents is fixed, and changing a digit replaces parents by mirror images. (For $W$ note that the choice of $H$ does not enter $W$.)
+
+(c) A walk stays in the even net, gaining weight $2$ per level, or makes one $D$-step from level $1$ of the even net to level $1$ of the odd net. The largest weights are $2(M-1)=m-2$ and $1+2(M-2)=m-3$.
+
+(d) $\log_2G_\ell\le Cm$, so there are at most $Cm$ small nodes per level. By Lemma~\ref{q}(a) and (L1) $q_\ell\le64+Cm/\ell$, so the number of big nodes and switches is at most $C\sum_\ell q_\ell\le Cm\log m$. The number of parents of a big node or a switch at level $\ell\geq 2$ is at most $\max(1,2^{b_\ell-b_{\ell-1}})\le Q_{\ell-1}$, which gives at most $C\sum_\ell q_\ell q_{\ell-1}\le C\sum_\ell(64+m/\ell)^2\cdot C\le Cm^2$ arcs; small nodes at level $\ell$ have together at most $b_\ell+2Q_{\ell-1}$ parents per side and $R_\ell$ at most $b_\ell+Q_{\ell-1}$.
+\end{proof}
+
+By construction $V_\ell\le\frac{19}{16}G_\ell$ for every choice of digits, because $(\lceil\frac98q\rceil+1)2^b\le(\frac98q+2)2^b$ and $q\ge32$. By symmetry the number of walks to level $\ell$ from the side-$Y$ level-$1$ nodes together with the unselected switches also is at most $\frac{19}{16}G_\ell$. The same holds for the odd net. On either side the on-nodes alone account for at least $Q_\ell2^{b_\ell}\ge\frac{13}{16}G_\ell$ walks.
+
+\begin{lemma}\label{small}
+Let $\alpha$ be a small node at level $\ell$ of either net. Then $\nu_k(\alpha)\le77$ for all $k$. If its value is less than $2^{b_2}$ (for the $b_2$ of its own net) then $\nu_k(\alpha)\le2$.
+\end{lemma}
+\begin{proof}
+Let the value be $2^t$, $t<b_\ell$, and let $k=2j$. A small node of value $2^t$ at level $\ell_1$ has at level $\ell_1+1$, if $b_{\ell_1+1}>t$, only the child of value $2^t$ on its side and possibly $R_{\ell_1+1}$. So if $b_{\ell_1}>t$ for all $\ell_1\in(\ell,\ell+j]$ then $\nu_{2j}(\alpha)\le2$; by Lemma~\ref{q}(c) this covers $t<b_2$. Otherwise let $\ell'$ be the first level after $\ell$ with $b_{\ell'}\le t$. If $b_{\ell'}<t$, the node of value $2^t$ at level $\ell'-1$ has no children and $\nu_{2j}(\alpha)=0$. If $b_{\ell'}=t$, then $b_{\ell'}<b_{\ell'-1}$, so $\Gamma_{\ell'}<\Gamma_{\ell'-1}$, and by log-concavity $\Gamma_{\ell+j}\le\Gamma_{\ell'}=q_{\ell'}2^t<64\cdot2^t$. There are $2^t$ walks from level $1$ to $\alpha$ on its side, so $2^t\nu_{2j}(\alpha)\le\frac{19}{16}\Gamma_{\ell+j}<77\cdot2^t$.
+\end{proof}
+
+\section{The coefficients of $W$}
+Write $W=\sum_{j\ge-2}w_j\lambda^{-j}$, and for $0\le i\le m-2$ put $X_i=G_{j+1}$ if $i=2j$ and $X_i=O_{j+1}$ if $i=2j+1$; $X_i=0$ for $i>m-2$. By (L2), (L3) $X_{i+1}\le2\rho^2m\,X_i$. Note $X_i\geq 1$ for $i\leq m-2$.
+
+\begin{lemma}\label{w}
+$|w_0|\le C_2m^2$, $|w_{i+1}|\le C_2m^2X_i$ for $0\le i\le m-2$, $w_j=0$ for $j\ge m$, $w_{-1}=|\mathcal A|-1$, $w_{-2}=-1$.
+\end{lemma}
+\begin{proof}
+Expanding, for $i\ge-1$ (and with an extra $-1$ if $i=-1$),
+\begin{equation}\label{wexp}w_{i+1}=\sum_\alpha\bigl[\nu_{i+2}(\alpha)+(1+s_\alpha)(\nu_{i+1}(\alpha)+\nu_i(\alpha))+s_\alpha\nu_{i-1}(\alpha)\bigr].\end{equation}
+The values of $w_{-2}$ and $w_{-1}$ are immediate and $|w_0|\le C_2m^2$ is Lemma~\ref{net}(d). If $i\ge m-1$ then only $s_\alpha\nu_{m-2}(\alpha)$ could contribute, and a walk of weight $m-2$ starts at level $1$ of the even net, where $s_\alpha=0$; so $w_j=0$ for $j\ge m$.
+
+Let $S_k=\sum_\alpha\nu_k(\alpha)$. Since $s_\alpha$ counts $S$-parents, $\sum_\alpha s_\alpha\nu_k(\alpha)\le S_{k+2}$. For odd $k$ this sum is $0$ and $S_k\le\frac{19}8X_k$ by Lemma~\ref{net}(c). Hence
+\begin{equation}\label{wS}
+|w_{i+1}|\le\begin{cases}2S_{i+2}+S_i+3X_{i+1}&i\text{ even},\\2S_{i+1}+S_{i+3}+3X_i+3X_{i+2}&i\text{ odd}.\end{cases}\end{equation}
+
+\emph{Claim.} $S_0\le Cm^2$ and for $1\le j\le M-1$: \[S_{2j}\le C\bigl(m^2+G_{j+1}+\min(mG_j,\ G_{j+1}\log m)\bigr),\] and $S_{2j}=0$ for $j\ge M$.
+Level $1$ of the even net contributes at most $\frac{19}8G_{j+1}$. Small nodes, switches and remainder nodes contribute at most $77|\mathcal A|\le Cm^2$. Consider the big nodes of one side at level $\ell\ge2$ of the even net: each is reached by $2^{b_\ell}$ walks from level $1$ of its side, so $2^{b_\ell}\sum\nu_{2j}\le\frac{19}{16}G_{\ell+j}$, i.e.\ $\sum\nu_{2j}\le\frac{19}{16}q_\ell G_{\ell+j}/G_\ell$. By (L5) and $q_\ell\le64+Cm/\ell$, summing over $\ell\geq 2$ gives at most
+\[C\,G_j\sum_\ell\frac{q_\ell}{\ell+1}\le CmG_j\qquad\text{and at most}\qquad C\,\frac{G_{j+1}}{G_1}\sum_{\ell\ge2}q_\ell\le C\,G_{j+1}\log m .\]
+For the odd net the same computation, now including level $1$ where $q^\circ_1=O_1$, gives the bound $C\min(mO_j,\,O_{j+1}\log m)$, where $O_M:=0$. As $O\le G$, this proves the claim.
+
+Let $i=2j$, so $X_i=G_{j+1}\geq 1$. Then $S_{2j+2}\le C(m^2+G_{j+2}+mG_{j+1})\le Cm^2G_{j+1}$, as $G_{j+2}\le CmG_{j+1}$; $S_{2j}\le C(m^2+G_{j+1}\log m)\le Cm^2G_{j+1}$; $X_{i+1}\le G_{j+1}$.
+Let $i=2j+1$, so $X_i=O_{j+1}\ge1$, and $G_{j+2}\le CmO_{j+1}$ by (L3). Then $S_{2j+2}\le C(m^2+G_{j+2}\log m)\le Cm^2O_{j+1}$; $S_{2j+4}\le C(m^2+G_{j+3}+mG_{j+2})\le C(m^2+mG_{j+2})\le Cm^2O_{j+1}$; $X_{i+2}=O_{j+2}\le CmO_{j+1}$. With \eqref{wS} the lemma follows.
+\end{proof}
+
+\section{Proof of Theorem~\ref{main}}
+Take $m$ even and large, the network above, and $K\ge C_3m^2$ with $C_3$ to be chosen; $c=m/(4\rho)=m/400$.
+
+\medskip\noindent\textbf{Step 1: rewriting $F$.} Define $u_j$ for $j\ge1$ by $u_j=0$ for $j\ge m$ and $K'u_j+u_{j+1}=w_j$ for $1\le j<m$. By Lemma~\ref{w} and $X_{i+1}\le2\rho^2mX_i$,
+\begin{equation}\label{u}|u_{i+1}|\le\sum_{r\ge0}\frac{|w_{i+1+r}|}{K'^{\,r+1}}\le\frac{2C_2m^2}{K'}X_i\qquad(0\le i\le m-2).\end{equation}
+Since $\lambda\Phi=\sum_{i=0}^{m-2}f_i\lambda^{-1-i}$ and $(K'+\lambda)\sum_{j\ge1}u_j\lambda^{-j}=u_1+\sum_{j\ge1}w_j\lambda^{-j}$,
+\[F=(K'+\lambda)\sum_{i=0}^{m-2}x_i\lambda^{-1-i}+n\lambda+T,\qquad x_i=f_i+u_{i+1},\quad T=K'+w_0-u_1,\]
+where the terms $\lambda^2$ cancel and the coefficient of $\lambda$ is $K'+1+w_{-1}=K+2|\mathcal A|+1=n$. The numbers $u_j,T$ do not depend on the digits.
+
+\medskip\noindent\textbf{Step 2: patching.} We want integers $f_i$ such that $\lambda^{m-1}F$ is the polynomial $\Pi$ of Lemma~\ref{zero}. For real $a$ let $n\lambda^{1-m}(C_m+aC_{m-1})=n\lambda+na+\sum_{i=0}^{m-2}n\tau_i\lambda^{-1-i}$, so $\tau_i=X_i$ for $i$ even and $\tau_i=aX_i$ for $i$ odd. Let $x^{(0)}_{m-1}=0$, $K'x^{(0)}_i+x^{(0)}_{i+1}=n\tau_i$, and choose $a$ with
+\[T+x^{(0)}_0=na .\]
+This is a linear equation for $a$: $x_0^{(0)}=\sum_r(-1)^rn\tau_r/K'^{\,r+1}$ is affine in $a$ with slope $O(m/K')$ and constant term $O(m)$, while $T=K'+O(m^2)$ and $n=K'+O(m^2)$. So $a$ exists and $|a-1|\le C\,m^2/K$. With these choices
+\[(K'+\lambda)\sum_ix_i^{(0)}\lambda^{-1-i}+n\lambda+T=n\lambda^{1-m}(C_m+aC_{m-1}).\]
+Now proceed for $i=0,1,\dots,m-2$. Given real numbers $x^{(i)}_0,\dots,x^{(i)}_{m-2}$, let $f_i$ be an integer nearest to $x_i^{(i)}-u_{i+1}$, $\eta_i=f_i+u_{i+1}-x_i^{(i)}\in[-\frac12,\frac12]$, and let $x^{(i+1)}$ be defined by
+\[\sum_kx_k^{(i+1)}\lambda^{-1-k}=\sum_kx^{(i)}_k\lambda^{-1-k}+\eta_i\lambda^{1-m}C_{m-2-i}(\lambda).\]
+As $C_{m-2-i}$ is monic of degree $m-2-i$, this changes only $x_k$ with $k\ge i$, $k\equiv i\pmod 2$, and makes $x_i=f_i+u_{i+1}$. After the last step $x_i=f_i+u_{i+1}$ for all $i$, and
+\begin{equation}\label{Pi}\lambda^{m-1}\Bigl[(K'+\lambda)\sum_ix_i\lambda^{-1-i}+n\lambda+T\Bigr]=nC_m+naC_{m-1}+\sum_{i=0}^{m-2}\eta_i(K'+\lambda)C_{m-2-i}.\end{equation}
+
+\medskip\noindent\textbf{Step 3: the $f_i$ are realisable.} We have $x_i^{(0)}=\frac n{K'}\tau_i\bigl(1+O(m/K')\bigr)=X_i(1+O(m^2/K))$. The patches change $x_i$ before its own turn by at most $\frac12\sum_{p\ge1}\rho^{2p}\ell_{m-2-i+2p,\,p}$, the sum being over $p\le i/2$. If $i=2j$ put $P=j+1-p\in[1,j]$; then $\rho^{2p}\ell_{m-2P,\,j+1-P}\le\rho^{-2P}X_i$ by (L2). If $i=2j+1$, similarly $\rho^{2p}\ell_{m-1-2P,\,j+1-P}\le\rho^{-2P}X_i$. So the total change is at most $X_i/(\rho^2-1)$. With \eqref{u} and $|\eta_i|\le\frac12$,
+\[|f_i-X_i|\le X_i\Bigl(\frac{1.1}{\rho^2-1}+\frac{C_4m^2}K\Bigr)+\frac12 .\]
+As $X_i\ge\rho^2(m-1)$ by (L4), this is less than $X_i/8$ if $C_3$ is a large enough constant and $m$ is large. By Lemma~\ref{net}(a) we can choose the digits so that the network has these $f_i$. By Step~1, $\lambda^{m-1}F$ is \eqref{Pi}, and Lemma~\ref{zero} (with $K'\leq n$, $a\le\frac54$) shows $F(\lambda)\ne0$ for $\re\lambda\le-1/c=-4\rho/m$. By Lemma~\ref{spec} condition (ii) of Lemma~\ref{red} holds.
+
+\medskip\noindent\textbf{Step 4: positivity.} We check the hypotheses of Lemma~\ref{pos}. Call the nodes with $D(\alpha)\ne\varnothing$ \emph{special}; they are the on-nodes with numbers $<Q_*$ at level $1$ of the even net, of both sides. For all other $\beta$, $g_\beta=\hat g_\beta=\sum_pc^{2p}\nu_{2p}(\beta)\geq 1$. For special $\alpha$ and $0\le p\le M-2$ let $e_p(\alpha)$, $o_p(\alpha)$ be the number of walks from $\alpha$ that start with an $S$-step, resp.\ the $D$-step, and then make $p$ further $S$-steps. Then
+\[g_\alpha=1+\sum_{p=0}^{M-2}c^{2p}\bigl(c^2e_p(\alpha)-c\,o_p(\alpha)\bigr).\]
+
+\emph{Claim: $c\,e_p(\alpha)\ge2\,o_p(\alpha)$.} Let $\alpha$ have side $Z$. All side-$Z$ big nodes at level $2$ have the parent set $\mathcal P^Z_2(b_2)$, which is the set of special nodes of side $Z$. So $e_p(\alpha)\ge B$, the number of walks with $p$ steps from these big nodes. The number of walks to on-nodes of level $p+2$ on side $Z$ is at least $\frac{13}{16}G_{p+2}$. Each passes through a big node of level $2$ or a small one, so by Lemma~\ref{small} $\frac{13}{16}G_{p+2}\le Q_*B+2\cdot2^{b_2}=Q_*(B+2)$. As $G_{p+2}\ge G_2\geq 32Q_*$, we get $B\ge\frac{13}{16}\frac{G_{p+2}}{Q_*}-2\ge\frac34\frac{G_{p+2}}{Q_*}\ge\frac56\frac{G_{p+2}}{G_1}$, using $Q_*\le Q_1\le\frac78G_1$.
+
+On the other hand $|D(\alpha)|\le\lceil(Q_1^\circ+\Sigma_1^\circ)/Q_*\rceil\le3$ for large $m$, since $Q_1^\circ+\Sigma_1^\circ\le\frac98O_1$ and $Q_*\ge\frac25G_1$. Let $\beta\in D(\alpha)$. If $p=0$, $\nu_0(\beta)=1$. If $p\ge1$, a walk from $\beta$ passes at level $2$ of the odd net through a big node or switch, or a small node, or ends in the remainder node. The first kind contributes at most $\frac{19}{16}O_{p+1}/2^{b_2^\circ}\le3\,O_{p+1}/O_1$ by Lemma~\ref{q}(d), the others at most $2b_2^\circ+1\le C\log m$. Since $O_{p+1}/O_1\ge O_2/O_1\geq m$ for large $m$, in all cases $\nu_{2p}(\beta)\le4\,O_{p+1}/O_1$. So $o_p(\alpha)\le12\,O_{p+1}/O_1$. With (L3) and $O_1=\frac{m-1}mG_1$,
+\[\frac{o_p(\alpha)}{e_p(\alpha)}\le\frac{12\cdot6}5\cdot\frac{G_1}{O_1}\cdot\frac{O_{p+1}}{G_{p+2}}\le15\cdot\frac m{2\rho^2}=\frac{7.5\,m}{\rho^2}.\]
+For $\rho=100$ the right side is $\frac{3m}{4000}<\frac m{800}=\frac c2$, which proves the claim.
+
+By the claim $g_\alpha\ge1+\frac12c^2\sum_pc^{2p}e_p(\alpha)>0$ for special $\alpha$, and this also holds for the other nodes $\alpha$ of level $1$ of the even net, with $e_p(\alpha)$ defined in the same way. Let $E^X_p=\sum_{\alpha\in H}e_p(\alpha)$, let $E^Y_p$ be the same sum over the side-$Y$ on-nodes and unselected switches of level $1$ of the even net, and $\Gamma^Z=\sum_pc^{2p}E^Z_p$. We have $E^X_p\ge\frac{13}{16}G_{p+2}$ and $E^Y_p\le\frac{19}{16}G_{p+2}$, so $\Gamma^Y\le\frac32\Gamma^X$. Summing over $H$,
+\[g_H\ge1\quad\text{and}\quad g_H\ge\tfrac12c^2\,\Gamma^X .\]
+It remains to bound $\hat g_\beta$ for every $\beta\in\mathcal A$; let $c\ge4$.
+\begin{itemize}[nosep]
+\item $\beta$ at level $1$ of the even net: $\hat g_\beta=1+c^2\sum_pc^{2p}e_p(\beta)\le1+\frac32c^2\Gamma^X\le4g_H$.
+\item $\beta$ at a level $\ge2$ of the even net: along an $S$-step $\gamma\to\gamma'$ from a non-special $\gamma$ one has $g_\gamma\ge1+c^2g_{\gamma'}$. So $\hat g_\beta=g_\beta\le\sum_{S(\alpha)}g_\gamma=\sum_pc^{2p}e_p(\alpha)\le\frac32\Gamma^X\le3g_H/c^2$ for some $\alpha$ at level $1$.
+\item $\beta$ in the odd net: similarly $\hat g_\beta=g_\beta\le\sum_{D(\alpha)}g_\gamma=\sum_pc^{2p}o_p(\alpha)\le\frac c2\sum_pc^{2p}e_p(\alpha)\le\frac{3c}4\Gamma^X\le\frac{3}{2c}g_H$ for some special $\alpha$.
+\end{itemize}
+In all cases $\hat g_\beta\le c\,g_H$. By Lemma~\ref{pos} condition (i) of Lemma~\ref{red} holds.
+
+\medskip\noindent\textbf{Step 5: conclusion.} For every large even $m$ and every integer $K\ge C_3m^2$ we have a network with $n=1+K+2|\mathcal A|$ vertices and $q^*(n)\ge\frac m{400}-1$. Here $|\mathcal A|\le C_1m^2$ depends only on $m$, so $n$ takes every integer value $\ge C_5m^2$. Given a large $n$, let $m$ be the largest even integer with $C_5m^2\le n$. Then $m\ge\sqrt{n/C_5}-2$ and $q^*(n)\ge c_0\sqrt n$.\hfill$\qed$
+
+\section*{Remarks}
+\begin{enumerate}[nosep]
+\item No attempt was made to optimise constants; those of the proof are very poor. The accompanying program builds the network with much smaller parameters and checks conditions (i) and (ii) in exact integer and rational arithmetic, for instance $q=13.75$ with $n=242{,}731$.
+\item The upper bound $q^*(n)=o(n)$ is due to a computer-assisted (Lean) proof submitted to the Left to Solve project by \emph{bigdog69-lab} in December 2026. The exponent $\frac12$ in Theorem~\ref{main} comes from the $\Theta(m)$ binary digits that are kept at each of the $\Theta(m)$ levels. We do not know whether it is optimal.
+\item Theorem~\ref{main} has also been proved in Lean~4 with Mathlib (axioms: \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), for the statement registered by the Lean4Human project. The formal proof follows the plan above but uses a simplified core and other constants ($c_0=10^{-12}$), so it verifies the theorem and not each line of this text.
+\end{enumerate}
+
+\begin{thebibliography}{9}\small
+\bibitem{CGM} C. Curto, J. Geneson, K. Morrison, Stable fixed points of combinatorial threshold-linear networks, \emph{Adv. Appl. Math.} 154 (2024), 102652; arXiv:1909.02947.
+\bibitem{G} J. Geneson, A six-neuron counterexample to the target-free clique conjecture, arXiv:2607.21396.
+\bibitem{L1} W. Liu, Unbounded parameter thresholds for non-clique stable fixed points in combinatorial threshold-linear networks, arXiv:2612.00072 (the square-root question is in Section~5).
+\bibitem{L2} W. Liu, Super-logarithmic parameter thresholds for non-clique stable fixed points in combinatorial threshold-linear networks, arXiv:2612.31900 (Section~7, Problem~1).
+\bibitem{BD} bigdog69-lab, A sublinear bound for the clique-rule threshold, github.com/lefttosolve2/open-math-agents, pull request 387934.
+\end{thebibliography}
+\end{document}
