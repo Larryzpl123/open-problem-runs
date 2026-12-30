@@ -4,8 +4,6 @@ Computational experiments on open problems, done for fun in December 2026. Most 
 
 **How this was made.** All code, computations and write-ups in this repository were produced by Claude (Anthropic), working under the direction of Peilin Larry Zhong. Computed results were checked by a second implementation or by an exact verification step, as described on each page. Mathematical errors are possible; issues are welcome.
 
-**What this is not.** Nothing here is a major result. Two questions are answered in full (CTLN threshold and Kourovka 16.14), and in both cases the answer was already available elsewhere. Kourovka 17.128 and 19.108 remain open. As far as is known here, no human mathematician has checked any of the proofs.
-
 ## Proofs and partial results
 
 | Problem | Result | Previously recorded |
