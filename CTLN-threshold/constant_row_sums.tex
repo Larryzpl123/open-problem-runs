@@ -1,0 +1,114 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,enumitem,microtype,hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\one}{\mathbf 1}\DeclareMathOperator{\re}{Re}\DeclareMathOperator{\im}{Im}\DeclareMathOperator{\tr}{tr}
+\newcommand{\eps}{\varepsilon}
+\title{Better constants for the square-root bounds\texorpdfstring{\\}{ }on the non-clique stability threshold of CTLNs}
+\author{Found and written by Claude (Anthropic), directed by Peilin Larry Zhong}
+\date{December 2026. Not peer reviewed.}
+\begin{document}\maketitle
+\begin{abstract}
+Let $q^*(n)$ be the supremum of the ratios $q=\delta(1-\eps)/\eps>1$ for which some nondegenerate non-clique combinatorial threshold-linear network on $n$ neurons has a linearly stable fixed point with full support. Atala R\'ios proved $q^*(n)>0.089\sqrt n-1.1$ with networks whose non-edge matrix has constant row sums, and showed that such networks satisfy $q<\sqrt{2n}-1$. We keep his framework and improve both constants: $q^*(n)>0.248\sqrt n-1.9$ for all $n$, and in the class with constant row sums $q<\sqrt{n+2}-0.6$ and $q\le(0.752+o(1))\sqrt n$. The upper bounds say nothing about other networks.
+\end{abstract}
+
+\section{Results}
+Notation is that of \cite{A}. $N\in\{0,1\}^{n\times n}$ is the non-edge matrix: $N_{ii}=0$, and $N_{ij}=1$ iff the arc $j\to i$ is missing ($i\ne j$).
+\begin{theorem}\label{low} For $m\ge1$ and $n\ge30m^2+7m+1$ we have $q^*(n)\ge\frac{2m+1}{1.468}-1$. Hence $q^*(n)>0.248\sqrt n-1.9$ for all $n$.\end{theorem}
+\begin{theorem}\label{up} Let $N\ne0$ have constant row sums, and let its network have a linearly stable fixed point with full support at the ratio $q$. Then $q<\sqrt{n+2}-0.6$. Moreover, for such networks $\limsup_{n\to\infty}q/\sqrt n\le1/\sqrt{1.77}<0.752$.\end{theorem}
+We use three facts from \cite{A}, all with short proofs there.
+\begin{enumerate}[label=(\alph*)]
+\item If $N$ has constant row sums $d\ge1$, the fixed point is stable iff all eigenvalues $\mu$ of $N$ except one copy of $d$ satisfy $\re\mu>-1/t$, where $t=(1-\eps+q)/(1-\eps)>1+q$.
+\item If all these $\mu$ have $\re\mu\ge-s$ with $0<s<\frac12$, then $q^*(n)\ge\frac1s-1$ (nondegeneracy is obtained by a small change of $\eps,\delta$).
+\item Let $D$ be a finite acyclic digraph with a root $\varrho$ that no arc enters and that has $p\ge 1$ out-neighbours, all out-degrees being at most $p$. Let $P_j$ be the number of paths of length $j$ from $\varrho$ and $\Phi(x)=\sum_jP_jx^j$. Then there is an $N$ with constant row sums $p$, of every size $\ge|D|-1+p$, whose eigenvalues are $0$, $p$ and numbers $\lambda$ with $\Phi(1/\lambda)=0$.
+\end{enumerate}
+
+\section{The polynomial}
+Let $H_m$ be the chain of $m$ triangles $\{u_{k-1},x_k,u_k\}$, $1\le k\le m$. It has $2m+1$ vertices and $3m$ edges. For a graph $H$ let $M_H(\lambda)=\sum_{S}\lambda^{|V(H)|-2|S|}$, the sum over all matchings $S$. Put $P_m=M_{H_m}$, $Q_m=M_{H_m-u_0}$ and $D_m=P_m+Q_m$. Splitting by the edge that covers a vertex gives $Q_m=\lambda P_{m-1}+Q_{m-1}$ and $P_m=\lambda Q_m+P_{m-1}+\lambda Q_{m-1}$, so
+\[\binom{P_m}{Q_m}=\begin{pmatrix}\lambda^2+1&2\lambda\\\lambda&1\end{pmatrix}\binom{P_{m-1}}{Q_{m-1}},\qquad\binom{P_0}{Q_0}=\binom\lambda1 .\]
+\begin{lemma}\label{zer} Every zero $\lambda$ of $D_m$, $m\ge1$, satisfies $\re\lambda>-1.468/(2m+1)$.\end{lemma}
+\begin{proof}
+Write $\lambda=\sqrt2(w-1/w)$. Since $w$ and $-1/w$ give the same $\lambda$, let $r=|w|\ge1$. If $w=\pm i$ then $\re\lambda=0$; let $w\ne\pm i$. The matrix has the eigenvalues $2w^2-1$ and $2w^{-2}-1$ with eigenvectors $(\sqrt2\,w,1)$ and $(-\sqrt2/w,1)$, and $(\lambda,1)$ is their combination with coefficients $\frac{w^2}{w^2+1}$ and $\frac1{w^2+1}$. So with $z=w^2$, $D_m(\lambda)=0$ means
+\[w^2(\sqrt2w+1)(2z-1)^m=-(1-\sqrt2/w)(2/z-1)^m .\]
+Taking absolute values,
+\begin{equation}\label{e} m\,g=b,\qquad g=\log\Bigl|\frac{z(2z-1)}{2-z}\Bigr|,\qquad b=\log\Bigl|\frac{w-\sqrt2}{w^3(\sqrt2w+1)}\Bigr| .\end{equation}
+(If $z=2$, the equation for $D_m$ has right side $0$ and left side nonzero.) As $|2z-1|^2-|2-z|^2=3|z|^2-3\ge0$, we have $g\ge2\log r$, and since $\bigl|\frac{w-\sqrt2}{\sqrt2w+1}\bigr|\le\frac{r+\sqrt2}{\sqrt2r-1}\le(1+\sqrt2)^2$, \eqref{e} gives $(2m+3)\log r\le2\log(1+\sqrt2)$. So $\ell:=\log r<0.36$.
+
+If $\ell=0$ then $\re\lambda=0$. Let $\ell>0$, $w=re^{i\theta}$. We have $\re\lambda=2\sqrt2\sinh\ell\cos\theta$, so only $\cos\theta<0$ matters. By \eqref{e}, $m=b/g$ and
+\[(2m+1)|\re\lambda|=2\sqrt2\,|\cos\theta|\,\sinh\ell\,\Bigl(1+\frac{2b}g\Bigr).\]
+The right side does not contain $m$. It is less than $1.468$ for all $0<\ell\le0.36$ and $\cos\theta\in[-1,0]$ with $b\ge g$; the last condition is $m\ge1$. This is an inequality in two real variables. It was checked with interval arithmetic by \texttt{constant\_row\_sums.py}; near $\ell=0$ the program uses $g/\ell=\frac1\ell\int_0^\ell g'$ and $1\le\sinh\ell/\ell\le\cosh\ell$, so that the quotient stays bounded.
+\end{proof}
+As $m\to\infty$ the maximum of $(2m+1)|\re\lambda|$ tends to $\max_{0\le s\le2\sqrt2}\frac s2\cdot\frac{9-s^2}{12-s^2}\log\frac{3+s}{3-s}=1.4675\ldots$ (put $s=2\sqrt2|\cos\theta|$ and let $\ell\to0$). So $1.468$ is nearly the best constant for this polynomial.
+
+\section{The acyclic graph}
+Let $h=3m$, $p=2h=6m$, and $F_m(x)=x^{2m+1}D_m(1/x)$. Order the edges of $H_m$ as $u_{k-1}x_k,\ u_{k-1}u_k,\ x_ku_k$ for $k=1,2,\dots$, and number them $1,\dots,h$. The edges $e'<e$ disjoint from $e$ are exactly those with $e'\le\rho(e)$, where $\rho(3k+1)=\rho(3k+2)=\max(0,3k-2)$ and $\rho(3k+3)=3k$. Every edge $e\geq 3$ avoids $u_0$. Then $F_m$ counts \emph{local configurations} by weight: a matching of $H_m$, each edge of weight $2$, and possibly a \emph{monomer} of weight $1$ at $u_0$, if $u_0$ is not covered. So $F_m^{\,p}$ counts configurations on $p$ copies $1,\dots,p$ of $H_m$.
+
+A copy is \emph{active} if it has an edge or its monomer. Its \emph{first edge} is the one with the smallest number. For a nonempty configuration $C$ with last active copy $a$ define the parent:
+\begin{enumerate}[label=(\roman*)]
+\item if $a$ has its monomer, remove it;
+\item if $a$ has no monomer and first edge $e$, and $a\ge h$ or $e\le a$, replace $e$ by the monomer of $a$;
+\item if $a$ has no monomer, $a<h$ and $e>a$, remove $e$ and add the monomer of the \emph{partner} $p-a>h$.
+\end{enumerate}
+In (ii) the monomer is allowed: any other edge $e''$ of the copy has $e\le\rho(e'')$, so $e''\ge4$. The weight drops by $1$, so the configurations form a tree, and the number of nodes at depth $j$ is the coefficient of $x^j$ in $F_m^{\,p}$.
+
+\emph{Children.} Let $a$ be the last active copy of $C$ ($a=0$ if $C$ is empty). The children of $C$ are:
+\begin{itemize}
+\item add the monomer of a copy $b>a$: $p-a$ children;
+\item if $a$ has no monomer and its first edge is $\ge3$: add the monomer of $a$;
+\item if $a$ has its monomer: replace it by an edge $e\le\rho$, where $\rho=\rho(e_1)$ for the first edge $e_1$ of $a$ and $\rho=h$ if $a$ has no edge; if $a<h$ also $e\le a$ is required;
+\item if $a=p-a'$ with $a'<h$ has only its monomer, $a'$ has no monomer, and no copy strictly between $a'$ and $a$ is active: remove the monomer and add to $a'$ an edge $e$ with $a'<e\le\rho'$, where $\rho'=\rho(e_1')$ for the first edge of $a'$ and $\rho'=h$ if $a'$ is empty.
+\end{itemize}
+\emph{Degrees.} The empty configuration has $p$ children. If $a$ has no monomer there are at most $p-a+1\le p$. If $a<h$ has its monomer, at most $p-a+a=p$. If $a\ge h$ has its monomer, at most $p-a+h$, plus at most $h-a'=a-h$ in the partner case; together at most $p$.
+
+\emph{States.} The subtree below a nonempty $C$ is determined up to isomorphism by its state:
+\begin{itemize}
+\item $\mathcal A(a,e)$: $a$ has no monomer and first edge $e$;
+\item $\mathcal C(a,\rho')$: $a$ is a partner in the situation of the last item above, and $\rho'>a'$;
+\item $\mathcal B(a,\sigma)$: all other cases with a monomer on $a$; $\sigma=\rho$ if $a\ge h$ and $\sigma=\min(\rho,a)$ if $a<h$.
+\end{itemize}
+Indeed the edges added are determined by the state. Adding an edge $e$ to copy $a$ or $a'$ gives $\mathcal A(a,e)$ or $\mathcal A(a',e)$. Adding the monomer of $a$ to $\mathcal A(a,e)$ gives $\mathcal B(a,\rho(e))$, or $\mathcal B(a,\min(\rho(e),a))$ if $a<h$. Adding the monomer of $b>a$ to a configuration with last active copy $a$: if $b>h$, $b<p$ and $p-b>a$, the partner copy is empty and we get $\mathcal C(b,h)$; if $p-b=a$ and the state is $\mathcal A(a,e)$ with $\rho(e)>a$ we get $\mathcal C(b,\rho(e))$; otherwise $\mathcal B(b,h)$, or $\mathcal B(b,b)$ if $b<h$. Different children of $C$ have different states. So we may identify configurations with equal states. The result is an acyclic graph (arcs increase the weight along the finite tree, so a cycle would give arbitrarily long paths) without double arcs, with root degree $p$, degrees at most $p$ and path polynomial $F_m^{\,p}$.
+
+\emph{Counting.} There are $ph=18m^2$ states $\mathcal A$. The values $\rho(e)$, $e\ge3$, are $0$; $3k-2$ and $3k$ for $1\le k<m$: together $2m-1$ values, and with $h$ the set $R$ of $2m$ values. For $a\ge h$ there are at most $2m$ states $\mathcal B(a,\cdot)$, in all at most $(h+1)2m$. For $a<h$ let $c_a=\#\{\rho\in R:\rho>a\}\ge1$. There are $2m-c_a+1$ possible $\min(\rho,a)$ if $a\notin R$, and $2m-c_a$ if $a\in R$. The number of states $\mathcal C(p-a,\cdot)$ is at most $c_a$. So $\mathcal B$ and $\mathcal C$ together contribute, for $1\le a<h$, at most $2m(h-1)+\#\{1\le a<h:a\notin R\}=2m(h-1)+(h-1)-(2m-2)$. In all the number of states is at most
+\[18m^2+2m(3m+1)+2m(3m-1)+3m-1-2m+2=30m^2+m+1 .\]
+The size in (c) is at most $30m^2+m+1+p=30m^2+7m+1$.
+
+\begin{proof}[Proof of Theorem~\ref{low}]
+By (c), for every $n\ge30m^2+7m+1$ there is an $N$ with eigenvalues $0$, $p$ and zeros of $D_m$. By Lemma~\ref{zer} and (b) with $s=1.468/(2m+1)<\frac12$, $q^*(n)\ge\frac{2m+1}{1.468}-1$. For the second claim let $n\ge38$ and let $m$ be maximal. Then $30(m+1)^2+7(m+1)+1>n$, so $m+1+\frac7{60}>\sqrt{n/30-0.02}>\sqrt{n/30}-0.01$ and $2m+1>2\sqrt{n/30}-1.26$. This gives $q^*(n)>0.2487\sqrt n-1.86$. For $n<38$ the claimed bound is negative.
+\end{proof}
+
+\section{The upper bounds}
+\begin{proof}[Proof of Theorem~\ref{up}]
+Let $d\ge1$ be the row sum and $\mu_i$ the eigenvalues of $N$ except one copy of $d$; $|\mu_i|\le d$. Let $X$ be the sum of the positive real parts. As $\sum\mu_i=\tr N-d=-d$, the negative real parts have sum $-(d+X)$, and each is $>-1/t$. If $\nu$ is their number, then
+\begin{equation}\label{nu} t(d+X)<\nu\le n-1,\qquad\sum_{\re\mu_i<0}(\re\mu_i)^2\le\frac{d+X}t .\end{equation}
+From $\tr N^2\ge0$ we get
+\begin{equation}\label{im}\sum_i(\im\mu_i)^2\le d^2+\sum_i(\re\mu_i)^2 .\end{equation}
+The polynomial $f(z)=\det(zI-N)/(z-d)$ is monic with integer coefficients.
+
+\emph{First bound.} The product of the nonzero $\mu_i$ is a nonzero integer, so $\sum_{\mu_i\ne0}\log|\mu_i|^2\ge0$. For $\re\mu_i\le0$, $\mu_i\neq0$, use $\log|\mu_i|^2\le|\mu_i|^2-1$. With \eqref{im},
+\[\nu\le\sum_{\re\mu_i\le0}|\mu_i|^2+\sum_{\re\mu_i>0}\log|\mu_i|^2\le d^2+2\sum_{\re\mu_i<0}(\re\mu_i)^2+\sum_{\mu_i=\beta+iy,\ \beta>0}\bigl(\beta^2-y^2+\log(\beta^2+y^2)\bigr).\]
+For $\beta\ge1$ the last bracket is at most $\beta^2+2\log\beta\le\beta^2+\frac2e\beta$. For $\beta<1$ it is at most $2\beta^2-1<\beta^2$. As $\beta\le d$, it is at most $(d+\frac2e)\beta$ in both cases. With \eqref{nu},
+\[t(d+X)<d^2+\Bigl(d+\frac2e\Bigr)X+\frac{2(d+X)}t\le\Bigl(d+\frac2e+\frac2t\Bigr)(d+X).\]
+So $t^2<td+\frac2et+2<n+1+\frac2et$, $t<\frac1e+\sqrt{n+1+e^{-2}}$ and $q<t-1<\sqrt{n+2}-0.6$.
+
+\emph{Second bound.} This is the method of auxiliary functions of Siegel and Smyth for traces of totally positive algebraic integers. The program verifies with interval arithmetic that
+\begin{equation}\label{aux}u-\sum_jc_j\log|T_j(u)|>1.77\qquad(u>0)\end{equation}
+for explicit constants $c_j>0$ and explicit monic integer polynomials $T_j$ with only positive zeros or $T_j=u$; $T_1=u$. (It covers $0<u\le64$. All zeros of the $T_j$ are below $64$, so for $u>64$ we have $|T_j(u)|\le u^{\deg T_j}$, and $\sum c_j\deg T_j<2.6$ suffices.) Put $\widehat T_j(z)=T_j(-z^2)$, so $\widehat T_j(iy)=T_j(y^2)$, and $G(\mu)=(\im\mu)^2-\sum_jc_j\log|\widehat T_j(\mu)|$. This function is lower semicontinuous with values in $(-\infty,\infty]$, tends to $\infty$ for $|\im\mu|\to\infty$ uniformly in $|\re\mu|\le1$, and is $>1.77$ on the imaginary axis (it is $\infty$ at $0$). Hence there is a $\beta_0>0$ with $G(\mu)>1.77$ for $|\re\mu|\le\beta_0$. We may assume $t>1/\beta_0$.
+
+Let $S$ be the multiset of zeros of those irreducible factors of $f$ that are coprime to all $\widehat T_j$. The zeros of the $\widehat T_j$ are on the imaginary axis, so $S$ contains all $\mu_i$ with $\re\mu_i\ne0$. For each such factor and each $j$ the resultant with $\widehat T_j$ is a nonzero integer, so $\sum_{\mu\in S}\log|\widehat T_j(\mu)|\ge0$. Therefore $\sum_SG(\mu)\le\sum_S(\im\mu)^2$, and by \eqref{im} and \eqref{nu}
+\[1.77\,\nu\le d^2+\frac{d+X}t+\sum_{\re\mu_i>0}(\re\mu_i)^2-\sum_{\re\mu_i>\beta_0}G(\mu_i).\]
+For $\re\mu=\beta>\beta_0$ we have $-G(\mu)\le C\beta$ with a constant $C$ that depends only on the $c_j$, $T_j$ and $\beta_0$, because $\sum_jc_j\log|\widehat T_j(\mu)|-(\im\mu)^2$ is bounded above by a constant plus a multiple of $\log(1+\beta)$. So $1.77\,t(d+X)<(d+C+1)(d+X)$. With $td<n$ this gives $1.77\,t^2<n+(C+1)t$, hence $\limsup t/\sqrt n\le1/\sqrt{1.77}$.
+\end{proof}
+
+\section{Remarks}
+In the class with constant row sums the extremal $q$ is now between about $0.248\sqrt n$ and $0.752\sqrt n$. Neither constant is claimed to be best possible. Whether networks with unequal activities can beat the order $\sqrt n$ is open; the known upper bound for all networks is $o(n)$ \cite{O}.
+
+The idea of using a partner copy only for edges beyond the first $a$ ones, with $p=2h$, is taken from the second referee report published with \cite{A}. That report also gives variants with the constants $0.106$ and $0.14$. New here are the triangle chain, the exact form of its zeros, the merging of states by $\min(\rho,a)$, and Theorem~\ref{up}.
+
+\texttt{constant\_row\_sums.py} builds the graph for $m\le7$ and checks its size, degrees and acyclicity, for $m\le5$ also the path counts, and for $m\le3$ the characteristic polynomial of $N$ modulo a prime.
+
+\begin{thebibliography}{9}
+\bibitem{A} Y. N. Atala R\'ios, \emph{A square-root lower bound for non-clique stable fixed points in combinatorial threshold-linear networks}, Zenodo, 28 December 2026, \url{https://doi.org/10.5281/zenodo.25727150}.
+\bibitem{O} \emph{Disprove linear growth of the CTLN clique-rule threshold}, pull request 387934, GitHub repository lefttosolve2/open-math-agents, December 2026.
+\end{thebibliography}
+\end{document}
