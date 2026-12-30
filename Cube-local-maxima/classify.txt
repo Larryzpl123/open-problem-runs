@@ -1,0 +1,28 @@
+n 4 r 2 T 2 | start classes 2 | nodes 1 | FOUND (0, 7) | 0s
+n 4 r 2 T 3 | start classes 1 | nodes 1 | none exists | 0s
+n 5 r 2 T 3 | start classes 2 | nodes 2 | FOUND (0, 15, 19) | 0s
+n 5 r 2 T 4 | start classes 2 | nodes 2 | none exists | 0s
+n 6 r 2 T 5 | start classes 1 | nodes 3 | FOUND (0, 7, 25, 42, 53) | 0s
+n 6 r 2 T 6 | start classes 1 | nodes 10 | none exists | 0s
+n 7 r 2 T 8 | start classes 8 | nodes 5 | FOUND (0, 7, 25, 43, 74, 85, 100, 127) | 1s
+n 7 r 2 T 9 | start classes 2 | nodes 82 | none exists | 7s
+n 4 r 3 T 2 | start classes 1 | nodes 2 | FOUND (0, 15) | 0s
+n 4 r 3 T 3 | start classes 0 | nodes 0 | none exists | 0s
+n 5 r 3 T 2 | start classes 2 | nodes 1 | FOUND (0, 15) | 0s
+n 5 r 3 T 3 | start classes 1 | nodes 1 | none exists | 0s
+n 6 r 3 T 3 | start classes 2 | nodes 3 | FOUND (0, 15, 51) | 0s
+n 6 r 3 T 4 | start classes 2 | nodes 2 | none exists | 0s
+n 7 r 3 T 5 | start classes 1 | nodes 3 | FOUND (0, 15, 51, 85, 106) | 0s
+n 7 r 3 T 6 | start classes 1 | nodes 10 | none exists | 0s
+n 8 r 3 T 8 | start classes 4 | nodes 5 | FOUND (0, 15, 51, 92, 149, 170, 195, 228) | 1s
+n 8 r 3 T 9 | start classes 1 | nodes 72 | none exists | 12s
+n 4 r 4 T 2 | start classes 1 | nodes 1 | none exists | 0s
+n 5 r 4 T 2 | start classes 1 | nodes 2 | FOUND (0, 31) | 0s
+n 5 r 4 T 3 | start classes 0 | nodes 0 | none exists | 0s
+n 6 r 4 T 2 | start classes 2 | nodes 1 | FOUND (0, 31) | 0s
+n 6 r 4 T 3 | start classes 1 | nodes 1 | none exists | 0s
+n 7 r 4 T 2 | start classes 3 | nodes 1 | FOUND (0, 31) | 0s
+n 7 r 4 T 3 | start classes 2 | nodes 2 | none exists | 0s
+n 8 r 4 T 3 | start classes 3 | nodes 2 | FOUND (0, 63, 199) | 0s
+n 8 r 4 T 4 | start classes 3 | nodes 3 | none exists | 1s
+n 8 r 2 T 15 | start classes 27 | nodes 2831 | none exists | 1243s

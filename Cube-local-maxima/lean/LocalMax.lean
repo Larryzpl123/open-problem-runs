@@ -1,0 +1,13 @@
+import LocalMax.Basic
+import LocalMax.Fourier
+import LocalMax.AdaptedBasis
+import LocalMax.Grading
+import LocalMax.GotsmanLinial
+import LocalMax.Main
+import LocalMax.Anticoncentration
+import LocalMax.Anticoncentration2
+import LocalMax.Moves
+import LocalMax.Separated
+import LocalMax.Theorem3
+import LocalMax.Sharp
+import LocalMax.SharpDegree
