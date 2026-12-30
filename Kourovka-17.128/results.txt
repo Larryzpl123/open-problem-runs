@@ -132,3 +132,22 @@ group orders 7^n for classes 1..8 predicted from the dimensions, n = 3 5 10 20 4
 L(7;6,6): dimension at most 760; V: 183416 words, 157368 nonzero coefficients, 666 letter contents
 V = 0 in L(7;6,6): True
 controls: V with random weights on the letter contents nonzero 50/50, single letter contents nonzero 49/50
+$ python3 theorem5_check.py
+p = 5: (P0) True, (P1) True, (P2) True
+p = 7: (P0) True, (P1) True, (P2) True
+p = 11: (P0) True, (P1) True, (P2) True
+p = 13: (P0) True, (P1) True, (P2) True
+$ python3 p7_class.py 2 12 store_class 77      # lines for single components omitted
+== k=2 total 114, by a+b degree 0..16: 0 2 4 10 16 22 28 16 16 0 0 0 0 0 0 0 0
+== k=3 total 692, by a+b degree 0..16: 0 2 7 18 37 74 111 138 132 90 58 12 13 0 0 0 0
+== k=4 total 3290, by a+b degree 0..16: 0 2 8 26 72 164 316 484 660 670 449 256 100 68 15 0 0
+== k=5 total 12900, by a+b degree 0..16: 0 2 8 38 117 316 700 1332 2171 2760 2654 1466 826 312 150 48 0
+== k=6 total 18903, by a+b degree 0..16: 0 0 8 40 148 434 1080 2240 3777 4886 3509 1754 663 364 0 0 0
+== k=7 total 8415, by a+b degree 0..16: 0 0 5 36 137 434 1082 2016 2653 1338 594 120 0 0 0 0 0
+== k=8 total 980, by a+b degree 0..16: 0 0 4 22 85 234 375 206 54 0 0 0 0 0 0 0 0
+== k=9 total 58, by a+b degree 0..16: 0 0 1 10 21 12 14 0 0 0 0 0 0 0 0 0 0
+== k=10 total 4, by a+b degree 0..16: 0 0 0 4 0 0 0 0 0 0 0 0 0 0 0 0 0
+== k=11 total 0, by a+b degree 0..16: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+== k=12 total 0, by a+b degree 0..16: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+L(k;i,j) = 0 in the quotient for all i+j = 16, k = 2..12: True
+c-degrees k with R(k;i,j) = 0 for all i+j <= 16: 11 12

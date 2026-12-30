@@ -180,3 +180,129 @@ This step works for every p >= 5 with q = p, n = 3p-2, as long as V below has p-
 By Lemma 4 and the claim, c^7 = 1 in G, a contradiction. This proves Theorem 4, given the output of the program. Two runs with different random seeds gave this result.
 
 Controls: V splits into 666 parts according to the multiset of letters. V with random weights on these parts was nonzero in 50 of 50 trials, and single parts were nonzero in 49 of 50 trials. So V = 0 depends on the exact coefficients.
+
+## Theorem 5
+
+**For every prime p, if T'' is contained in the centre of T, then T has exponent p.**
+
+For p = 2 and p = 3 the answer to the problem is yes for every T, because the Hughes conjecture holds for these primes (Hughes; Straus and Szekeres). Let p >= 5. The case T'' = 1 is Theorem 2.
+
+### Reduction
+
+Let G_n be the quotient of F by all w^p with w outside N, by [N'',N] and by gamma_{n+1}(F). If there is a counterexample, then c^p != 1 in some G_n. Take the smallest such n. The facts (1) to (6) and Lemma 4 hold for G = G_n with the same proofs, because the endomorphisms used there respect the relation [N'',N] = 1. In addition the elements [[u,v],x] with u, v in L' and x in L map to 1. So each M(k;i,j) is an image of the c-degree k part of the Lie algebra Q = L/[L'',L]. By (3) and (4), c^p lies in the sum of the M(k;i,j) with k >= p. So it is enough to prove:
+
+**Proposition.** *The part Q_p of c-degree p in Q is 0* (and so Q_k = 0 for k >= p).
+
+In Q the elements [u,v] with u, v in Q' are central. A *letter* is an element cμ, where μ is a monomial in D_a, D_b; its degree |μ| is the number of factors, and cμ = 0 if |μ| >= p-1 by (E1).
+
+### Notation
+
+Let y_1, ..., y_p be letters. For distinct k, l, b let W_b^{kl} be the product [y_k, y_l, ..., y_b], left-normed, where the dots are the other p-3 letters in some order. The order does not matter: exchanging two neighbours there changes the product by [[u,[x,y]], ..., y_b] with u, [x,y] in Q', which is 0. The W_b^{kl} span Q_p. They are functions of (y_1,...,y_p), and permuting the letters permutes the indices. We have
+
+- (a) W_b^{kl} = -W_b^{lk} and W_b^{kl} + W_b^{lm} + W_b^{mk} = 0.
+- (b) Put F_{ab|kl} = W_b^{kl} - W_a^{kl}. This is [[y_k,y_l,...],[y_a,y_b]] with the other p-4 letters in the dots. As [ux,v] = -[u,vx] for u, v in Q' and a letter x, moving p-4 letters (an odd number) to the other side gives F_{ab|kl} = F_{kl|ab}. By (a), F_{ab|kl} is skew in a,b and in k,l and satisfies the cyclic identity in each pair.
+
+For a derivation d = D_a or D_b let T_i be the operator that replaces y_i by y_i d, and T_i' the same for a second derivation d'. All these operators commute. Applying d to a product applies D = T_1 + ... + T_p.
+
+### Three relations
+
+Each is (E3) or its case without derivations, evaluated in Q. In the sums b runs over all indices not named otherwise. Constant factors (p-3)! or (p-4)! are omitted.
+
+- **(P0)** Start y_i, and all other letters: sum over j != b of W_b^{ij} = 0.
+- **(P1)** Start [y_k,y_l], the other p-2 letters and d: sum over b of (T_b - T_k - T_l) W_b^{kl} = 0.
+- **(P2)** Start [y_k,y_l,y_m], the other p-3 letters, d and d': sum over b of Op_b W_b^{kl} = 0. With T_0 = T_k+T_l+T_m, Y = sum of the T_x over x not in {k,l,m,b}, and Z = sum of the T_xT_x' over the same x,
+  Op_b = 2T_0T_0' - (T_0T_b' + T_bT_0') + (1/2)(T_0Y' + YT_0') + 2T_bT_b' + (1/2)(T_bY' + YT_b') + (1/2)YY' + (1/2)Z.
+
+*Proof of (P1).* Fix the last letter y_b. A derivation inserted after r of the p-2 letters acts on y_k, y_l and on these r letters. Over r = 0..p-2 this gives (p-1)(T_k+T_l) + T_b, and a letter in position t <= p-3 gets p-1-t. The average of p-1-t over t is (2 + ... + (p-2))/(p-3), and 2 + ... + (p-2) = p(p-3)/2 is 0 mod p.
+
+*Proof of (P2).* Let N = p-3 and let X_r be T_0 plus the T_x of the first r letters. Inserting d and d' in all ways gives the sum over r, r' of X_rX_{r'}' plus the sum over r of X_rX_r'. A letter in position t occurs in w = N+1-t of the X_r. For y_b, w = 1; for T_0, w = N+1 = -2. For the other p-4 letters w runs over 2..p-3, and modulo p: the mean of w is -1/2, the mean of w^2 is 3/2, the mean of w_xw_y for x != y is 1/2, and the mean of min(w_x,w_y) is 0. Collecting terms gives Op_b. (`theorem5_check.py` compares (P0), (P1), (P2) with a direct expansion for p = 5, 7, 11, 13.)
+
+### Two auxiliary functions
+
+**Lemma 5.** *There are functions b_{ij} = b_{ji} (i != j) of the letters, permuted with the letters, with F_{ij|kl} = b_{ik} + b_{jl} - b_{il} - b_{jk} and with the sum of the b_{ij} over j != i equal to 0 for every i. They are linear combinations of the W_b^{kl}.*
+
+- Put b_{ik} = (1/2) sum of F_{ij|kl} over ordered pairs (j,l) of distinct indices outside {i,k}. It is symmetric by (b), and its sum over k is 0 because F is skew in k,l. A direct count, using p = 0, shows: if F has the stated form for some b with zero sums, this formula gives back b. So the difference F° between F and the form built from b has all properties of F, and the sum of F°_{ij|kl} over j, l is 0 for all i, k. We show F° = 0 and write F for F°.
+- For i outside {k,l} let a_i^{kl} = -(1/2) sum over j of F_{ij|kl}. By the cyclic identity F_{ij|kl} = a_i^{kl} - a_j^{kl}, and the sum of a_i^{kl} over i is 0. By assumption the sum of a_i^{kl} over l is 0.
+- By the cyclic identity in k,l,m, γ_{klm} = a_i^{kl} + a_i^{lm} + a_i^{mk} does not depend on i. Adding over m outside {i,k,l} gives (p-3+1+1)a_i^{kl} = -a_i^{kl} on the right. So a_i^{kl} = γ_{kli} - Γ_{kl}, where Γ_{kl} is the sum of γ_{klm} over all m. Adding over i gives 0 = Γ_{kl} - (p-2)Γ_{kl} = 3Γ_{kl}. So a_i^{kl} = γ_{ikl}, which is alternating in i,k,l, and F_{ij|kl} = γ_{ikl} - γ_{jkl}.
+- F_{ij|kl} = F_{kl|ij} reads γ_{ikl} - γ_{jkl} = γ_{ijk} - γ_{ijl}. Replacing j,k,l by k,l,j cyclically gives -γ_{ijl} - γ_{jkl} = γ_{ikl} + γ_{ijk}. Adding the two equations, γ_{ikl} = -γ_{ijl} for all distinct i,j,k,l. With a fifth index m: γ_{ikl} = -γ_{iml} = γ_{ijl}. So γ = 0.
+
+By Lemma 5 and the definition of F, W_b^{kl} + b_{bk} - b_{bl} does not depend on b. Call it -(1/2)u_{kl}:
+
+- (7) W_b^{kl} = b_{bl} - b_{bk} - (1/2)u_{kl}.
+
+By (a), u_{kl} = -u_{lk} and u_{kl} + u_{lm} + u_{mk} = 0. Substituting (7) in (P0), the b-terms cancel and
+
+- (8) the sum of u_{kl} over l != k is 0.
+
+### Induction on the degree
+
+We show by induction on m that all W_b^{kl} vanish when the letters have total degree m. For m = 0 all letters are equal to c and W_b^{kl} = 0 by (a). Let m >= 1. We use only (a), (b), (P0), (P1), (P2), the behaviour under permutations and W = 0 if some letter is 0. Let q be a symmetric polynomial without constant term in the operators T_i, T_i' (permuted together). The functions qW have all these properties too, so by induction they vanish on letters of total degree less than m. In other words:
+
+- (9) *q kills all W, b and u of total degree m, for every symmetric q without constant term.* In particular D = 0 and T_1T_1' + ... + T_pT_p' = 0 on them.
+
+**Consequence of (P1).** Insert (7) in (P1) and use D = 0 and Lemma 5: the sum over b of T_b(b_{bk} - b_{bl}) is -(1/2)(T_k+T_l)u_{kl}. With θ_k = sum over b of T_b b_{bk} this is
+
+(T_k - T_l)b_{kl} + θ_k - θ_l = -(1/2)(T_k+T_l)u_{kl}.
+
+Add over l != k. By (8) and Lemma 5 the left side is -θ_k minus the sum of all θ, and the right side is -(1/2)V_k with V_k = sum over l of T_l u_{kl}. Here V_k - V_l = Du_{kl} = 0 by the cyclic identity. So θ_k does not depend on k, and
+
+- (10) (T_k - T_l)b_{kl} = -(1/2)(T_k + T_l)u_{kl}.
+
+**Consequence of (P2).** By (9), Y = -T_0 - T_b and Z = -s - T_mT_m' - T_bT_b' with s = T_kT_k' + T_lT_l'. Then
+
+Op_b = (3/2)T_0T_0' - (3/2)(T_0T_b' + T_bT_0') + T_bT_b' - (1/2)(s + T_mT_m').
+
+Put w = T_k+T_l, w' = T_k'+T_l', B = b_{km} - b_{lm}, u = u_{kl}, ψ_k = sum over b of T_bT_b' b_{bk} and Θ = ψ_l - ψ_k - (T_kT_k' - T_lT_l')b_{kl}. From (7), (9) and the consequence of (P1), summing over b outside {k,l,m}:
+
+- sum of W_b^{kl} = B + (3/2)u;
+- sum of T_bW_b^{kl} = wu + (1/2)T_mu + T_mB;
+- sum of T_bT_b'W_b^{kl} = Θ + T_mT_m'B + (1/2)(s + T_mT_m')u.
+
+With c = -(3/2)ww' + (1/2)s, (P2) becomes
+
+-(T_mT_m' + c)B + [ (1/2)T_mT_m' - (3/4)ww' - (1/4)s ]u + Θ = 0.
+
+Add over all m outside {k,l}. The sum of B is 0, the sum of T_mT_m'B is -Θ, and the sum of T_mT_m' is -s. This gives -Θ + (3/2)ww'u = 0. Insert Θ = (3/2)ww'u:
+
+- (11) (T_mT_m' + c)(b_{km} - b_{lm}) = (1/2)(T_mT_m' - c)u_{kl}, where -c = T_kT_k' + T_lT_l' + (3/2)(T_kT_l' + T_lT_k').
+
+**Evaluation.** Write (μ_1, μ_2, ...) for the letters cμ_1, cμ_2, ..., the remaining letters being c. Let M be a monomial of degree m, and for a divisor ν of M put
+
+β_ν = b_{12}(M/ν, ν), x_ν = u_{12}(M/ν, ν).
+
+Exchanging the letters 1 and 2 gives β_{M/ν} = β_ν and x_{M/ν} = -x_ν.
+
+- *β_ν = 0 and x_ν = 0 for ν = 1.* Evaluate the zero sums of Lemma 5 (i = 1) and (8) (k = 1) at (M, 1, 1, ...). In each sum all p-1 terms are equal, so p-1 times the value is 0.
+- *More than two letters.* Let ρ != 1. The sum over j of the operators that multiply y_j by ρ is symmetric, so by (9) it kills b_{12} and u_{12}. At letters (μ,ν) with μνρ = M this gives b_{12}(μ,ν,ρ) = (1/2)(b_{12}(μρ,ν) + b_{12}(μ,νρ)), and the same for u_{12}, since p-2 = -2. In general the value at letters with r-1 letters (counting positions 1 and 2) and a further one is, up to the factor r-1 != 0 mod p, a sum of values with fewer letters. So **if all β_ν and x_ν are 0 for all M of degree m, then b = 0 and u = 0 in total degree m**, and W = 0 by (7).
+- *(10)* at (μ,ν) with μνd = M, k = 1, l = 2: β_{νd} = β_ν + (1/2)(x_ν + x_{νd}).
+- *(11)* at (μ,ν) with μνdd' = M, k = 1, l = 2, m = 3. By the formula for three letters, (b_{13} - b_{23})(μ_1,μ_2,ρ) = (1/2)(β_{ρμ_2} - β_{ρμ_1}). For ρ = 1 this is 0, as M/μ_2 = μ_1. For ρ = dd', μ_1 = μ, μ_2 = ν it is (1/2)(β_{νdd'} - β_ν), which by (10) is (1/4)(x_ν + 2x_{νd} + x_{νdd'}). So the left side of (11) is (1/4)(x_ν + 2x_{νd} + x_{νdd'}). The same computation with d and d' exchanged shows x_{νd} = x_{νd'}. The right side is (1/2)[ (1/2)(x_ν + x_{νdd'}) + x_ν + x_{νdd'} + (3/2)(x_{νd} + x_{νd'}) ] = (3/4)(x_ν + 2x_{νd} + x_{νdd'}). Hence
+  - (12) x_ν + 2x_{νd} + x_{νdd'} = 0.
+
+Now let 1 = ν_0, ν_1, ..., ν_m = M be a chain of divisors in which each step multiplies by D_a or D_b, and let ξ_j be the value of x at ν_j. By (12) and ξ_0 = 0, ξ_j = (-1)^{j-1} j ξ_1. Also ξ_m = -ξ_0 = 0, so m ξ_1 = 0. If p does not divide m, then ξ_1 = 0. If p divides m, then ξ_1 = u_{12}(M/ν_1, ν_1) and M/ν_1 has degree m-1 >= p-1, so this letter is 0 and ξ_1 = 0. So all ξ_j are 0. Every divisor of M lies on such a chain, so all x_ν are 0, and by (10) all β_ν are 0. This completes the induction, the proof of the Proposition and the proof of Theorem 5.
+
+## Theorem 6 (computer-assisted)
+
+**Let p = 7. If T' has nilpotency class at most 2, then T has exponent 7.**
+
+There is no condition on the class of T here, so Theorem 4 does not contain this.
+
+### Weights
+
+Suppose there is a counterexample, and let r be the class of T. Put K = pr. Give a and b weight 1 and c weight K, and let G_w be the normal subgroup of F generated by all commutators in a, b, c of total weight at least w; then [G_v,G_w] is contained in G_{v+w}. Let G be the quotient of F by all w^p with w outside N, by gamma_{r+1}(N), by gamma_{3}(N') and by G_{n+1}, where n is the smallest number for which c^p != 1. The images of the G_w are again called G_w.
+
+The facts (1) to (6) and Lemma 4 hold for this G with G_w in place of gamma_w, and with M(k;i,j) defined for Kk+i+j = n:
+
+- The endomorphisms used there respect the relations and the weights (c is only replaced by elements of N, which have weight at least K).
+- In (2) we need n > K+p-1. If n <= K+p-1, then n < 2K, so N' is in G_{2K} = 1, N is abelian and c^p = 1 by Theorem 1. The group G_n is elementary abelian because it is generated by the [u,g] with g one of a, b, c and u in G_{n-w}, w the weight of g, and c^p is central.
+- In (4) the statement is that [c,x_1,...,x_{p-1}] is in G_{K+p}. Lemma 4 uses only that the G_w form a series with [G_v,G_w] in G_{v+w}, so that the t_e lie in the G_w with w the sum of the e_i times the weights.
+- In L also gamma_{3}(L') = 0, because homogeneous elements of L' map to leading terms of elements of N'. Let R be the quotient of L by this ideal. Then M(k;i,j) is an image of R(k;i,j).
+
+L(k;i,j) is spanned by products of k letters, each of degree at most p-2 in D_a and D_b. So L(k;i,j) = 0 if i+j > k(p-2), and M(k;i,j) = 0 for k > r. As K > r(p-2), the equation Kk+i+j = n with i+j <= k(p-2) and k <= r determines k. So **all nonzero M(k;i,j) have the same k**, and gamma_{k+1}(N) is contained in G_{K(k+1)}, which is 1 because K(k+1) > n.
+
+### End of the proof
+
+By (3) and (4), k = 1 mod 6 and k >= 7. The program finds R(k;i,j) = 0 for k = 11 (see below), hence for all k >= 11, because R(k;i,j) is spanned by products of R in c-degree k-1 with letters. So k = 7. Then gamma_8(N) = 1, so N has class at most 7, and c^7 = 1 by Theorem 4 applied to N and <a,b>. This is a contradiction.
+
+### The computation
+
+`p7_class.py` adds the relation gamma_3(L') = 0 to the relations of Theorem 4. It finds R(k;i,j) = 0 for i+j = 16 and 2 <= k <= 11, and R(11;i,j) = 0 for i+j <= 16. As in Step 1 of Theorem 4 the first statement gives R(k;i,j) = 0 for i+j >= 16, k <= 11, so R(11;i,j) = 0 for all i, j. As before the computed dimensions are upper bounds, so these zeros are safe. Two random seeds gave the same result.
