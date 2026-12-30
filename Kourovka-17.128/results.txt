@@ -1,0 +1,100 @@
+$ python3 pquotient.py full 3 4 60 8 1
+full p=3: 61 relators (0 metabelian), seed 1
+  class 1: order 3^3
+  class 2: order 3^5
+    c^3 = IDENTITY
+  Group completed. Lower exponent-3 central class = 2, Order = 3^5
+$ python3 pquotient.py full 5 13 1500 9 1
+full p=5: 1501 relators (0 metabelian), seed 1
+  class 1: order 5^3
+  class 2: order 5^5
+    c^5 = IDENTITY
+  class 3: order 5^10
+    c^5 = IDENTITY
+  class 4: order 5^20
+    c^5 = IDENTITY
+  class 5: order 5^30
+    c^5 = IDENTITY
+  class 6: order 5^54
+    c^5 = IDENTITY
+  class 7: order 5^83
+    c^5 = IDENTITY
+  class 8: order 5^117
+    c^5 = IDENTITY
+  class 9: order 5^168
+    c^5 = IDENTITY
+  class 10: order 5^189
+    c^5 = IDENTITY
+  class 11: order 5^202
+    c^5 = IDENTITY
+  class 12: order 5^209
+    c^5 = IDENTITY
+  Group completed. Lower exponent-5 central class = 12, Order = 5^209
+$ python3 pquotient.py metabelian 5 11 1500 1
+metabelian p=5: 3412 relators (1911 metabelian), seed 1
+  class 1: order 5^3
+  class 2: order 5^5
+    c^5 = IDENTITY
+  class 3: order 5^10
+    c^5 = IDENTITY
+  class 4: order 5^20
+    c^5 = IDENTITY
+  class 5: order 5^30
+    c^5 = IDENTITY
+  class 6: order 5^53
+    c^5 = IDENTITY
+  class 7: order 5^73
+    c^5 = IDENTITY
+  class 8: order 5^84
+    c^5 = IDENTITY
+  class 9: order 5^97
+    c^5 = IDENTITY
+  Group completed. Lower exponent-5 central class = 9, Order = 5^97
+$ python3 pquotient.py metabelian 7 8 900 1
+metabelian p=7: 965 relators (64 metabelian), seed 1
+  class 1: order 7^3
+  class 2: order 7^5
+    c^7 = IDENTITY
+  class 3: order 7^10
+    c^7 = IDENTITY
+  class 4: order 7^20
+    c^7 = IDENTITY
+  class 5: order 7^44
+    c^7 = IDENTITY
+  class 6: order 7^93
+    c^7 = IDENTITY
+  class 7: order 7^174
+    c^7 = IDENTITY
+  class 8: order 7^341
+    c^7 = IDENTITY
+$ ./lie 5 7 9 9
+k=2 total 20 max 2 : 0 2 4 6 8 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+k=3 total 47 max 4 : 0 2 4 12 16 6 7 0 0 0 0 0 0 0 0 0 0 0 0
+k=4 total 59 max 6 : 0 0 4 12 20 16 7 0 0 0 0 0 0 0 0 0 0 0 0
+k=5 total 44 max 6 : 0 0 1 8 22 6 7 0 0 0 0 0 0 0 0 0 0 0 0
+k=6 total 27 max 2 : 0 0 0 6 8 6 7 0 0 0 0 0 0 0 0 0 0 0 0
+k=7 total 0 max 0 : 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+log_p of the predicted group order by class: 1:3 2:5 3:10 4:20 5:30 6:54 7:83 8:117 9:168 10:189 11:202 12:209
+total incl a,b and level1: 209
+$ MET=1 ./lie 5 6 9 9
+k=2 total 20 max 2 : 0 2 4 6 8 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+k=3 total 47 max 4 : 0 2 4 12 16 6 7 0 0 0 0 0 0 0 0 0 0 0 0
+k=4 total 18 max 1 : 0 0 3 4 5 6 0 0 0 0 0 0 0 0 0 0 0 0 0
+k=5 total 0 max 0 : 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+k=6 total 0 max 0 : 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+log_p of the predicted group order by class: 1:3 2:5 3:10 4:20 5:30 6:53 7:73 8:84 9:97
+total incl a,b and level1: 97
+$ PM=20 MET=1 ./lie 7 7 7 7
+k=2 total 116 max 6 : 0 2 4 10 16 22 28 16 18 0 0 0 0 0 0
+k=3 total 613 max 27 : 0 2 7 18 37 74 111 138 122 66 30 4 4 0 0
+k=4 total 879 max 39 : 0 2 7 18 46 92 163 198 185 102 40 16 6 4 0
+k=5 total 372 max 17 : 0 2 4 16 33 68 83 64 56 24 15 4 3 0 0
+k=6 total 72 max 2 : 0 0 3 4 10 12 14 16 7 6 0 0 0 0 0
+k=7 total 0 max 0 : 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+log_p of the predicted group order by class: 1:3 2:5 3:10 4:20 5:44 6:93 7:174 8:341 9:597 10:994 11:1409 12:1738 13:1942 14:2017 15:2058 16:2068 17:2075
+total incl a,b and level1: 2075
+(a- and b-degree are cut off at 7 here, so the predicted orders are complete only up to class 8)
+$ python3 step_check.py
+p 3 all bidegrees up to total 9 dimensions: {0}
+p 5 all bidegrees up to total 10 dimensions: {0}
+p 7 all bidegrees up to total 8 dimensions: {0}
