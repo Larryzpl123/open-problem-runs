@@ -84,7 +84,7 @@ So p ≤ ρ < 1/18, a contradiction. ∎
 
 ## 3. Going lower
 
-The repository [Huang] also contains statements at lower densities, down to below 1/25. We did not verify them. [Another repository](https://github.com/long-mathematics/frankl-union-closed-sets/tree/main/research/frequency/nested-shadows) (Long, December 2026) claims density 1/20 by a different method; we have not read that proof. Steps 1 to 4 use only that the bound for each layer comes from finitely many continuous inequalities like (5) and that the series converges. So we expect that the improvements in [Huang] carry over in the same way, but this is not proved here. By Theorem 4 the statement at every fixed density is equivalent to Frankl's conjecture.
+The repository [Huang] also contains a finite theorem at a density just below 1/25. We checked it, and [`density_one_twentyfifth.md`](density_one_twentyfifth.md) extends the argument above to density 1/25. So Theorem 16 is contained in Theorem 18 there. We keep the proof for 1/18 because it is shorter and needs far fewer certificates. By Theorem 4 the statement at every fixed density is equivalent to Frankl's conjecture.
 
 ## 4. Check
 
