@@ -8,14 +8,14 @@ Computational experiments on open problems, done for fun in December 2026. Most 
 
 | Problem | Result | Previously recorded |
 |---|---|---|
-| <a id="kourovka-17128"></a>[Kourovka 17.128](Kourovka-17.128/README.md) splitting action of C_p × C_p on a p-group | Yes if T has class < p, if P = TA has class < 3p − 2, or if T'' is central in T (for example T metabelian); for p = 7 also if T has class ≤ 12 or T' has class ≤ 2 (computer-assisted); general case open | listed as open (Kourovka Notebook v52); p = 5 answered yes by A. Ductan, Dec 2026 |
-| <a id="ctln-threshold"></a>[CTLN threshold](CTLN-threshold/README.md) growth of q\*(n) for non-clique stable fixed points | q\*(n) > 0.248√n − 1.9 for all n (proof not formalized); an independent proof of q\*(n) ≥ c√n checked in Lean | 0.089√n − 1.1 for all n (Atala Ríos 2026) |
-| <a id="cube-local-maxima"></a>[Local maxima on the cube](Cube-local-maxima/README.md) of polynomials of degree d | Order of the largest number found for every degree d ≥ 2 and, for each fixed degree, for maxima that are pairwise far apart (checked in Lean) | degree 2: at most C(n, ⌊n/2⌋), attained (Spink 2013) |
-| <a id="kourovka-1614"></a>[Kourovka 16.14](Kourovka-16.14/README.md) rank of G/G^2 vs. rank of Z(G) for 2-groups | Yes, short proof; also follows from published work | listed as open (Kourovka Notebook v52) |
-| <a id="kourovka-19108"></a>[Kourovka 19.108](Kourovka-19.108/README.md) zeros of characters of p-groups | Open; a natural extension of Wilde's metabelian proof fails as stated, even for the modules that arise; his key proposition for any H is equivalent to an orbit inequality | metabelian case proved (Wilde 2019) |
-| <a id="disjoint-golomb-rulers-conjecture-5"></a>[Disjoint Golomb rulers](DGR-Conjecture5/README.md) Conjecture 5 | Holds for I = 8; implies an open ruler-length hypothesis | verified for I ≤ 7 |
-| <a id="a086766"></a>[A086766](A086766/README.md) repeated-concatenation primes | Structure theorem; no a(10^m) ≠ 0 for 2 ≤ m ≤ 555 | m ≤ 275 (OEIS) |
-| <a id="a153330"></a>[A153330](A153330/README.md) Collatz step differences, Conjecture 3 | Follows from the bound cited for Conjecture 2 | Conjecture 2 cited as solved (PR #10156) |
+| <a id="kourovka-17128"></a>[Kourovka 17.128](problems/Kourovka-17.128/README.md) splitting action of C_p × C_p on a p-group | Yes if T has class < p, if P = TA has class < 3p − 2, or if T'' is central in T (for example T metabelian); for p = 7 also if T has class ≤ 12 or T' has class ≤ 2 (computer-assisted); general case open | listed as open (Kourovka Notebook v52); p = 5 answered yes by A. Ductan, Dec 2026 |
+| <a id="ctln-threshold"></a>[CTLN threshold](problems/CTLN-threshold/README.md) growth of q\*(n) for non-clique stable fixed points | q\*(n) > 0.248√n − 1.9 for all n (proof not formalized); an independent proof of q\*(n) ≥ c√n checked in Lean | 0.089√n − 1.1 for all n (Atala Ríos 2026) |
+| <a id="cube-local-maxima"></a>[Local maxima on the cube](problems/Cube-local-maxima/README.md) of polynomials of degree d | Order of the largest number found for every degree d ≥ 2 and, for each fixed degree, for maxima that are pairwise far apart (checked in Lean) | degree 2: at most C(n, ⌊n/2⌋), attained (Spink 2013) |
+| <a id="kourovka-1614"></a>[Kourovka 16.14](problems/Kourovka-16.14/README.md) rank of G/G^2 vs. rank of Z(G) for 2-groups | Yes, short proof; also follows from published work | listed as open (Kourovka Notebook v52) |
+| <a id="kourovka-19108"></a>[Kourovka 19.108](problems/Kourovka-19.108/README.md) zeros of characters of p-groups | Open; a natural extension of Wilde's metabelian proof fails as stated, even for the modules that arise; his key proposition for any H is equivalent to an orbit inequality | metabelian case proved (Wilde 2019) |
+| <a id="disjoint-golomb-rulers-conjecture-5"></a>[Disjoint Golomb rulers](problems/DGR-Conjecture5/README.md) Conjecture 5 | Holds for I = 8; implies an open ruler-length hypothesis | verified for I ≤ 7 |
+| <a id="a086766"></a>[A086766](problems/A086766/README.md) repeated-concatenation primes | Structure theorem; no a(10^m) ≠ 0 for 2 ≤ m ≤ 555 | m ≤ 275 (OEIS) |
+| <a id="a153330"></a>[A153330](problems/A153330/README.md) Collatz step differences, Conjecture 3 | Follows from the bound cited for Conjecture 2 | Conjecture 2 cited as solved (PR #10156) |
 
 ## Searches and computed values
 
@@ -23,23 +23,23 @@ These extend the range in which a conjecture has been checked, or add terms to a
 
 | Problem | Result | Previously recorded |
 |---|---|---|
-| <a id="a063880"></a>[A063880](A063880/README.md) σ(n) = 2·usigma(n) | Only primitive term with powerful part ≤ 10^30 is 108 | < 10^18 (OEIS) |
-| <a id="a113609"></a>[A113609](A113609/README.md) p^a − r^b = 2 | Only 25, 27 for p^a ≤ 10^27 | 10^6 (OEIS) |
-| <a id="mathoverflow-432432"></a>[MO 432432](MO432432/README.md) z^3 + 1 powerful | No new z with \|z\| ≤ 10^13 | \|z\| ≤ 2·10^7 (MO comments) |
-| <a id="erdős-686"></a>[Erdős 686](Erdos686/README.md) N = 4 and N = 25 | No representation in the searched range | k ≤ 4 excluded (PR #7915) |
-| <a id="a195441"></a>[A195441](A195441/README.md) a(n−1) = rad(n+1) | No 10th solution for n ≤ 10^11 | about 10^7 (Kellner) |
-| <a id="a070518"></a>[A070518](A070518/README.md) Φ_n(n) squarefree | No square factor found in the searched range | no search past n = 28341 recorded |
-| <a id="a391791"></a>[A391791](A391791/README.md) two-basket coin game | a(23) to a(27) computed; conjecture holds | data to n = 22 (OEIS) |
-| <a id="a399658"></a>[A399658](A399658/README.md) visit-count walk | No vertex of deficit 4 for k ≤ 2·10^6 | n ≤ 10^5 (OEIS) |
-| <a id="a116150"></a>[A116150](A116150/README.md) Σ (3^j + (−2)^j) | Composite for all 432 ≤ n ≤ 60000 | last prime a(431); data to n = 1000 |
-| <a id="a109227"></a>[A109227](A109227/README.md) prime indicator string read in base 10 | Composite for all 122 ≤ n ≤ 3415 | a(2), a(121) prime; no range recorded |
-| <a id="a067599"></a>[A067599](A067599/README.md) n equal to its own factorization string | No fixed point for 2 ≤ n ≤ 10^9 | n < 3·10^6 (OEIS) |
-| <a id="a109905"></a>[A109905](A109905/README.md) no prime k(n−k)+1 | No new n for 10^9 < n ≤ 1.26·10^9 | 10^9 (OEIS) |
-| <a id="a108301"></a>[A108301](A108301/README.md) digit sum of Fermat numbers | a(28) to a(32) computed, none prime | data to n = 27 (OEIS) |
+| <a id="a063880"></a>[A063880](problems/A063880/README.md) σ(n) = 2·usigma(n) | Only primitive term with powerful part ≤ 10^30 is 108 | < 10^18 (OEIS) |
+| <a id="a113609"></a>[A113609](problems/A113609/README.md) p^a − r^b = 2 | Only 25, 27 for p^a ≤ 10^27 | 10^6 (OEIS) |
+| <a id="mathoverflow-432432"></a>[MO 432432](problems/MO432432/README.md) z^3 + 1 powerful | No new z with \|z\| ≤ 10^13 | \|z\| ≤ 2·10^7 (MO comments) |
+| <a id="erdős-686"></a>[Erdős 686](problems/Erdos686/README.md) N = 4 and N = 25 | No representation in the searched range | k ≤ 4 excluded (PR #7915) |
+| <a id="a195441"></a>[A195441](problems/A195441/README.md) a(n−1) = rad(n+1) | No 10th solution for n ≤ 10^11 | about 10^7 (Kellner) |
+| <a id="a070518"></a>[A070518](problems/A070518/README.md) Φ_n(n) squarefree | No square factor found in the searched range | no search past n = 28341 recorded |
+| <a id="a391791"></a>[A391791](problems/A391791/README.md) two-basket coin game | a(23) to a(27) computed; conjecture holds | data to n = 22 (OEIS) |
+| <a id="a399658"></a>[A399658](problems/A399658/README.md) visit-count walk | No vertex of deficit 4 for k ≤ 2·10^6 | n ≤ 10^5 (OEIS) |
+| <a id="a116150"></a>[A116150](problems/A116150/README.md) Σ (3^j + (−2)^j) | Composite for all 432 ≤ n ≤ 60000 | last prime a(431); data to n = 1000 |
+| <a id="a109227"></a>[A109227](problems/A109227/README.md) prime indicator string read in base 10 | Composite for all 122 ≤ n ≤ 3415 | a(2), a(121) prime; no range recorded |
+| <a id="a067599"></a>[A067599](problems/A067599/README.md) n equal to its own factorization string | No fixed point for 2 ≤ n ≤ 10^9 | n < 3·10^6 (OEIS) |
+| <a id="a109905"></a>[A109905](problems/A109905/README.md) no prime k(n−k)+1 | No new n for 10^9 < n ≤ 1.26·10^9 | 10^9 (OEIS) |
+| <a id="a108301"></a>[A108301](problems/A108301/README.md) digit sum of Fermat numbers | a(28) to a(32) computed, none prime | data to n = 27 (OEIS) |
 
 ## Re-checks
 
-<a id="re-checks"></a>Two results already claimed by others were confirmed with independent code: [A251758 and A092243](rechecks/README.md).
+<a id="re-checks"></a>Two results already claimed by others were confirmed with independent code: [A251758 and A092243](problems/rechecks/README.md).
 
 ## License
 

@@ -6,9 +6,20 @@
 <meta name="robots" content="noindex" />
 <title>404 · Peilin Larry Zhong</title>
 <script>
+  // The problem folders now live in problems/. Send their old addresses to the new ones.
+  (function () {
+    var moved = ['A063880', 'A067599', 'A070518', 'A086766', 'A108301', 'A109227', 'A109905', 'A113609', 'A116150', 'A153330', 'A195441', 'A391791', 'A399658', 'CTLN-threshold', 'Cube-local-maxima', 'DGR-Conjecture5', 'Erdos686', 'Kourovka-16.14', 'Kourovka-17.128', 'Kourovka-19.108', 'MO432432', 'rechecks'];
+    var m = location.pathname.match(/^\/open-problem-runs\/([^\/]+)(\/.*)?$/);
+    if (m && moved.indexOf(m[1]) >= 0) {
+      window.redirecting = true;
+      location.replace('/open-problem-runs/problems/' + m[1] + (m[2] || '/') + location.search + location.hash);
+    }
+  })();
+</script>
+<script>
   // This repository's pages live under larryzpl123.github.io/<repo>/, so a missing page here would get GitHub's
   // plain 404. Show the site's own 404 page instead, at the same address.
-  fetch('/404.html').then(function (r) { if (!r.ok) throw r; return r.text(); })
+  if (!window.redirecting) fetch('/404.html').then(function (r) { if (!r.ok) throw r; return r.text(); })
     .then(function (h) { document.open(); document.write(h); document.close(); })
     .catch(function () { location.replace('/404.html'); });
 </script>
