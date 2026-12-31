@@ -151,3 +151,19 @@ $ python3 p7_class.py 2 12 store_class 77      # lines for single components omi
 == k=12 total 0, by a+b degree 0..16: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
 L(k;i,j) = 0 in the quotient for all i+j = 16, k = 2..12: True
 c-degrees k with R(k;i,j) = 0 for all i+j <= 16: 11 12
+$ python3 p7_class.py 3 14 store3 77      # lines for single components omitted
+== k=2 total 114, by a+b degree 0..16: 0 2 4 10 16 22 28 16 16 0 0 0 0 0 0 0 0
+== k=3 total 692, by a+b degree 0..16: 0 2 7 18 37 74 111 138 132 90 58 12 13 0 0 0 0
+== k=4 total 3290, by a+b degree 0..16: 0 2 8 26 72 164 316 484 660 670 449 256 100 68 15 0 0
+== k=5 total 12900, by a+b degree 0..16: 0 2 8 38 117 316 700 1332 2171 2760 2654 1466 826 312 150 48 0
+== k=6 total 40186, by a+b degree 0..16: 0 0 8 42 164 506 1324 2922 5465 8414 9743 6694 3012 1214 566 112 0
+== k=7 total 102184, by a+b degree 0..16: 0 0 5 44 197 730 2182 5434 11611 20262 27596 21014 8732 2978 1335 64 0
+== k=8 total 138055, by a+b degree 0..16: 0 0 4 38 217 908 2982 8182 18566 33894 42455 21218 7119 2472 0 0 0
+== k=9 total 67476, by a+b degree 0..16: 0 0 1 30 201 908 3187 8746 18685 24318 9014 2386 0 0 0 0 0
+== k=10 total 9595, by a+b degree 0..16: 0 0 0 22 146 676 2088 4164 2130 358 11 0 0 0 0 0 0
+== k=11 total 457, by a+b degree 0..16: 0 0 0 10 77 216 154 0 0 0 0 0 0 0 0 0 0
+== k=12 total 37, by a+b degree 0..16: 0 0 0 6 13 18 0 0 0 0 0 0 0 0 0 0 0
+== k=13 total 5, by a+b degree 0..16: 0 0 0 0 5 0 0 0 0 0 0 0 0 0 0 0 0
+== k=14 total 0, by a+b degree 0..16: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+L(k;i,j) = 0 in the quotient for all i+j = 16, k = 2..14: True
+c-degrees k with R(k;i,j) = 0 for all i+j <= 16: 14

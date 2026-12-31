@@ -2,7 +2,7 @@
 
 [← All problems](../../README.md) · Produced by Claude (Anthropic), working under the direction of Peilin Larry Zhong.
 
-**Status.** Partial result towards the structure question below. Theorem 4 is a conditional equivalence; Frankl's conjecture itself is not proved here. Written proof, not formalized. It was developed and checked with AI assistance; no mathematician has checked it. It relies on a preprint of others ([SP] below). We re-checked its computer certificates and the lemmas we use, but we did not run its Lean proof.
+**Status.** Partial result towards the structure question below. Theorem 4 is a conditional equivalence; Frankl's conjecture itself is not proved here. Written proof, not formalized. It was developed and checked with AI assistance; no mathematician has checked it. It relies on a preprint of others ([SP] below), and Theorem 16 on a research draft of others ([Huang]). We re-checked the computer certificates of both and the lemmas we use, but we did not run their Lean proofs.
 
 ## The question
 
@@ -27,6 +27,8 @@ C · nε / log(n + 1/ε)
 from some block family, where 1/2 + ε is the maximum frequency in F, assumed to be above 1/2.
 
 Theorem 3 makes the dependence on the distance explicit. Near a block family it holds at every density, with computable constants (Theorem 10). The constant C itself is not explicit, because families far from all block families are handled by Theorem 2.
+
+**Theorem 16.** Theorems 2 and 3 also hold with density at least 1/18 in place of 1/16. The proof is in [`density_one_eighteenth.md`](density_one_eighteenth.md). It uses a recent finite theorem by others, whose certificates we re-checked.
 
 **Theorem 4.** The following statements are equivalent.
 
@@ -309,15 +311,18 @@ Fix i ∈ I. Let D₁ be the family of all x−i with i ∈ x ∈ D, and D₀ th
 
 ## 11. What is open
 
-- Densities below 1/16, without assuming Frankl's conjecture. By Theorem 10 only families far from every block family remain. Proposition 8 has no density assumption, so a layer argument of the kind in [SP] that works at a lower density might carry over in the same way. By Theorem 4 the statement at all densities is equivalent to Frankl's conjecture.
+- Densities below 1/18, without assuming Frankl's conjecture (for 1/18 to 1/16 see Theorem 16). By Theorem 10 only families far from every block family remain. Proposition 8 has no density assumption, so a layer argument that works at a lower density might carry over in the same way, as it did for 1/18. By Theorem 4 the statement at all densities is equivalent to Frankl's conjecture.
 - Explicit values of the constants in Theorems 1, 2 and 3.
 
 ## Check
 
 `python3 check_small.py` takes about a second and uses only the standard library. It confirms (4) for families of 8 sets on 4 points, and the case v = 1/3 of (3) for all pairs of families on 3 points and for random pairs on 4 points. It does not check the proof above.
 
+`recheck_18.py` re-checks the certificates behind the finite theorem used for Theorem 16; see `density_one_eighteenth.md`.
+
 ## References
 
+- [Huang] shenhuang343, [frankl](https://github.com/shenhuang343/frankl/tree/4972173/boundary), December 2026 (used for Theorem 16 only).
 - [Aguilera] A. Aguilera, *From Frankl's conjecture to strict majorities and weighted rigidity*, 22 December 2026. [doi:10.5281/zenodo.25533532](https://doi.org/10.5281/zenodo.25533532)
 - [Long] C. D. Long, *Frankl's conjecture and the equality case for union-closed families*, Hexagon 2612.06645v1, 23 December 2026. An earlier version of the argument, dated 13 December 2026, is in [the author's repository](https://github.com/long-mathematics/frankl-union-closed-sets/tree/main/tensor/amplification/descent).
 - [Asaka] Asaka-Astronage, *Stability near half frequency in union-closed families*, [folder half-frequency-classification/stability](https://github.com/Asaka-Astronage/frankl-union-closed/tree/67ce55143e8f9a94578b4789b6f6187d0a7ffa81/half-frequency-classification/stability), December 2026.

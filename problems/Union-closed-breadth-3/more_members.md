@@ -1,6 +1,6 @@
 # Any number of minimal members: sufficient conditions
 
-Notation, (1.1)–(1.4) and Theorem 1 are in `proof.md`. Theorem 1 already allows any number of minimal members. Here are three more conditions; for three pairwise disjoint minimal members, `three_disjoint.md` has a stronger result. None of them restricts the number of minimal members. Theorems 4 and 5 need no bound on the breadth.
+Notation, (1.1)–(1.4) and Theorem 1 are in `proof.md`. Theorem 1 already allows any number of minimal members. Here are three more conditions; for three pairwise disjoint minimal members, `three_disjoint.md` has a stronger result, and `small_transversal_member.md` treats a member of at most five points that meets every member. None of them restricts the number of minimal members. Theorems 4 and 5 need no bound on the breadth.
 
 ## One member
 
@@ -62,8 +62,10 @@ So every nonempty member has a balance of at least 0, and V₁ ∪ V₂ ∪ V₃
 
 ## What is not covered
 
-Breadth at most 3 stays open for families with six or more minimal members that satisfy none of the following: two points hit all nonempty members; the condition of Theorem 1; the condition of Theorem 4 or 5; three minimal members are pairwise disjoint (Theorem 7 in `three_disjoint.md`). Such families exist. An example has the six minimal members
+Breadth at most 3 stays open for families with six or more minimal members that satisfy none of the following: two points hit all nonempty members; the condition of Theorem 1; the condition of Theorem 4 or 5; three minimal members are pairwise disjoint (Theorem 7 in `three_disjoint.md`); some member with at most five points meets every nonempty member (Theorem 8 in `small_transversal_member.md`); the conditions of Theorem 11 in `two_disjoint_triangle.md`.
+
+An earlier version of this section gave, as a family outside the first four conditions, the family of all unions of the six minimal members
 
 {0,1,2}, {2,3,6}, {0,3,4}, {1,3,5}, {4,5,6}, {1,2,4,5}
 
-and consists of all their unions and ∅.
+together with ∅. It satisfies the fifth condition: the minimal member {2,3,6} meets every nonempty member. No family outside all six conditions is given here.

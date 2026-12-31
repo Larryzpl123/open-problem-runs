@@ -10,7 +10,7 @@
 - **Theorem 3.** If P = TA has nilpotency class less than 3p − 2, then T has exponent p (every prime p; for p = 5 first proved by A. Ductan).
 - **Theorem 4 (computer-assisted).** For p = 7, if T has nilpotency class at most 12, then T has exponent 7.
 - **Theorem 5.** If T'' is contained in the centre of T, then T has exponent p (every prime p). This contains Theorem 2.
-- **Theorem 6 (computer-assisted).** For p = 7, if T' has nilpotency class at most 2, then T has exponent 7 (no condition on the class of T).
+- **Theorem 6 (computer-assisted).** For p = 7, if T' has nilpotency class at most 3, then T has exponent 7 (no condition on the class of T).
 - Proofs are in [`proof.md`](proof.md). They have not been checked by a human mathematician.
 - So a counterexample needs T of class at least p (at least 13 for p = 7), T'' not central in T, and P of class at least 3p − 2.
 
@@ -21,7 +21,7 @@
 - Theorem 3: in a counterexample of smallest class n, c^p lies in the last term of the lower central series of P. The automorphisms a → a^r, b → b^s, c → c^u and b → b·a^t fix or scale c^p, and this leaves only commutators with at least p entries c, p − 1 entries a and p − 1 entries b.
 - Theorem 4: for p = 7 a computation in a graded Lie algebra leaves one possible place for c^7, with 7 entries c, 6 entries a and 6 entries b. There c^7 equals an explicit Lie polynomial V, and the program finds V = 0.
 - Theorem 5: it is enough that all products of p letters vanish in the graded Lie algebra. They are described by functions of the p letters that are permuted with the letters. By induction on the number of a's and b's every symmetric polynomial in the derivations acts as 0, and three Engel relations then force all values to be 0.
-- Theorem 6: with the extra condition the graded Lie algebra is 0 from c-degree 11 on, so c^7 can only lie in c-degree 7. That case is Theorem 4.
+- Theorem 6: with the extra condition the graded Lie algebra is 0 from c-degree 14 on, and in c-degree 13 it is 0 wherever c^7 could lie. So c^7 can only lie in c-degree 7. That case is Theorem 4.
 
 **Relation to known results.**
 - If T had exponent greater than p, P would be a counterexample to the Hughes conjecture, so known cases of that conjecture apply. It holds for p = 2 (Hughes) and p = 3 (Straus and Szekeres 1958), for metabelian P (Hogan and Kappe 1969) and for P of class less than 2p − 1 (Macdonald 1971); see the survey in [Havas and Vaughan-Lee](https://staff.itee.uq.edu.au/havas/hughes/hpp.pdf).
@@ -39,6 +39,7 @@
 - `lie.cpp` computes the graded Lie algebra and predicts the group order for each class. `pquotient.py` computes the same orders from group presentations with the ANU p-Quotient program. They agree for p = 5 (5^209), for p = 5 with T metabelian (5^97), and for p = 7 with T metabelian up to class 8 (7^341).
 - `theorem5_check.py` confirms the three relations used in the proof of Theorem 5 for p = 5, 7, 11 and 13.
 - `p7.py` with `engine.py` does the computation for Theorem 4. The relations are sampled at random, which can only make the computed space too large, so a zero result is safe. Two seeds agree. The dimensions predict the orders 7^5, 7^10, 7^20, 7^44, 7^94, 7^187, 7^407 for classes 2 to 8, the same as the ANU p-Quotient program gives for the group itself.
+- `p7_class.py` does the computation for Theorem 6. A separate run gave the same zeros. Its nonzero dimensions differ slightly from those in `results.txt`, because the relations are sampled at random and the dimensions are only upper bounds.
 
 ```
 cd problems/Kourovka-17.128
@@ -49,7 +50,7 @@ PM=20 MET=1 ./lie 7 7 7 7                      # T metabelian, p = 7, complete u
 python3 step_check.py
 python3 theorem5_check.py                      # compares the relations used for Theorem 5 with a direct expansion
 python3 p7.py store 2024                       # Theorem 4; needs numpy and numba, about 11 minutes, 0.8 GB in ./store
-python3 p7_class.py 2 12 store_class 77        # Theorem 6; about 8 minutes
+python3 p7_class.py 3 14 store3 77             # Theorem 6; about an hour on 4 cores, a few GB of disk in ./store3
 # the next lines need the program pq from https://github.com/gap-packages/anupq in this folder
 python3 pquotient.py full 5 13 1500 9 1
 python3 pquotient.py metabelian 5 11 1500 1
