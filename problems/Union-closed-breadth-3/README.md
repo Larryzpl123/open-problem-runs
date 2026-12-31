@@ -21,6 +21,10 @@
 
 **What is open.** Families of breadth at most 3 with six or more minimal members, no three of them pairwise disjoint, that meet none of these conditions. There are two kinds: some two minimal members are disjoint, or any two of them meet. In the second kind, result 4 leaves only families in which every minimal member has at least six points. The example with 27 members at the end of `more_members.md`, which the earlier results did not reach, is settled by result 4.
 
+`three_point_sets.md` describes the remaining problem from another side. For breadth at most 3 one may assume that three points meet every nonempty member and no two points do. The note gives a short counting criterion for such a set of three points, one extension of it, and two examples showing that stronger statements are false. It does not settle the case of breadth at most 3.
+
+`full_members.md` has a result for every breadth b. Call a member full if it is the union of b members each of which has a point outside the other b − 1. Then some point lies in at least half of the full members. The proof is by hand and half a page long. It says nothing about the other members, so it does not settle breadth 3 either.
+
 **What was known.**
 - Breadth at most 2: Joshi and Waphare, *Frankl's conjecture for a subclass of semimodular lattices*, Categ. Gen. Algebr. Struct. Appl. 11 (2019); [Wu and Peng](https://github.com/zxcipo753/union-closed-vc-two-and-pair-record-entropy-barriers) (December 2026) with the cases of equality; a short proof in [Dugongue/MathProofs](https://github.com/Dugongue/MathProofs/tree/main/FranklThreePointTransversals).
 - If two points hit all nonempty members, one of them lies in at least half of the members. This starting point is also in the last source, which lists breadth three as an open question.
@@ -56,6 +60,9 @@ These sources were read only in part, and their proofs were not checked here.
 | `triangle/` | the certificates for result 5 and the program that checks them (standard library only) |
 | `breadth_two_pairs.md` | the bound for breadth at most 2 |
 | `breadth_two/` | the test program for it (standard library only) |
+| `three_point_sets.md` | three points that meet every nonempty member: a counting criterion, an extension, two examples |
+| `full_members.md` | some point lies in at least half of the full members, for every breadth; families made of long chains |
+| `three_point_sets/` | the programs for these two notes (standard library only) |
 | `verify.py` | the checker for `certificates.json.gz` |
 | `independent_check.py` | the second checker |
 
@@ -67,4 +74,6 @@ python3 independent_check.py certificates.json.gz      # about 20 seconds on 4 p
 python3 small_member/check_small_member.py small_member/weights.json   # about 7 minutes
 python3 triangle/check_triangle.py triangle/certificates.json          # about 10 seconds
 python3 breadth_two/check_pairs.py                                     # about 10 seconds
+python3 three_point_sets/check_three_point_sets.py                     # about 1 second
+python3 three_point_sets/check_full_members.py                         # about 1 second
 ```

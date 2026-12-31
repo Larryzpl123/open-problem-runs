@@ -1,6 +1,6 @@
 # Density down to 1/25
 
-Notation, the numbered facts (1)–(4), limit objects, Lemma 1, Lemma 6 and Proposition 8 are in [`README.md`](README.md). The argument for density 1/18 is in [`density_one_eighteenth.md`](density_one_eighteenth.md); this file can be read without it. This proof was found and written by an AI system, and Sections 2 and 3 have been checked only by the session that wrote them. No mathematician has checked it. It relies on a finite theorem of others, quoted in Section 1.
+Notation, the numbered facts (1)–(4), limit objects, Lemma 1, Lemma 6 and Proposition 8 are in [`README.md`](README.md). The argument for density 1/18 is in [`density_one_eighteenth.md`](density_one_eighteenth.md); this file can be read without it. This proof was found and written by an AI system, and Sections 2 and 3 were re-derived by hand by a second AI session (see Section 4). No mathematician has checked it. It relies on a finite theorem of others, quoted in Section 1.
 
 Put ρ = 127947/3200000 = 0.0399834375 < 1/25.
 
@@ -24,7 +24,8 @@ Q_1 = S_1(13/8) − (5/8)(M_2 + M_3), Q_2 = S_2(5/8) − (5/8)M_3, Q_3 = S_3(1),
 
 The source proves the following facts.
 
-- **(6) Local inequality** *[`multiple/`, (3)]*. Suppose μ(K^r_j) ≥ l for all j > r and μ(K^r_j) ≥ l_v for all but the first v of these j. Then for every admissible choice of finitely many coefficients, Q_r ≤ Σ_j (z^r_j − z^r_{j−1})·A_j − Σ_{m,j} d_{mj}·(P_m(z^r_j) − 2z^r_j). Here A_j depends continuously on l and on constants c(l), c(l_v), where c(u) is the minimum of 1 and ψ(z)/z over 0 < z ≤ 1 − u; ψ and the P_m are fixed continuous piecewise linear functions; the d_{mj} ≥ 0 have Σ_m d_{mj} ≤ 1/(j(j+1)); and from some index on, A_j is bounded by a constant U ≥ 0 if l and l_v are at least the values used in the certificate. "Admissible" is a finite list of inequalities between the coefficients that involves neither l, l_v nor the z^r_j.
+- **(6) Local inequality** *[`multiple/`, (3)]*. Suppose μ(K^r_j) ≥ l for all j > r and, for finitely many v, μ(K^r_j) ≥ l_v for all but the first v of these j. Then for every admissible choice of finitely many coefficients, Q_r ≤ Σ_j (z^r_j − z^r_{j−1})·A_j − Σ_{m,j} d_{mj}·(P_m(z^r_j) − 2z^r_j). Here A_j depends continuously on l and on the constants c(l) and c(l_v), where c(u) is the minimum of 1 and ψ(z)/z over 0 < z ≤ 1 − u; ψ and the P_m are fixed continuous piecewise linear functions; the d_{mj} ≥ 0 have Σ_m d_{mj} ≤ 1/(j(j+1)); and from some index on, A_j is bounded by a constant U ≥ 0 if l and l_v are at least the values used in the certificate. "Admissible" is a finite list of inequalities between the coefficients that involves neither l, l_v nor the z^r_j.
+  In the source every nonempty family G_r contains the empty set, because its order is exactly minimal. An approximately minimal order does not guarantee this. The derivations of (6), (7) and (8) do not use it, and they do not use that the columns are different. Both facts enter only in small dimensions and in the equality case.
 - **(7) Two downsets** *[`envelope/lines.md`]*. For r ≥ 6, Q_r ≤ ½(τ_r + M(a, τ_r) + M(a−1, b_r)) with a = r − 21/8 and M(q, h) = sup{qz − φ(z) : 0 ≤ z ≤ h}, φ being the edge-isoperimetric profile. If τ_r ≤ 1/3, also Q_r ≤ (a−2)τ_r.
 - **(8) Projections** *[`projection/`, (1) and (2)]*. For r < s and d = s − r − 1: z^r_{2^d} ≥ ½τ_r b_s, and b_r ≥ ½τ_r b_s · Π μ(K^r_i), the product over r < i < s.
 
@@ -63,7 +64,7 @@ measured in the cube without A and j. This is the family of complements of U_j(F
 
 **Step 1: the order never stops.** For every finite A some j ∉ A has μ(K_j^A) < 1/3. Otherwise, by Proposition 8, F is a union-closed family on finitely many coordinates of density at least 1/25 > ρ with all frequencies at most 1/2, so it is a block family by (4″).
 
-Fix w ≥ 9 and ε > 0. Choose q_1, …, q_w one after the other. With A_r = {q_1, …, q_r}, let q_r ∉ A_{r−1} be such that κ_r = μ(K_{q_r}^{A_{r−1}}) is less than 1/3 and at most ε above the infimum over all j ∉ A_{r−1}.
+Fix w ≥ 9 and θ > 0. Let ε₀ > 0 be the number from Lemma 20 for w and θ, and put ε = ε₀/2. Choose q_1, …, q_w one after the other. With A_r = {q_1, …, q_r}, let q_r ∉ A_{r−1} be such that κ_r = μ(K_{q_r}^{A_{r−1}}) is less than 1/3 and at most ε above the infimum over all j ∉ A_{r−1}.
 
 **Step 2: finite sections.** Order the coordinates so that q_1, …, q_w come first. Fix the coordinates z beyond the first m, and let D^z be the resulting family on the first m. For almost every z it is intersection-closed. We claim that for every τ > 0, with probability tending to 1 as m → ∞, the family G = D^z satisfies, for all r ≤ w,
 
@@ -80,18 +81,20 @@ T = p + (11/16)(t_{q_2} + t_{q_3}) + Σ t_i, where the sum runs over all i other
 
 All t_i are ≥ 0, so T ≥ p. Let T(D^z) be the same expression for D^z. Its mean over z tends to T as m → ∞. Split D^z by the first r with x_{q_r} = 0, for r ≤ w. The part r has weight 2^(−r). Its members have the first r − 1 coordinates equal to 1 and the r-th equal to 0, so its contribution to T(D^z) is exactly Q_r/2^r:
 
-- r = 1: the coefficient is 1, and the missing 5/16 of the signs of q_2 and q_3 gives 5/8 − (5/8)(M_2 + M_3) per unit of mass;
-- r = 2: the coefficient is 1 − 11/16 = 5/16, and the missing part for q_3 gives 5/16 − (5/8)M_3;
+- r = 1: the coefficient is 1, and the missing 5/16 of the signs of q_2 and q_3 gives (5/8)μ(G_1) − (5/8)(M_2 + M_3);
+- r = 2: the coefficient is 1 − 11/16 = 5/16, and the missing part for q_3 gives (5/16)μ(G_2) − (5/8)M_3;
 - r = 3: the coefficient is 1 + 11/16 − 11/16 = 1;
 - r ≥ 4: the coefficient is 1 + 11/8 + (r − 4) − 1 = r − 21/8.
 
 In an intersection-closed family on finitely many points the sum of the t_i is at most 1, by (1) for the complements. So the part with x_{q_r} = 1 for all r ≤ w contributes at most 2^(−w)(w + 1). For the same reason T(D^z) ≤ 4 for every z.
 
-Let θ > 0, and take the number from Lemma 20 for w and θ. If ε and τ are small enough, the family D^z satisfies (H1) and (H2) with probability tending to 1, because κ_r < 1/3 and κ_r − ε − τ ≥ τ_r − ε − 2τ. So T ≤ ρ + θ + 2^(−w)(w + 1). Let θ → 0 and then w → ∞ to get p ≤ T ≤ ρ < 1/25, a contradiction. ∎
+Apply Step 2 with τ = ε₀/4. With probability tending to 1 the family D^z satisfies (H1) and (H2) with ε₀ in place of ε, because κ_r < 1/3 and κ_r − ε − τ ≥ τ_r − ε − 2τ = τ_r − ε₀. So p ≤ T ≤ ρ + θ + 2^(−w)(w + 1). The number T depends on w and θ through the choice of the q_r, but p does not. Letting θ → 0 and w → ∞ gives p ≤ ρ < 1/25, a contradiction. ∎
 
 ## 4. What was checked, and how
 
 *Derived step by step, by an AI system, with no error found:* the pairing identity and the restoration lemma, the finite tests and their continuation to infinity (`paired/`), the version with two marked directions (`multiple/`), the bound for designated directions (`joint/`), the two projection inequalities (`projection/`), the two-downset estimate and its nine values (`envelope/lines.md`), the recurrence for the exit functions, the hand arguments in dimensions 7 to 10 (`small/`, `multiple/`), and the stopping and equality argument (`boundary/`, `audit/`). Lemma 20 and Section 3 are ours.
+
+*Read again by a second AI session, by hand, with no mathematical error found:* Sections 1 to 3 of this file, and in the source the derivations of (6), (7) and (8). It did not rerun any program or certificate, and it did not check the hand arguments in small dimensions or the stopping and equality argument step by step.
 
 *Computed with our own programs*, which take only the statements of the bounds and the certificates from the source:
 
