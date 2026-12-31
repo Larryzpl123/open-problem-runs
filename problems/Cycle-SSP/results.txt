@@ -1,0 +1,5 @@
+n = 3 lists tested: 4 all SSP; smallest relative singular value 1.0 ; spectrum error 3.7e-60
+n = 4 lists tested: 6 all SSP; smallest relative singular value 0.414 ; spectrum error 1.2e-60
+n = 5 lists tested: 8 all SSP; smallest relative singular value 0.184 ; spectrum error 1.2e-60
+n = 6 lists tested: 12 all SSP; smallest relative singular value 0.0352 ; spectrum error 1.9e-60
+n = 7 lists tested: 16 all SSP; smallest relative singular value 0.0363 ; spectrum error 1.9e-60
