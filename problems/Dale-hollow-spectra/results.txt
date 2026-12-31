@@ -1,0 +1,26 @@
+n=4 base cases: ok
+n=5, k=2, type (3,2): ok [[0, 45/4, -20, -33/4, -1], [17/11, 0, -13/22, -87/22, -1], [12/7, 57/28, 0, -3/4, -3], [1, 21/2, -21/2, 0, -5], [123/154, 213/56, -405/44, -651/88, 0]]
+n=5, k=1, type (4,1): ok
+k=2, two eigenvalues: 113 explicit cases ok
+k=1, eigenvalue of multiplicity n-2: ok
+ring matrices, 3 <= k, n-k <= 12: ok
+  eigenvalue^mult [(1, 3), (-1, 3)] k = 3 residual 7.4e-32  smallest |weight| 2.00e-02  (scale 0.02)
+  eigenvalue^mult [(3, 4), (-4, 3)] k = 3 residual 1.0e-31  smallest |weight| 1.16e-02  (scale 0.005)
+  eigenvalue^mult [(3, 4), (-4, 3)] k = 4 residual 8.1e-32  smallest |weight| 4.15e-03  (scale 0.02)
+  eigenvalue^mult [(3, 5), (-5, 3)] k = 3 residual 6.7e-32  smallest |weight| 1.93e-02  (scale 0.02)
+  eigenvalue^mult [(3, 5), (-5, 3)] k = 4 residual 5.6e-32  smallest |weight| 7.54e-03  (scale 0.02)
+  eigenvalue^mult [(3, 5), (-5, 3)] k = 5 residual 2.7e-31  smallest |weight| 2.15e-03  (scale 0.005)
+  eigenvalue^mult [(1, 4), (2, 2), (-8, 1)] k = 4 residual 8.8e-33  smallest |weight| 8.22e-03  (scale 0.001)
+  eigenvalue^mult [(0, 4), (1, 2), (-2, 1)] k = 3 residual 4.5e-33  smallest |weight| 4.08e-03  (scale 0.02)
+k=2, two eigenvalues: certificates for n = 7, 9 ok; construction exact for (m,l) in [(5, 4), (6, 4), (9, 4), (20, 4), (6, 5), (7, 6), (8, 7), (15, 7), (9, 8), (12, 9)]
+
+Output of `python3 search.py 6` (seconds per case; the number of starts depends on the machine)
+k = 1, n = 5, eigenvalues 1,1,a,a,-2-2a
+  realized (residual < 1e-22, strict signs) for a = -0.9 -0.75 -0.6 -0.5 -0.4 -0.3 -0.2 -0.1 0.1 0.25 0.5 0.75 3
+k = 1, n = 5, eigenvalues -1,-1,a,a,2-2a (excluded by Theorem 4(b))
+  not found in more than 600 starts each for a = -0.9 -0.5 -0.2
+k = 2, eigenvalues l (m times) and -m (l times), up to scale
+  realized (residual < 1e-22, strict signs) for
+  (4,3) (5,4) (6,5) (7,6) (8,7) (9,8) (10,9)
+  (5,3) (6,4) (7,5) (8,6) (9,7) (10,8)
+  (6,3) (7,4) (8,5) (9,6) (10,7) (11,8)
