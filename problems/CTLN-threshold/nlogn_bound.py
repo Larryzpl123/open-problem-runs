@@ -1,9 +1,9 @@
 """Exact symbolic checks for the n/log n lower bound (see nlogn_bound.md). Needs sympy. Integers and rationals only.
 
-Shows, for all real k >= 12, M >= 4k^3, 17/4 (k-1) <= H <= 17/2 (k-1) and 0 <= e <= 5M:
+Shows, for all real k >= 12, M >= 4k^3, 4 (k-1) <= H <= 8 (k-1) and 0 <= e <= 5M:
  (1) f(z) = -det[[z-R', 1'],[s'^T, 0]] has all its roots in Re z > 0 (Hurwitz criterion for f(-z), degree 4);
  (2) (R' + b I) x = 1' with b = 64(k-1)/(3M) has a solution that gives positive activities.
-Method: k = 12+K, M = 4k^3+m, H = (k-1)(17/4 + 17/2 Y)/(1+Y), e = 5M W/(1+W) with K, m, Y, W >= 0.
+Method: k = 12+K, M = 4k^3+m, H = (k-1)(4 + 8 Y)/(1+Y), e = 5M W/(1+W) with K, m, Y, W >= 0.
 After clearing denominators every coefficient must be >= 0, and the parts that give strictness are checked too.
 """
 import sympy as sp
@@ -23,7 +23,7 @@ def positive(q):
     """q polynomial in M,k,H,e: strictly positive on the closed region?"""
     P = sp.Poly(sp.expand(q), H, e); dH, de = P.degree(H), P.degree(e); ex = 0
     for (i, j), c in P.terms():
-        ex += c*((k-1)*(sp.Rational(17, 4)+sp.Rational(17, 2)*Y))**i*(1+Y)**(dH-i)*(5*M*W)**j*(1+W)**(de-j)
+        ex += c*((k-1)*(sp.Rational(4)+sp.Rational(8)*Y))**i*(1+Y)**(dH-i)*(5*M*W)**j*(1+W)**(de-j)
     ex = sp.expand(sp.expand(ex).subs(M, 4*k**3+m)); ex = sp.Poly(sp.expand(ex.subs(k, 12+K)), K, m, Y, W)
     if not all(c > 0 for c in ex.coeffs()): return False
     # strict on the closed region, including Y = infinity and W = infinity: the monomials 1, Y^dH, W^de, Y^dH W^de occur

@@ -28,11 +28,11 @@ def build(k,H):
 if __name__ == "__main__":
     k = int(sys.argv[1]) if len(sys.argv) > 1 else 9
     M = 2**(k+1); H = 1
-    while 2*H <= 8.5*(k-1): H *= 2
+    while 2*H <= 8*(k-1): H *= 2
     N = build(k, H); n = len(N); l = M//H; t = 3*M/(64*(k-1))
     assert set(np.unique(N)) <= {0., 1.} and n == 5*M+16
     x = np.linalg.solve(N+np.eye(n)/t, np.ones(n))
     A = N-N.mean(0); A -= A.mean(1, keepdims=True)      # N compressed to the sum-zero space (plus one eigenvalue 0)
     e = np.linalg.eigvals(A).real.min()
-    print('n', n, 't', t, 'min x', x.min(), 'lowest Re', e, 'Part 1 bound', -2*2**.5*np.sinh(np.log(1+2**.5)/(l-.5)), '-1/t', -1/t)
+    print('n', n, 't', t, 'min x', x.min(), 'lowest Re', e, 'bound from the proof of Part 1', -2*2**.5*((1+2**.5)**(2/(2*l-1))-1), '-1/t', -1/t)
     print('positive:', x.min() > 0, ' stable:', e > -1/t)
