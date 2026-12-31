@@ -57,3 +57,75 @@ for i in 1 2 3; do python3 check_hnf.py tables.txt example$i.json; done   # slow
   - Suppose instead that ψ vanishes on every element of order p^e, so ψ is supported on Ω_{e−1}(A). Fourier inversion, Σ_a ψ(a)·μ(a)^{−1} = |A|·|C_H(λ)|·[μ ∈ O], then shows that O is invariant under translation by the characters trivial on Ω_{e−1}(A). These form U = p^{e−1}·Irr(A).
   - U is a nonzero H-invariant p-group, so it contains some μ ≠ 0 fixed by H. Then λ + μ = λ^h for some h ∈ H, with λ^h ≠ λ. Since μ is H-invariant it vanishes on X, so h ∈ C_H(λ|_X) but h ∉ C_H(λ), a contradiction.
 - Neither direction uses that p is odd. This equivalence has not been checked by a human mathematician.
+
+## A side question: o(x)·χ(1) and the centralizer of x
+
+This is our own question, not a Kourovka problem.
+
+**Question (C2).** Let P be a finite p-group with p odd, χ an irreducible complex character of P, and x ∈ P with χ(x) ≠ 0. Does o(x)·χ(1) divide |C_P(x)|?
+
+It fails for derived length 3, for example in SmallGroup(2187,262). The question here is the metabelian case, where Wilde proved 19.108 itself.
+
+**Results.**
+- **It is false for metabelian groups, for every odd prime p.** There is a counterexample of order p^(p²) with o(x) = p³, χ(1) = p^(p−1) and |C_P(x)| = p^(p+1); see [centralizer_all_odd_primes.md](centralizer_all_odd_primes.md).
+- For p = 3 there is a smaller counterexample, of order 3^8, given below. This is the smallest possible order for p = 3 (computer check: C2 holds in all metabelian groups of order at most 3^7).
+- It is true for metabelian P (any odd p) if the conjugates of x commute with each other, and in one further case (Theorem B).
+- **Open:** the smallest order of a metabelian counterexample for p ≥ 5.
+
+None of the proofs has been checked by a human mathematician.
+
+### The smallest counterexample for p = 3
+
+P is metabelian of order 3^8 and class 5, given by the power-commutator presentation in `centralizer_counterexample.py`. With x = g2·g6:
+
+| o(x) | χ(1) | \|C_P(x)\| | χ(x) |
+|---|---|---|---|
+| 27 | 9 | 81 | 3ω, ω a primitive cube root of unity |
+
+So o(x)·χ(1) = 243 does not divide 81. Here |P|/χ(1)^2 = 81 is divisible by 27, as Wilde's theorem requires.
+
+`centralizer_counterexample.py` uses only the Python standard library. It checks that the presentation defines a group of order 3^8 (the generators act as permutations of 3^8 points, transitively, and satisfy the relations), that P′ is abelian, the order and the centralizer of x, that χ = λ^P is irreducible, and the value χ(x) exactly in Z[ζ_9]. A separate GAP computation with character tables agrees.
+
+```
+cd problems/Kourovka-19.108
+python3 centralizer_counterexample.py      # about 2 seconds
+```
+
+That no smaller example exists for p = 3 was checked in GAP with the SmallGrp library: for all 9250 metabelian groups of order 3^7 (out of 9310 groups), and for all metabelian groups of order 3^3 to 3^6, every pair (χ, class) with χ(x) ≠ 0 satisfies C2. The program is `centralizer_order_3_7.g`.
+
+### Every odd prime
+
+[centralizer_all_odd_primes.md](centralizer_all_odd_primes.md) constructs the groups of order p^(p²) and proves the claims by hand. `centralizer_all_odd_primes.py` writes the group for a given p as a GAP file; GAP then checks the presentation, |P|, o(x), |C_P(x)|, that P′ is abelian and, for one λ, the value χ(x). This was run for p = 3, 5 and 7 (orders 3^9, 5^25, 7^49).
+
+```
+python3 centralizer_all_odd_primes.py 5 > P5.g
+gap -q P5.g < /dev/null
+```
+
+### Theorem A
+
+Let p be odd, P a finite p-group, and χ = λ^P with λ a linear character of a normal subgroup A such that P/A is abelian. (For metabelian P every irreducible character has this form, by Isaacs and Passman.) Let χ(x) ≠ 0, K = ker χ, and let T0 be the normal closure of x. For every normal subgroup T of P with T0 ≤ T ≤ A,
+
+  o(x)·χ(1)·|T ∩ K : T0 ∩ K| ≤ τ·|C_P(x)|, where τ = |x^T ∩ ⟨x⟩|.
+
+**Corollary.** If the conjugates of x commute with each other, then o(x)·χ(1) divides |C_P(x)|. (Take T = T0; then τ = 1.)
+
+**Proof.** Let x ≠ 1, I = T0 ∩ K, and o(x) = p^(m+s), where p^m is the order of x modulo K. Since χ(x) ≠ 0, x ∈ A; and A′ ≤ K. We have |C_P(x)| = |P|/|x^P| and |P:A| = χ(1), so the claim is o(x)·|x^P|·|T ∩ K : I| ≤ τ|A|. Let S be the stabilizer in P of the restriction λ|T. It contains A, so S is normal and P/S is abelian. All numbers below are powers of p.
+
+1. *p^m·|P:S| ≤ |T/(T ∩ K)|.* The restriction of χ to T is a multiple of the sum over the P-orbit of λ|T, and it is nonzero at x. The abelian group P/A acts on the abelian group T/(T ∩ K), so this is Wilde's Proposition 2.1.
+2. *|x^S| ≤ σ·|I|/p^s, where σ = |x^S ∩ ⟨x⟩|.*
+   - S fixes every P-conjugate of λ|T, so [T,S] ≤ K and x^S ⊆ xI.
+   - If m ≥ 1, consider the sets y⟨y^(p^m)⟩ with y ∈ xI. Two of them are equal or disjoint. One that meets x^S has exactly p^s elements, of which exactly σ lie in x^S. So at most |I|/p^s of them meet x^S.
+   - If m = 0, then I = T0. Put M = ⟨x^p⟩[T0,P], which has index p in T0. Then x^S ⊆ x^P ⊆ xM, and the sets y⟨y^p⟩ with y ∈ xM, of size p^(s−1) when they meet x^S, give the same bound.
+3. *σ ≤ τ·|A:T|.* Since p is odd, N_S(⟨x⟩) acts on ⟨x⟩ as a cyclic group, of order σ. Let g act as a generator, and let Q be the order of gA in P/A.
+   - The characters λ^(g^j)/λ of A, 0 ≤ j < Q, are distinct. They are trivial on T, because g ∈ S, and on g^Q ∈ A, because g^Q commutes with g. So Q ≤ |A : T⟨g^Q⟩|.
+   - Put k = |T⟨g^Q⟩ : T|. Then (g^Q)^k ∈ T acts on ⟨x⟩ with order at most τ. So σ ≤ Q·k·τ ≤ τ|A:T|.
+4. *Conclusion.* |x^P| ≤ |P:S|·|x^S|, so o(x)·|x^P| ≤ p^(m+s)·|P:S|·|x^S| ≤ |T/(T ∩ K)|·|I|·σ ≤ τ·|A|·|I|/|T ∩ K|. ∎
+
+`centralizer_theorem_A_check.g` (GAP) tests this inequality for every such T and every nonlinear χ in all metabelian groups of order 3^4 and 3^5, and in some larger groups. It holds in all of them.
+
+### Theorem B
+
+Let p be odd, P metabelian, χ = λ^P with λ linear on a normal subgroup A ⊇ P′ and |P:A| = χ(1). Suppose ker χ contains a central subgroup N of P of order p such that A/N is abelian. If χ(x) ≠ 0, then o(x)·χ(1) divides |C_P(x)|.
+
+The proof is in [centralizer_theorem_B.md](centralizer_theorem_B.md). It works in the finite commutative ring Z[P/A]/Ann(x). Its hypothesis fails in the counterexample above, where |ker χ| = 9.

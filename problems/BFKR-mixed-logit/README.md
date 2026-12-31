@@ -10,7 +10,7 @@
 
 ## Results
 
-**Main new results:** Corollaries 5 and 7, the conjecture for n = 2^r + 1 and n = 2^r + 2 against all smaller m, and Corollary 9 for n = 2^r + 3 when r ≡ 3 (mod 4) or r ≡ 4 (mod 6), among others (the proofs use Xie's n = 2^r Eisenstein theorem but not Adelberg's estimate). Theorem 1 describes the 2-adic Newton polygon of every P_n; Theorem 4 gives p-adic bounds for odd p.
+**Main new results:** the conjecture for n = 2^r + 1, 2^r + 2 and 2^r + 3 against all smaller m (Corollaries 5, 7 and Theorem 11), and for every pair in which one index is odd and at most 1201 (Theorem 14, which uses Adelberg's estimate). The proofs of the three families use Xie's n = 2^r Eisenstein theorem but not Adelberg's estimate; Theorem 11 also uses a finite computation. Theorem 1 describes the 2-adic Newton polygon of every P_n; Theorem 4 gives p-adic bounds; Theorem 10 shows that W_n has no rational root other than those of W_3 and possibly 1/12.
 
 **Theorem 1 (2-adic Newton polygon of P_n).** P_n(x)/x = Σ_{k=0}^{n} (−1)^k k! S(n + 1, k + 1) x^k. Its 2-adic Newton polygon has the vertices
 (0, 0), (1, 0), then (1 + 2m_{j+1}, 2m_{j+1} − s(m_{j+1})) for each binary digit j < r of n that equals 1, in increasing order, and finally (n, n − s(n)).
@@ -50,21 +50,61 @@ The recursion gives W_{2^r+2} = G − (1 − w)G′ with G = W_{2^r+1}, so with 
 
 *Proof.* Two more steps of the recursion give the coefficient of w^k in 4W_{2^r+3} as k(2k − 1)(2k + 1)e_{k−2} − (2k + 1)(6k^2 + 3k + 1)e_{k−1} + (2k + 1)(6k^2 + 9k + 4)e_k − (k + 1)(2k + 1)(2k + 3)e_{k+1}. For k = 0 this is 4e_0 − 3e_1, of valuation 1 by Proposition 6; for 1 ≤ k ≤ L − 2 every e involved is even; for k = L − 1 the last term is odd and the others even. So the Newton polygon of 4W_{2^r+3} in w has vertices (0, 1), (L − 1, 0), (L + 2, 0). ∎
 
-**Corollary 9 (partial third family).** Let r ≥ 3 and suppose some prime p ≥ 11 satisfies (p − 1) | (2^r + 2); for example p = 11 when r ≡ 3 (mod 4), and p = 19 when r ≡ 4 (mod 6). Then W_{2^r+3} is irreducible over Q, and the conjecture holds for n = 2^r + 3 against every m < n.
+**Theorem 10 (rational roots).** (a) A rational root of any W_n is 1/6 or 1/12. (b) W_n(1/6) ≠ 0 for every n ≠ 3 (W_3 = 1 − 6s). More precisely, under t = −s/(1 − 4s) the value at s = 1/6 is f(n) = Γ_n(−1/2), and v_2(f(n)) = 0 for even n ≥ 4 and 1 for odd n ≥ 5. Part (b) uses Theorem 1, so it relies on Adelberg's estimate.
 
-*Proof.* By Theorem 4(b) every factor over Q has degree ≥ (p − 1)/2 ≥ 5, while by Proposition 8 a proper factorization needs a factor of degree ≤ 3. Then argue as in Corollary 5 (deg W_m < deg W_n for m < n). ∎
+*Proof.* (a) W_n(0) = 1, so y = 1/s is an algebraic integer for every root s, and the roots are real in (0, 1/4] (the Eulerian roots are real and negative). A rational root is therefore s = 1/b with b ≥ 4. By Theorem 4(a), v_q(s) ≥ −2/(q − 1), so q ≥ 5 does not divide b, v_3(b) ≤ 1 and v_2(b) ≤ 2. This leaves b ∈ {4, 6, 12}, and b = 4 is excluded because W_n(1/4) ≠ 0: t = −1 is at most a simple root of the Eulerian polynomial A_n, and for even n it is accounted for by the factor 1 − 2x.
+(b) Frobenius' formula A_n(u) = Σ_k k! S(n, k)(u − 1)^{n−k} at the corresponding u gives f(n) = Σ_k k! S(n, k)(−√3)^{n−k} ((√3 + 1)/2)^{k−1} in Q_2(√3), where v_2((√3 + 1)/2) = −1/2. Theorem 1 applied to P_{n−1} gives v_2((k − 1)! S(n, k)) ≥ i − 1 − log_2 i with i = k − 1. The reason is that every vertex of the polygon lies on or above this convex function. So every term with k ≥ 14 has valuation ≥ 3/2. The remaining terms, k ≤ 13, depend on k! S(n, k) = Σ_j (−1)^{k−j} C(k, j) j^n and on 3^m only modulo 2^8. For n ≥ 8 these are periodic in n with period 128. Hence f(n) modulo 2^{3/2} is periodic with period 128 for n ≥ 8, and a check of f(n) mod 4 for 4 ≤ n ≤ 137 proves (b). ∎
 
-These families overlap earlier results only at isolated n: Xie's Fermat-periodicity theorem for n = 1 + q(p − 1) and 2 + q(p − 1) only treats m < p, and the cases n = p, p + 1, 2p − 1 (Heidrich; the first two also Xie) occur here only when 2^r + 1, 2^{r−1} + 1 or 2^r + 3 is prime. For n = 2^r + 3 this happens at r = 3, 4, 7 (n = 11, 19, 131), so the first case of Corollary 9 not covered before is r = 10 (n = 1027 = 13 · 79). PARI `polisirreducible` agrees for r ≤ 10 (2^r + 1 and 2^r + 3) and r ≤ 9 (2^r + 2).
+In particular the conjecture holds for the pair (3, n) for every n ≠ 3. The only root of P_3 in (0, 1/2) has s = 1/6, and the factor 1 − 2x of P_n for even n has no root in the open interval. The same question for the pair (4, n) is the case s = 1/12 below.
+
+For s = 1/12 only a partial result is proved. Whether p divides g(n) = Γ_n(−1/8) depends only on n mod (p − 1) (Lemma 12 below), and for 14 primes p < 300 its only zero class mod p − 1 is n ≡ 4. So W_n(1/12) = 0 with n ≠ 4 would force n ≡ 4 (mod 11339950811904). Numerically W_n(1/12) ≠ 0 for 5 ≤ n < 2000.
+
+**Theorem 11 (third new family).** For every r ≥ 2, W_{2^r+3} is irreducible over Q, so the conjecture holds for n = 2^r + 3 against every m < n.
+
+*Proof.* r = 2 (n = 7) is in Xie's range. Let r ≥ 3 and suppose W_n = F · G over Q, where F contains the 2-adic factor of degree L − 1 from Proposition 8. Then G has degree e ≤ 3. Its roots are among the three roots with v_2(w) = 0, so we may take G irreducible.
+By the proof of Theorem 10(a), the numbers y = 1/s over the roots of G are totally real algebraic integers ≥ 4, and v_q(y) ≤ 2/(q − 1) for every prime q. So their product is 2^a 3^b 5^c 7^d with a ≤ 2e, b ≤ e, c ≤ e/2 and d ≤ e/3. Writing y_i = 4 + u_i with u_i ≥ 0 bounds the coefficients, and leaves 151 irreducible monic candidates for the y-polynomial of G.
+- e = 1: the candidates are y = 4, 6, 12. y = 4 is excluded as in Theorem 10(a). y = 12 is excluded because w = 2/3 has v_2(w) = 1.
+- Every other candidate is excluded by one prime p with 7 ≤ p < 200 and a root y_0 of the candidate mod p, by showing that W_{2^r+3}(1/y_0) ≢ 0 (mod p) for all r ≥ 3. This is a finite check because of the following lemma.
+
+  **Lemma 12.** For every prime p and every s_0 ∈ F_p (or F_{p^2}), W_n(s_0) mod p depends only on n mod (p − 1), for n ≥ 1.
+  *Proof.* P_n = D^n x with D = x(1 − x) d/dx. In characteristic p, D^p is again a derivation (Leibniz rule, since p divides C(p, i) for 0 < i < p). Also D^p x = P_p ≡ x − x^2 (mod p), because S(p + 1, k) ≡ 0 for 3 ≤ k ≤ p. So D^p and D agree on x, hence on F_p[x], and D^{n+p−1} x = D^n x for n ≥ 1. ∎
+
+  So only the residues 2^r + 3 mod (p − 1) matter. The script computes D^{2^r+3} x at a root θ of θ^2 − θ + 1/y_0 by repeated squaring of the p × p matrix of D over F_p[x^p]. A second script evaluates W_n(1/y_0) mod p directly at one representative n of each residue class.
+- The candidates W̃_5 and W̃_7 (the reversed W_5, W_7) appear in the list. Their only zeros are at r = 1 (p = 13) and r = 2 (p = 17), that is at n = 5 and n = 7 themselves.
+Hence G = 1. ∎
+
+These families overlap earlier results only at isolated n: Xie's Fermat-periodicity theorem for n = 1 + q(p − 1) and 2 + q(p − 1) only treats m < p, and the cases n = p, p + 1, 2p − 1 (Heidrich; the first two also Xie) occur here only when 2^r + 1, 2^{r−1} + 1 or 2^r + 3 is prime. For n = 2^r + 3 this happens at r = 2, 3, 4, 6, 7 (n = 7, 11, 19, 67, 131), and n = 35 (r = 5) is within Xie's range m, n ≤ 40. So the first case of Theorem 11 not covered before is r = 8 (n = 259 = 7 · 37). PARI `polisirreducible` agrees for r ≤ 10 (2^r + 1 and 2^r + 3) and r ≤ 9 (2^r + 2).
 
 **Consequence of Corollary 2 for general pairs.** If P_m and P_n (m ≠ n) had a common root in (0, 1/2), its minimal polynomial f in z divides W_m and W_n. Over Q_2 either f divides B_m and B_n, or f contains a whole factor g_j that is the same for m and n, for a digit j < r that is 1 in both. When n = 2^{r+1} − 1 or 2^{r+1} − 2, only the second case is possible.
+
+**Proposition 13 (the root of g_0).** For odd n ≥ 3, W_n(1/2) = τ_n = tanh^{(n)}(0). Hence the root z_n of g_0 satisfies v(z_n − 2) = n + 1 − v(n + 1). This relies on Adelberg's estimate through Corollary 2.
+
+*Proof.* At x = (1 + i)/2 we have s = 1/2, and σ(t) = x for t = iπ/2. From tanh(iπ/4 + u/2) = (i + T)/(1 + iT) with T = tanh(u/2), one gets σ(iπ/2 + u) = 1/2 + (tanh u + i sech u)/2. Since sech is even, P_n(x) = σ^{(n)}(iπ/2) = τ_n/2 for odd n, so W_n(1/2) = P_n(x)/(x(1 − x)) = τ_n.
+On the other side, W_n(1/2) = a_d Π_i (2 − z_i)/4, where d = (n − 1)/2 and a_d = ±n!. By Corollary 2:
+- the root z_n contributes v(2 − z_n);
+- each g_j with j ≥ 1 contributes 2^j · 2^{−j} = 1, and there are s(n) − 2 such j;
+- the unit roots contribute 0.
+So n − v(n + 1) = v(τ_n) = (n − s(n)) + v(2 − z_n) + (s(n) − 2) − (n − 1), which gives the claim. ∎
+
+So the g_0 factors of W_m and W_n (m < n, both odd) are different unless m + 1 − v(m + 1) = n + 1 − v(n + 1). This can only happen when n − m = v(n + 1) − v(m + 1) ≤ log_2(n + 1). For n < 200 these exceptional pairs are (5, 7), (21, 23), (37, 39), (53, 55), (59, 63), (69, 71), (85, 87), (101, 103), (117, 119), (121, 127), (133, 135), (149, 151), (165, 167), (181, 183), (187, 191) and (197, 199). In each of them, the unit parts of z_m − 2 and z_n − 2 already differ within the first 7 binary digits.
+
+**Theorem 14 (odd m against all n).** Let m be odd and suppose W_m is irreducible over Q. Then P_m and P_n have no common root in (0, 1/2) for every n ≠ m, except possibly for the n with n + 1 − v(n + 1) = m + 1 − v(m + 1); such n are odd and satisfy |n − m| ≤ log_2(n + 1). W_n is irreducible for all 3 ≤ n ≤ 800 and for all odd n ≤ 1201 (PARI). In addition, the 60 exceptional pairs with n < 820 have z_m ≠ z_n, by a 2-adic Newton computation to 3n + 100 bits; the roots differ 1 to 8 binary digits beyond v(z_m − 2). Hence the conjecture holds for every pair (m, n) with m odd and 3 ≤ m ≤ 1201, and n arbitrary. For m ≤ 1201 every exceptional partner n is odd and also ≤ 1201. This relies on Adelberg's estimate through Corollary 2.
+
+*Proof.* A common root gives a common irreducible factor of W_m and W_n, which is W_m itself. By Corollary 2, W_m has exactly one root with v(z) = 1, namely z_m, and W_n has one exactly when n is odd, namely z_n. So W_m | W_n forces n odd and z_m = z_n, and then Proposition 13 gives n + 1 − v(n + 1) = m + 1 − v(m + 1). If such an n also has W_n irreducible, a common factor would be W_m = W_n, which is impossible because deg W_n ≠ deg W_m for odd n ≠ m. So the 2-adic check of exceptional pairs is only an independent second argument. The range in the theorem needs nothing beyond the irreducibility of W_k for odd k up to the bound plus about log_2 of it. ∎
+
+Together with Xie's reduction, this means: if W_m is irreducible for every odd m, then the conjecture holds for every pair with at least one odd index.
 
 ## What is checked numerically only
 
 - **Conjecture (structure of B_n).** Let A_n(u) = Σ_j γ_{n,j} u^j (1 + u)^{n−1−2j} be the γ-expansion of the Eulerian polynomial, Γ_n(t) = Σ_j γ_{n,j} t^j; this is W_n after the change of variable t = −s/(1 − 4s), and γ_{n+1,j} = (j + 1)γ_{n,j} + 2(n + 1 − 2j)γ_{n,j−1}. For odd n = 2^r + n″ the 2-adic Newton polygon of Γ_n is the lower convex hull of the path that starts at (0, 0), passes through (m, 2m − s(m)) for m = n″ mod 2^{j+1}, j running over the 1-digits of n″ (this part is Theorem 1), and then, writing D = (2^r − 1 − n″)/2 with r binary digits, takes one step (R, 2R + g) for each maximal run of 1s of D, from the highest run down, where R is the value of the run and g the number of 0s just above it. Checked for odd n < 401 (`conjC_check.py`). Equivalently, the roots of B_n have 2-adic valuations in w = (1 − 2x)^2 read off the runs of 0s in n″; for even n the w-polygon equals that of n + 1 (checked n ≤ 512).
-- For odd m < n < 70, the degree-1 factors g_0 of W_m and W_n have different roots (they agree in fewer than 300 binary digits), and for n < 66 the degree-2 factors g_1 also differ. The roots z_n of g_0 tend 2-adically to 2, with v(z_n − 2) = n + 1 − v(n + 1).
+- For odd m < n < 70, the degree-1 factors g_0 of W_m and W_n have different roots (they agree in fewer than 300 binary digits), and for n < 66 the degree-2 factors g_1 also differ. (Proposition 13 explains most of this.)
 - A proof that the g_j differ for different m and n would settle the conjecture for every pair with n = 2^{r+1} − 1 or 2^{r+1} − 2. Deng's method for Legendre polynomials (arXiv:2609.22330) uses a differential equation that has no analogue here.
 
 ## Files
 
 - `verify.py` (Python 3 with sympy, about 20 s) checks: the formula for P_n (n ≤ 15); Adelberg's estimate for N ≤ 400; that the Newton polygon of P_n/x is the one in Theorem 1 for n < 400; the digit inequality in the proof for n ≤ 400; the parity formula for N ≤ 400; the identity in Proposition 3 for r ≤ 7; the bound in Theorem 4(a) for n ≤ 200 and p = 3, 5, 7, 11; the divisibility in the proof of Theorem 4(b) for n < 400 (odd and even cases); the formulas for e_0, e_1 and v_2(e_1) = 1 for r ≤ 6; and the Newton polygons of Propositions 6 and 8 for r ≤ 6.
+- `rational_root_check.py` (Python 3, a few seconds) checks Theorem 10(b): the tail bound, agreement of the k ≤ 13 head with f(n) to 2-adic valuation 3/2 for n < 260, the period of j^n mod 2^8, and f(n) mod 4 for 4 ≤ n ≤ 137. `rational_root_g_modp.py` gives the mod-p data for s = 1/12.
+- `w2r3_check.py` (Python 3 with numpy and sympy, about 60 s) runs the candidate enumeration and the mod-p exclusion in Theorem 11; its output is in `w2r3_check.out`. `w2r3_check_fermat.py` (a few seconds) re-checks every exclusion in that output independently, by direct evaluation of W_n(1/y_0) mod p at a representative n of each residue class (Lemma 12).
+- `g0_roots_check.py` (Python 3, about a minute) computes the roots z_n of g_0 2-adically for odd n < 200 by Newton's method, checks v(z_n − 2) = n + 1 − v(n + 1), and lists the exceptional pairs with the first binary digit where the unit parts differ.
+- `irreducible_check.py` (cypari2, about 7 min) checks that W_n is irreducible for 3 ≤ n ≤ 800 and for odd n ≤ 1201. `g0_pairs_check.py` (about 35 min; uses `_W.py`) computes z_n for every exceptional pair with n < 820 and prints v(z_m − z_n); its output is in `g0_pairs_check.out`.
 - `conjC_check.py` (Python 3, about 2 s) checks the conjecture above for odd n < 401.

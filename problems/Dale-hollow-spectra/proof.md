@@ -29,7 +29,12 @@ For n = 4, k = 2, g = 2: realizable if and only if the eigenvalue c with two ind
 
 **Theorem 4 (k = 1, n >= 4).** Let A be real with trace zero, g as above, and d the degree of its minimal polynomial.
 (a) d <= 2: not realizable. (b) d = 3: necessary that the three roots of the minimal polynomial, counted as in that polynomial, have negative sum. This is also sufficient when g = n-2. (c) d >= 4 and g <= n-3: realizable.
-What remains is sufficiency for d = 3, g <= n-3. For n = 5 and multiplicities (2,2,1), the searches in `search.py` realized all 13 tested spectra (1,1,a,a,-2-2a), listed in `results.txt`.
+(d) d = 3, g <= n-3, all roots of the minimal polynomial real with negative sum: realizable, except possibly when 0 is an eigenvalue of larger multiplicity than the negative eigenvalue.
+(e) d = 3, g <= n-3, the minimal polynomial has a pair of non-real roots with positive real part, and negative root sum: realizable.
+
+Still open for k = 1: d = 3, g <= n-3, negative root sum, and either a non-real pair with negative real part, or 0 an eigenvalue of larger multiplicity than the negative eigenvalue. We conjecture that both are realizable.
+
+For n = 5 and multiplicities (2,2,1), the searches in `search.py` realized all 13 tested spectra (1,1,a,a,-2-2a), listed in `results.txt`.
 
 ## Proof of Theorem 0
 
@@ -176,3 +181,148 @@ If Mc = rc, then H^2 e_1 = -B e_1 - r H e_1, so the plane span(e_1, (0,c)) is H-
 E > 0, so V^T U is never scalar. Its trace is -n and its determinant is (1+a)(N-a) + EF. For small h_j (j >= 2) F takes every value above 1 - (N-1) + a, which is negative since N >= 3, and E can be made arbitrarily large through the free parameter h_1 without changing a or F. So every determinant occurs, which gives every A with g = n-2, c_0 > 0 and d = 3.
 
 (c) A partition of n with first part >= 4 and at most n-3 parts dominates (4,1^{n-4}), so it suffices to have an admissible nilpotent matrix of this type with k = 1. For n = 4, d >= 4 is covered by Theorem 1. For n = 5 `verify.py` checks an exact example; it has rank 3, so H = UV^T with V^T U a 3 x 3 nilpotent matrix of rank 2. The splitting step in the proof of Theorem 3(c) applies without change and gives all n >= 5.
+
+(d) *Setting.* Some root is positive and some root is negative, because the trace is zero, and not all three are positive. If there is only one, a, with multiplicity n_a, and the others are -b', -c <= 0, then n_a a >= b' + c > a gives n_a >= 2. So A has eigenvalues a > 0, b, -c < 0 with multiplicities n_a >= 2, n_b >= 1, q >= 1, with a + b < c, in one of three ways:
+
+- b > 0. If b = a, A has one Jordan block of size 2 for a, and n_a + n_b is the multiplicity of a; this is enough, since the similarity class of any A of degree 3 with this double root has such a matrix in its closure, and Lemma 1 applies. If b != a, name the positive roots so that n_a >= 2, possible because g <= n-3.
+- b <= 0, b != -c and n_b <= q. If b < 0 and n_b > q, exchange b and -c; the condition a + b < c becomes a - c < -b, which is the same.
+
+- b = -c, the double root is negative. (A double root 0 contradicts trace zero.) By Lemma 1 and the closure argument it is enough to treat A with exactly one Jordan block of size 2 for -c. Here n_b = 1 and the multiplicity of -c is q+1.
+
+If b > 0 and q = 1 then n_b >= 2 (or a = b and n_a + n_b >= 3), since n_a, n_b <= n-3. If b <= 0 then q >= 2, since otherwise n_b = q = 1 and g = n_a = n-2.
+
+*Splitting.* Let H have the correct signs off the diagonal, let j be inhibitory with H_jj = -d, and let a > 0 with a + d > 0. In H - aI replace j by copies with the same row and with the column multiplied by weights l_1, ..., l_v > 0 of sum 1. Adding aI back gives H' with correct signs, similar to H + a I_{v-1} (direct sum): a rank factorization H - aI = UV^T gives one of H' - aI with the same V^T U. The copies have diagonal entries a - l_i(a+d). So if d = r_a a + r_b b with integers r_a, r_b >= 0 (r_b = 0 unless b > 0), then splitting first at a with r_a weights a/(a+d) and one weight for the rest, and then splitting the remaining copy, which has diagonal -r_b b, at b with r_b+1 equal weights, replaces j by neurons with zero diagonal and adds r_a times a and r_b times b to the spectrum.
+
+*q = 1.* Then c = n_a a + n_b b. It suffices to find a 3 x 3 matrix H = [0 -b_1 -b_2; c_1 -d_1 -1; c_2 -f -d_2] with positive letters except d_1 = (n_a-1)a >= 0, d_2 = (n_b-1)b > 0, and eigenvalues a, b, -c. The trace is right. Take c_1 = 1, b_2 = c_2 = e and f = d_1 d_2 + b_1 + e^2 + |E|, where E = ab - c(a+b) < 0; then the second coefficient of the characteristic polynomial is right. The determinant is right if b_1 d_2 + e^2 d_1 - b_1 e - e f = abc, which is linear in b_1 with solution tending to abc/d_2 > 0 as e -> 0. If a = b, H - aI has rank 2 because the minor from rows 1, 2 and columns 1, 3 is a + b_2 c_1 > 0. Now split neurons 2 and 3.
+
+*q >= 2.* Put s = q-1 >= 1, and m = 0 if b > 0, m = n_b - 1 <= s if b <= 0. Write b^- = max(-b, 0). We build H of size s+m+4 with one excitatory neuron e and inhibitory neurons T', B, 1, ..., s, U_1, ..., U_m, T, with all diagonal entries zero except H_TT, similar to K_0 + (-c)I_q (direct sum), where K_0 is a matrix of size 3+m with eigenvalues a, a, and b (m+1 times) and minimal polynomial (x-a)(x-b). By the trace, H_TT = -(n_a-2)a - (n_b-1)b if b > 0 and H_TT = -(n_a-2)a if b <= 0. Splitting T then gives A.
+
+Write H + cI = X Y^T with points x_i in R^{3+m} having coordinates (f_1, f_2, w, v_1, ..., v_m), and y_j = -h_j for inhibitory j. If X^T Y = K := cI + K_0, then H has the required class: if b != -c, K is invertible and H + cI is similar to K + 0_q; if b = -c, 0 is a simple eigenvalue of K, and H + cI = XY^T has one Jordan block of size 2 and q-1 of size 1 at 0, as required. Put x = f_1 - f_2. The neurons e, T', T, U_1, ..., U_m are the basis points for f_1, f_2, w, v_1, ..., v_m. The others have f_1 + f_2 = 1 and are given by (x, w) and v:
+
+- B at (1+xi, eta), v_l = -o_l/B, h_B = B(1-x+w) + mu + B sum_l v_l, eta = xi - (mu+c_B)/B, c_B = c - sum_l o_l;
+- small j = 1, ..., s at (1-u_j, -(u_j-k_j)), with v_j = th_j if j <= m and all other v_l = 0, k_j = t/b_j, and
+  h_j = b_j(1-x) + t + g_j w + sum_l G_jl v_l, g_j = (c_j + b_j u_j + t)/(u_j-k_j), where G_jl = b_j for l != j, and for j <= m G_jj = (b^- + o_j)/th_j, c_j = c + b^- + o_j; for j > m, c_j = c.
+
+So h_B and h_j equal -c at their own points. (For m = 0 all terms with v, o, r are absent.)
+
+The matrix K_0. Let D = c-a-b > 0, eps = D/10, z = (1+xi/2)mu + sum_j (1-u_j/2)t. Take vectors p = (1, R, eps), s' = (s'_1, s'_2, -1), rho = (-H_0, (H_0+eps)/R, -1) with H_0 in {1, 2}, H_0 != a, and L in R^3 with
+
+    s'.p = b-a,  rho.p = 0,  s'.L = 0,  rho.L = 0,   K_0 = [ aI + p s'^T - m/(a-b) L rho^T ,  L ... L ;  rho^T ,  b I_m ],
+
+where L is repeated in m columns and rho^T in m rows. This is the direct sum of aI + ps'^T and bI_m conjugated by [I, W; 0, I] and then by [I, 0; Z, I], where all columns of W are -L/(a-b) and all rows of Z are rho^T/(a-b). So it has the stated class. Here s' and rho are vectors, unrelated to the s_j below. We choose L_1 of order N/R, s'_1 = -(a+z) - m L_1 H_0/(a-b), so that the (1,1) entry of K_0 is -z; then s'_2 from s'.p; L_2 = (s'_1+H_0)L_1/(rho_2-s'_2), where L_1 is scaled so that L_2 = -N(1+o(1)) as R -> infinity; and L_3 = rho_2 L_2 - H_0 L_1. (If rho_2 = s'_2 in the limit, that is H_0 = b, impossible for b <= 0, so this choice exists.) As R -> infinity with N fixed: s'_1 -> -(a+z), R s'_2 -> b+z+eps, L_1, L_3 -> 0, and the (2,2) entry M of K_0 tends to a+b+z+eps.
+
+The remaining functionals are given by the rows of K = X^T Y:
+
+    y_e = K_1 + sum_i f_1(i) h_i,   h_{T'} = -K_2 - sum_i f_2(i) h_i,   h_T = -K_3 - sum_i w(i) h_i,   h_{U_l} = -K_{3+l} - sum_i v_l(i) h_i,
+
+with i running over B, 1, ..., s. Finally B is given by xi(2B+mu)/2 = M + sum_j u_j(2b_j+t)/2.
+
+Parameters, in this order. t small. d = t/(8(b^- + 1)). u_1 small, then u_{j+1}/u_j small depending on t. b_1 u_1 large, then b_{j+1}/b_j large depending on t and the ratios of the u_j. th_l small, with o_l = th_l b_l (1+d), so o_l is small too. N large, R large. Then xi -> 0 with mu = xi^2. As before xi B -> tau = M + sum_j u_j(2b_j+t)/2, which is large, eta B -> tau - c_B, eta/xi -> 1 - c_B/tau, and B -> infinity.
+
+*Diagonal.* y_e(e) = c - z + z = c. h_{T'}(T') = -(c+M) - sum_j u_j(2b_j+t)/2 + xi(2B+mu)/2 = -c. h_{U_l}(U_l) = -(c+b) - (b^- + o_l) + o_l = -c. The entry at T follows from the trace.
+
+*h_B.* The values are mu at e, 2B+mu at T', B at T and U_l, and at least B k_i + mu at i.
+
+*h_j.* The values are t at e, 2b_j+t at T', g_j at T, G_jl at U_l, and -> t at B. At a small i the v-terms are >= 0 and the rest is at least t + t b_j/b_i - 2(c_j+2t)u_i/u_j, as in Theorem 3(d), which is positive by the choice of the ratios.
+
+*h_{T'}.* The (2,1) and (2,3) entries of K_0 are -R(a+o(1)) and -R(1+o(1)), and the (2,2) entry is bounded. So as R -> infinity the leading terms are Ra at e and B, R[a(1-u_i/2) - (u_i-k_i)] > 0 at i (the contribution of v_i is N th_i > 0), and R at T; the sums of f_2(i)h_i stay bounded there. At U_l the value is N(1+o(1)) - sum_i f_2(i)G_ql, with G_Bl = B; f_2(B)B = -xi B/2 is bounded, so N large makes it positive.
+
+*h_T.* At e it tends to eps(a+z) + sum_j (u_j-k_j)t > eps a/2. At T' it tends, as xi -> 0 and up to o(1) in R, to 2(c_B - M) - sum_j (2+k_j)t, where c_B - M is close to 9D/10; so it is positive. At U_l it is -L_3 - eta B + sum_j (u_j-k_j)G_jl. Since G_jl >= b_j for all j, this is at least -|L_3| - (tau-c_B) + sum_j u_j b_j - st + o(1) >= c_B - M - 2st - |L_3| + o(1) > 0. At B it tends to the value at e. At i it is (1-u_i/2)h_T(e) + (u_i/2)h_T(T') + v_i h_T(U_i) + (u_i-k_i)(c + H_TT), where c + H_TT is a fixed number; so it is positive for small u_1.
+
+*h_{U_l}.* At e it is H_0 - th_l t + o(1). At T' it is -(H_0+eps)/R - th_l(2b_l+t) + o_l(2+mu/B) > th_l(2 d b_l - t) - (H_0+eps)/R > 0 for b_l and then R large. At T it is 1 - th_l g_l + o_l > 0 for th_l small. At U_k, k != l, it is -th_l b_l + o_l = d th_l b_l > 0. At i and at B the part from -rho is at least H_0/2 - u_i or tends to H_0; the other terms are small with th_l and o_l, or are o_l h_B(i)/B >= 0.
+
+*y_e.* The term (1+xi/2)h_B tends to infinity at T', T, U_l and at the small points, and the other terms are bounded or positive. At B, the (1,1) entry c-z of K, y_B(B) = c and h_j(B) = t + g_j eta - b_j xi - sum_l G_jl o_l/B give
+
+    y_e(B) = -(xi/2)K_12 + K_13 eta - m-terms L_1 o_l/B + O(mu) + O(st) xi + sum_j (1-u_j/2)(g_j eta - b_j xi - sum_l G_jl o_l/B).
+
+Here K_13 -> -1 and K_12, L_1 -> 0 as R -> infinity. Put s_j = b_j u_j/tau; then s_j <= 1 + |M|/tau. Since 1/B ~ xi/tau, G_jj o_j = (b^- + o_j)b_j(1+d) and G_jl o_l = b_j o_l, the j-th bracket divided by xi has a limit at least
+
+    (1/u_j)[ (c_j+2t)(1-c_B/tau) - c_B s_j - (b^- + o_j)(1+d)s_j - s_j sum_l o_l ]
+      >= (1/u_j)[ c_j(1-s_j) + 2t - d(b^- + o_j)s_j - s_j sum_l o_l - (c_j+2t)c_B/tau ] >= t/u_j
+
+for tau large and o_l small (for j > m the terms with b^- + o_j are absent and c_j = c >= c_B). Since u_1 is small compared with t, the sum of these terms exceeds 2 xi, and y_e(B) > 0 for small xi. This proves (d). `check_4d.py` builds this matrix for ten choices of the eigenvalues and multiplicities with 1500-digit arithmetic, including the last splitting.
+
+(e) *Setting.* The roots are sg +- i om (om > 0), each of multiplicity m, and -c of multiplicity q, where sg > 0 and qc = 2m sg. Negative root sum means c > 2sg, that is m > q. Since d = 3, A is diagonalizable, so only the eigenvalues and diagonalizability have to be checked. Put lam = sg^2 + om^2.
+
+*q = 1.* Then m >= 2 and c = 2m sg. Take e and two groups U, T of m inhibitory neurons. With I, J the identity and the all-ones matrix of size m, let
+
+    H = [ 0, -(B_1/m) 1^T, -(B_2/(m f)) 1^T ;  1, -sg(J-I), om I - be J ;  f 1, -om I - be J, -sg(J-I) ],
+
+with be > om and B_1, B_2, f > 0. All signs are correct and the diagonal is zero. On pairs of vectors with coordinate sum zero H acts as [sg, om; -om, sg], which gives sg +- i om, each m-1 times. On the complementary invariant subspace of vectors constant on groups it acts as
+
+    M = [ 0, -B_1, -B_2/f ; 1, -t, -x ; f, -y, -t ],   t = (m-1)sg, x = m be - om, y = m be + om.
+
+M has trace -2t = 2sg - c. It has characteristic polynomial (z^2 - 2sg z + lam)(z + c) if and only if B_1 + B_2 = S := lam - 2sg c - t^2 + xy and B_1 x f + B_2 y/f = Q := tS - c lam. As be -> infinity, S -> infinity and Q/S -> t. Put f = t/(2x), so x f = t/2 and y/f = 2xy/t. For be large Q/S lies strictly between these two numbers, and then the two linear equations have a unique solution with B_1, B_2 > 0. The three roots of M are distinct, so H is diagonalizable with the required multiplicities.
+
+*q >= 2.* Then m >= 3. Put r = m-1 >= 2.
+
+*Splitting a pair.* Let H_0 have the correct signs off the diagonal, inhibitory neurons T, U with H_TT = -(r-1)b_1, H_UU = -(r-1)b_2, b_1, b_2 > 0, b_1 + b_2 = 2sg, and all other diagonal entries zero. Put P = lam - b_1 b_2 >= om^2 > 0, x = -(H_0)_TU, y = -(H_0)_UT, and assume xy > (r-1)P. Choose al with P/y < al < x/(r-1) and L = [b_1, al; -P/al, b_2] on (T, U); L has eigenvalues sg +- i om. Replace T and U by r copies each. For i, j in {T, U} the entry from copy a of i to copy b of j is (H_0)_ij/r + L_ij(delta_ab - 1/r); columns of copies are divided by r elsewhere, and rows are repeated. Diagonal entries become (-(r-1)b + (r-1)b)/r = 0. Two different copies of the same neuron get -b < 0. The entries from T to U are (-x + (r-1)al)/r or (-x - al)/r, those from U to T are (-y - (r-1)P/al)/r or (-y + P/al)/r; all are negative. On vectors constant on copies the new matrix acts as H_0, and on vectors that vanish outside the copies and have sum zero over the copies of T and over those of U it acts as L, r-1 times. So the class is that of H_0 plus r-1 copies of L.
+
+It remains to find H_0 of size q+4, diagonalizable, with eigenvalues -c (q times) and sg +- i om (twice each), and xy > (r-1)P. Fix b_2 in (0, 2sg), b_1 = 2sg - b_2, D = c - 2sg > 0, s = q-1 >= 1.
+
+*The matrix K_0.* Let A = [-p, 1+p^2; -1, p] and B' = [p', -1; 1+p'^2, -p'], so A^2 = B'^2 = -I. For ep > 0 let W be the 2x2 matrix with WA + B'W = 0 and first column (-ep, -ep)^T, and V the one with AV + VB' = 0 and second row (-ep, -ep); both exist, uniquely, because A_21 is not zero. With Z = -WA/2 and Y = AV/2 one checks ZA - B'Z = W and YB' - AY = V, so conjugating diag(A, B') by [I, 0; Z, I] and then by [I, Y; 0, I] gives
+
+    J = [ A + YW, V - YWY ; W, B' - WY ],   J^2 = -I.
+
+Number the coordinates 0, 1, 2, 3. For small ep, with p, p' in a bounded set: J_20 = J_30 = -ep, J_10 = -1 + O(ep^2), J_12, J_13 = -ep + O(ep^3), J_23 = -1 + O(ep^2), J_32 = 1 + p'^2 + O(ep^2), J_31 = O(ep), J_00 = -p + O(ep^2), J_33 = -p' + O(ep^2). Let K_0 = R^E (sg I + om J) R^{-E} with E = diag(0,1,0,0): row 1 is multiplied by R and column 1 divided by R. K_0 is diagonalizable with sg +- i om twice each. By the implicit function theorem p and p' can be chosen, for ep small, so that
+
+    (K_0)_00 = -z,   (K_0)_33 = o ga - (r-1)b_2,
+
+for any prescribed bounded z, o ga; they depend continuously on these numbers. Since tr J = 0, M := (K_0)_11 = 2sg + z + O(ep^2).
+
+*Points and functionals.* Let E_0, ..., E_3 be the unit vectors of R^4. H_0 + cI = X Y^T, where the neurons are e, T', B, 1, ..., s, U, T with points
+
+    x_e = E_0,  x_T' = E_1,  x_U = E_3,  x_T = E_2,
+    x_B = (1+xi/2, -xi/2, eta, -o/B),   eta = xi - (mu + c_B)/B,   c_B = c - o ga,
+    x_l = (1-u_l/2, u_l/2, -(u_l-k_l), 0),   k_l = t/b_l,
+
+and with functionals (evaluated by the dot product) y_B = -h_B, y_l = -h_l,
+
+    h_B = (mu, 2B+mu, B, B ga),   h_l = (t, 2b_l+t, w_l, 1),   w_l = (c + b_l u_l + t)/(u_l-k_l),
+
+while the functionals at x_a = E_i, for a = e, T', T, U and i = 0, 1, 2, 3, are
+
+    y_a = c E_i + (row i of K_0) + (x_B)_i h_B + sum_l (x_l)_i h_l.
+
+Then X^T Y = cI + K_0 by construction, up to transposition. This is invertible, so X Y^T is similar to the direct sum of cI + K_0 and a zero block of size q, and H_0 has the required class. The entry of H_0 + cI from neuron i to neuron j is x_i.y_j. We need y_e > 0 at all points other than x_e, and y_j < 0 at all points other than x_j for inhibitory j.
+
+*Diagonal.* h_B.x_B = mu - xi B + eta B - o ga = -c, and h_l.x_l = t + b_l u_l - (c + b_l u_l + t) = -c. So the entries at B and l are c, as required. Put z = (1+xi/2)mu + sum (1-u_l/2)t; then y_e.x_e = c. Define B by
+
+    xi(2B+mu)/2 = M + sum u_l(2b_l+t)/2;
+
+then y_T'.x_T' = c. At U, y_U.x_U = c + (K_0)_33 - o ga = c - (r-1)b_2. By the trace, -qc + 4sg = -(r-1)b_2 + (H_0)_TT, and qc = 2m sg gives (H_0)_TT = -(r-1)b_1.
+
+*Order of the parameters.* o large; ep small; t small; u_1 small, then u_{l+1}/u_l small depending on t; b_1 u_1 large, then b_{l+1}/b_l large depending on t and the ratios u_l/u_{l+1}; ga small, with o ga <= 1 and ga sum b_l u_l small; R large; and finally xi -> 0 with mu = xi^2. The bounds on K_0 (apart from the factors R) do not depend on the choices after o, because z and o ga stay bounded. Put tau = M + sum u_l(2b_l+t)/2 > sum u_l b_l. As xi -> 0: xi B -> tau, B -> infinity, eta B -> tau - c_B, eta -> 0 and eta/xi -> 1 - c_B/tau.
+
+*Column B.* h_B is mu, 2B+mu, B, B ga at e, T', T, U, and mu + B k_l at x_l. All are positive.
+
+*Column l.* h_l is t, 2b_l+t, w_l, 1 at e, T', T, U, and tends to t at x_B. Since w_l = b_l + (c+2t)/(u_l-k_l), its value at x_j, j != l, is t + b_l k_j - (u_j-k_j)(c+2t)/(u_l-k_l), where b_l k_j = t b_l/b_j. For j > l the last term is below t because u_j/u_l is small. For j < l it is below t b_l/b_j because b_l/b_j is large compared with u_j/(t u_l).
+
+*Column T'.* The coefficients of y_T' are R om J_10 + O(1), c, R om J_12 + O(1), R om J_13 + O(1), where O(1) is bounded as R -> infinity and xi -> 0. For R large the values at e, T, U are negative, and so is the limit R om J_10 + O(1) at x_B. At x_l the value is at most -R om(1-u_l/2)(1-O(ep^2)) + 2 u_l R om ep + O(1) < 0.
+
+*Column T.* The coefficients of y_T are:
+- at e: -om ep + eta mu - sum (u_l-k_l)t < -om ep/2 for small xi;
+- at T': (K_0)_21 + eta(2B+mu) - sum (u_l-k_l)(2b_l+t), which tends to O(1/R) + 2(tau - c_B) - sum (u_l-k_l)(2b_l+t) = O(1/R) + 2M - 2c + 2o ga + sum (2+k_l)t. As 2M - 2c = -2D + 2z + O(ep^2), this is negative when ep, t, o ga are small and R is large;
+- at T: c - (r-1)b_1;
+- at U: om J_23 + eta B ga - sum (u_l-k_l), which is negative because J_23 is close to -1 and ga tau is small.
+
+At x_B the value tends to the one at e. At x_l it is (1-u_l/2) times the value at e, plus a negative number, plus at most u_l |c - (r-1)b_1|; this is negative because u_1 is small compared with ep.
+
+*Column U.* The coefficients of y_U are -om ep - o mu/B at e; (K_0)_31 - o(2 + mu/B) < 0 at T'; om J_32 - o < 0 at T, because o is large. At x_B the value tends to -om ep. At x_l it is at most -(1-u_l/2)om ep + 0 + u_l(o + O(1)) < 0, because u_1 is small compared with ep/o.
+
+*Column e.* The coefficients of y_e are c at e and, at T', T, U, a bounded term plus (1+xi/2)(2B+mu), (1+xi/2)B, (1+xi/2)B ga plus positive terms; these tend to infinity. At x_l the terms with B add up to (1+xi/2)(mu + B k_l), up to bounded terms, and tend to infinity. At x_B, since h_B.x_B = -c,
+
+    y_e.x_B = c(1+xi/2) - z(1+xi/2) - (xi/2)(K_0)_01 + eta (K_0)_02 - (o/B)(K_0)_03 - c(1+xi/2) + sum_l (1-u_l/2) h_l.x_B,
+
+where h_l.x_B = t - xi b_l + eta w_l - o/B. By the definition of z the terms t cancel up to O(st) xi + O(mu). Dividing by xi and letting xi -> 0 leaves
+
+    E = -(K_0)_01/2 + (1-c_B/tau)(K_0)_02 - (o/tau)(K_0)_03 + sum_l (1-u_l/2)[ (1-c_B/tau)w_l - b_l - o/tau ] + O(st).
+
+Here w_l = b_l + (c+2t)/(u_l-k_l), so the sum is at least
+
+    sum_l (1-u_l/2)(c+2t)/u_l - (c/tau) sum_l b_l - (c/tau) sum_l (c+2t)/(u_l-k_l) - s o/tau.
+
+Since tau > sum u_l b_l >= u_s sum b_l, the second term is at least -c/u_s. The term l = s of the first sum is at least (c+2t)/u_s - (c+2t)/2. The last two terms tend to 0 as tau grows, and tau can be made large compared with all 1/u_l by the choice of the b_l. Hence E >= 2t/u_s - C with C independent of t and the u_l, and E > 0 because u_1 is small compared with t.
+
+*The condition on xy.* x = o - om J_32 and y tends to om|J_23| - ga(tau - c_B) + sum (u_l-k_l) > om/2. So xy > (r-1)P when o is large. This proves (e).
+

@@ -14,11 +14,13 @@
 | n = 3 | exactly when g = 1 and det A < 0 (two excitatory) or det A > 0 (two inhibitory) |
 | 3 ≤ k ≤ n − 3 | exactly when g ≤ n − 3 |
 | k = 2, n ≥ 5 | g ≥ n − 1: never. g = n − 2: exactly when that eigenvalue is positive. g ≤ n − 3 and d ≥ 3: always. g ≤ n − 3 and d = 2: exactly when A has two real eigenvalues and the positive one has the larger multiplicity |
-| k = 1, n ≥ 4 | d = 2: never. d = 3: only if the roots of the minimal polynomial have negative sum, and always then if g = n − 2. d ≥ 4 and g ≤ n − 3: always |
+| k = 1, n ≥ 4 | d = 2: never. d = 3: only if the roots of the minimal polynomial have negative sum, and then always if g = n − 2. If g ≤ n − 3: always when the roots are real, unless 0 has larger multiplicity than the negative eigenvalue; and always when there is a non-real pair with positive real part. d ≥ 4 and g ≤ n − 3: always |
 
 (The case n = 4, k = 2 is in `proof.md`.)
 
-**Open.** One case: k = 1, d = 3 and g ≤ n − 3. We conjecture that negative root sum is enough. All 13 spectra searched with n = 5 were found.
+**Open.** Two cases, both with k = 1, d = 3, g ≤ n − 3 and negative root sum. We conjecture that both are realizable.
+- The minimal polynomial has a non-real pair of roots with negative real part. A numerical search realized every example tried, with n = 7 and 9.
+- 0 is an eigenvalue of larger multiplicity than the negative eigenvalue.
 
 **Idea.**
 - A small multiple of A can be moved by a change of coordinates close to a nilpotent matrix. If one suitable nilpotent H exists, everything near it is realizable, so A is.
@@ -28,11 +30,13 @@
 
 **Limits.** A change of coordinates mixes neurons, so this says which modes and time courses a network can have, not that individual neurons behave as in A. The size of the weights is not controlled.
 
-**What was checked.** `verify.py` checks in exact arithmetic the four nilpotent base cases, two small rational certificates (`certificates.json`), and the two-eigenvalue construction for ten pairs of multiplicities. It checks the other explicit families and eight examples with repeated eigenvalues in floating point. `search.py` is the numerical search that led to these statements; its output, and that of `verify.py`, is in `results.txt`. The proofs in `proof.md` have not been checked by a human mathematician.
+**What was checked.** `verify.py` checks in exact arithmetic the four nilpotent base cases, two small rational certificates (`certificates.json`), and the two-eigenvalue construction for ten pairs of multiplicities. It checks the other explicit families and eight examples with repeated eigenvalues in floating point. `check_4d.py` checks the construction for three real roots in ten cases with 1500-digit arithmetic, which is not an exact check. `check_4e.py` checks the construction for a non-real pair: five cases exactly, five with 2600-digit arithmetic. `search.py` is the numerical search that led to these statements; its output, and that of `verify.py`, is in `results.txt`. The proofs in `proof.md` have not been checked by a human mathematician.
 
 ```
 cd problems/Dale-hollow-spectra
-pip install numpy scipy sympy
+pip install numpy scipy sympy mpmath
 python3 verify.py
+python3 check_4d.py
+python3 check_4e.py
 python3 search.py 6
 ```
