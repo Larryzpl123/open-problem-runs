@@ -8,7 +8,9 @@
 
 **Better constants.** `constant_row_sums.pdf` builds on the method of Atala Ríos and improves his bound to q\*(n) > 0.248√n − 1.9 for all n. This lower bound is also checked in Lean. His networks have non-edge matrices with constant row sums, and he showed that such networks satisfy q < √(2n) − 1. The same note improves this to q < √(n+2) − 0.6, and to q ≤ (0.752 + o(1))√n. These upper bounds do not apply to other networks.
 
-**Almost linear growth.** `nlogn_bound.md` proves q\*(n) ≥ n/(214·log₂ n) for all n ≥ 40976, so √n is far from the true order. **This is checked in Lean** (`CTLN.qstar_nlogn`). This rounded form is better than 0.248√n − 1.9 only from n = 1,121,158 on. The sharper form 3M/(64(k−1)) − 1 in the same file is better for all n ≥ 327696. It is known that q\*(n) = o(n), so growth is slower than linear, but by at most a factor of order log n. `upper_bound.md` gives a rate for that upper bound: q\*(n) ≤ n/(ln ln n)^(1/69) for all large n. This is a proof by hand and is not in Lean.
+**Almost linear growth.** `nlogn_bound.md` proves q\*(n) ≥ n/(214·log₂ n) for all n ≥ 40976, so √n is far from the true order. **This is checked in Lean** (`CTLN.qstar_nlogn`). This rounded form is better than 0.248√n − 1.9 only from n = 1,121,158 on. The sharper form 3M/(64(k−1)) − 1 in the same file is better for all n ≥ 327696. It is known that q\*(n) = o(n), so growth is slower than linear. `upper_bound.md` gives a rate for that upper bound: q\*(n) ≤ n/(ln ln n)^(1/69) for all large n. This is a proof by hand and is not in Lean.
+
+**n/log n is not the true order.** `better_lower_bound.md` proves q\*(n) ≥ n·ln ln n/(160000·ln n) for all sufficiently large n (31 December 2026). So q\*(n) is below linear by at most a factor of order log n/log log n. This is a statement about growth only: the proof gives no explicit n from which the bound holds, the constant is poor, and the Lean bound n/(214·log₂ n) is larger until ln ln n exceeds about 518. It is a proof by hand, it is not in Lean, and no mathematician has checked it.
 
 | | bound | source |
 |---|---|---|
@@ -19,6 +21,7 @@
 | lower | c√n, large n | here (Lean) |
 | **lower** | **0.248√n − 1.9, all n** | **here** (`constant_row_sums.pdf`; Lean) |
 | **lower** | **n/(214·log₂ n), n ≥ 40976** | **here** (`nlogn_bound.md`; Lean) |
+| **lower** | **n·ln ln n/(160000·ln n), large n** | **here** (`better_lower_bound.md`; not in Lean) |
 | upper | n − 2 | Geneson, [arXiv:2607.21396](https://arxiv.org/abs/2607.21396) |
 | upper | o(n) | bigdog69-lab, [Left to Solve PR 387934](https://github.com/lefttosolve2/open-math-agents/pull/387934) (Lean; the pull request was still open on 31 December 2026) |
 | **upper** | **n/(ln ln n)^(1/69), large n** | **here** (`upper_bound.md`; not in Lean) |
@@ -42,6 +45,7 @@
 - `sqrt_lower_bound.pdf` is a written proof of the c√n bound. The first Lean proof (`lean/Solution.lean`) follows the same plan with a simpler core and other constants (c = 10^−12, n ≥ 2·10^17·(10^16 + 1)^2), so it confirms the theorem and not each line of the PDF.
 - `ctln_sqrt.py` builds small networks of this kind and checks them in exact arithmetic, for example q = 13.75 at n = 242,731 and q = 18.70 at n = 1,253,303.
 - `nlogn_bound.py` proves the computer algebra part of `nlogn_bound.md` in exact arithmetic, independently of Lean. `nlogn_full_matrix_check.py` builds whole networks. In floating point, n = 5136 has a stable fixed point with all neurons active at q just below 5, and n = 10256 at q just below 9.67.
+- `better_lower_bound_check.py` builds four small networks of the kind used in `better_lower_bound.md` and compares their eigenvalues with the formulas of the proof. It also checks stability and the positive solution for six parameter sets of the theorem in high-precision arithmetic. The proof does not use it.
 - `constant_row_sums.py` checks the graphs behind the better constant for small sizes and proves two inequalities of the note with interval arithmetic. One of them is used for the lower bound, and Lean proves what is needed there without this program. The proof of the upper bounds is written by hand and is not formalized.
 
 **Small networks.** `small_n.py` lists small networks found by computer and checks each one in exact arithmetic. All are lower bounds for q\*(n); most come from a random search and can probably be improved.
@@ -63,7 +67,7 @@ For n = 7 the search was exhaustive in the limit ε → 0. There the supremum of
 **Caveats.**
 - None of the proofs here has been checked by a human mathematician.
 - The square-root order is not new. An earlier version of this README said that no earlier polynomial lower bound had been found; the search had missed the preprint of Atala Ríos.
-- The true order of q\*(n) is open. It is at least of order n/log n and at most n/(ln ln n)^(1/69). The constant in `lean/Solution.lean` is very poor; the one in `lean/Ctln/TriMain.lean` is 0.248.
+- The true order of q\*(n) is open. It is at least of order n·log log n/log n and at most n/(ln ln n)^(1/69). The constant in `lean/Solution.lean` is very poor; the one in `lean/Ctln/TriMain.lean` is 0.248.
 - An earlier version of this folder had a bound of order n^(2/3), found on the way. The n/log n bound replaces it.
 
 ```
@@ -72,5 +76,6 @@ python3 small_n.py                                # exact checks of the small ne
 python3 constant_row_sums.py                      # needs python-flint
 python3 ctln_sqrt.py                              # table of examples
 python3 nlogn_bound.py                            # needs sympy
+python3 better_lower_bound_check.py               # needs numpy, scipy, mpmath
 cd lean && lake exe cache get && lake build       # checks the proof and prints its axioms
 ```
