@@ -8,7 +8,7 @@
 
 **Better constants.** `constant_row_sums.pdf` builds on the method of Atala Ríos and improves his bound to q\*(n) > 0.248√n − 1.9 for all n. This lower bound is also checked in Lean. His networks have non-edge matrices with constant row sums, and he showed that such networks satisfy q < √(2n) − 1. The same note improves this to q < √(n+2) − 0.6, and to q ≤ (0.752 + o(1))√n. These upper bounds do not apply to other networks.
 
-**Almost linear growth.** `nlogn_bound.md` proves q\*(n) ≥ n/(214·log₂ n) for all n ≥ 40976, so √n is far from the true order. **This is checked in Lean** (`CTLN.qstar_nlogn`). This rounded form is better than 0.248√n − 1.9 only from n = 1,121,158 on. The sharper form 3M/(64(k−1)) − 1 in the same file is better for all n ≥ 327696. It is known that q\*(n) = o(n), so growth is slower than linear, but by at most a factor of order log n.
+**Almost linear growth.** `nlogn_bound.md` proves q\*(n) ≥ n/(214·log₂ n) for all n ≥ 40976, so √n is far from the true order. **This is checked in Lean** (`CTLN.qstar_nlogn`). This rounded form is better than 0.248√n − 1.9 only from n = 1,121,158 on. The sharper form 3M/(64(k−1)) − 1 in the same file is better for all n ≥ 327696. It is known that q\*(n) = o(n), so growth is slower than linear, but by at most a factor of order log n. `upper_bound.md` gives a rate for that upper bound: q\*(n) ≤ n/(ln ln n)^(1/69) for all large n. This is a proof by hand and is not in Lean.
 
 | | bound | source |
 |---|---|---|
@@ -21,6 +21,7 @@
 | **lower** | **n/(214·log₂ n), n ≥ 40976** | **here** (`nlogn_bound.md`; Lean) |
 | upper | n − 2 | Geneson, [arXiv:2607.21396](https://arxiv.org/abs/2607.21396) |
 | upper | o(n) | bigdog69-lab, [Left to Solve PR 387934](https://github.com/lefttosolve2/open-math-agents/pull/387934) (Lean; the pull request was still open on 31 December 2026) |
+| **upper** | **n/(ln ln n)^(1/69), large n** | **here** (`upper_bound.md`; not in Lean) |
 
 **Idea of the c√n proof.**
 - Attach a large clique of identical neurons to a hub. Stability then reduces to one polynomial F having no root with real part ≤ −1/(q+1). The coefficients of F count walks in an acyclic core.
@@ -62,7 +63,7 @@ For n = 7 the search was exhaustive in the limit ε → 0. There the supremum of
 **Caveats.**
 - None of the proofs here has been checked by a human mathematician.
 - The square-root order is not new. An earlier version of this README said that no earlier polynomial lower bound had been found; the search had missed the preprint of Atala Ríos.
-- The true order of q\*(n) is open. It is at least of order n/log n and at most o(n). The constant in `lean/Solution.lean` is very poor; the one in `lean/Ctln/TriMain.lean` is 0.248.
+- The true order of q\*(n) is open. It is at least of order n/log n and at most n/(ln ln n)^(1/69). The constant in `lean/Solution.lean` is very poor; the one in `lean/Ctln/TriMain.lean` is 0.248.
 - An earlier version of this folder had a bound of order n^(2/3), found on the way. The n/log n bound replaces it.
 
 ```

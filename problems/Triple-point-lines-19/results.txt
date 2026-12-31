@@ -1,0 +1,170 @@
+Output of the runs listed in README.md (December 31, 2026).
+
+== python classify.py
+5 points: 2 classes
+6 points: 4 classes
+7 points: 10 classes
+8 points: 18 classes
+9 points: 90 classes
+10 points: 481 classes
+11 points: 6196 classes
+parameters needed: Counter({2: 4157, 1: 2026, None: 13})
+
+== python mass.py
+<class 'tuple'> 6196
+a 234076065300 6196 0.2
+10 5 0.3
+9 50 0.4
+8 586 0.6
+7 1069 0.9
+6 536 0.9
+5 181 0.9
+4 63 1.0
+3 26 1.0
+2 19 1.0
+1 10 1.0
+0 10 1.0
+b 234076065300
+
+== python search.py 1 0 3     (the three parts together cover all 6196 classes)
+500 classes, 193 s
+1000 classes, 485 s
+1500 classes, 595 s
+2000 classes, 717 s
+classes by type: {'dead': 191, 'curve': 1728, 'empty': 131, 'surface': 9, 'special': 7}
+statistics: {'node0': 1728, 'node1': 12183, 'res': 1090351, 'pt_ok': 747242, 'node2': 343232, 'cert': 16719, 'pt_none': 3070, 'node3': 2863, 'pt_unk': 55, 'node4': 488, 'depth0': 9, 'depth1': 65, 'curves': 1816, 'seeds': 1857, 'node5': 2}
+left to special.py: [759, 762, 771, 1992, 2742, 2757, 6195]
+survivors: 0
+
+== python search.py 1 1 3     (the three parts together cover all 6196 classes)
+500 classes, 169 s
+1000 classes, 425 s
+1500 classes, 583 s
+2000 classes, 721 s
+classes by type: {'dead': 179, 'curve': 1735, 'empty': 133, 'surface': 16, 'special': 2}
+statistics: {'node0': 1735, 'node1': 12216, 'res': 1095104, 'pt_ok': 769459, 'node2': 344481, 'cert': 21363, 'node3': 1884, 'pt_none': 2913, 'node4': 20, 'pt_unk': 43, 'depth0': 16, 'depth1': 92, 'curves': 2444, 'seeds': 2588}
+left to special.py: [757, 772]
+survivors: 0
+
+== python search.py 1 2 3     (the three parts together cover all 6196 classes)
+500 classes, 153 s
+1000 classes, 415 s
+1500 classes, 592 s
+2000 classes, 730 s
+classes by type: {'dead': 180, 'curve': 1730, 'empty': 136, 'surface': 15, 'special': 4}
+statistics: {'node0': 1730, 'node1': 12172, 'res': 1116783, 'pt_ok': 776172, 'node2': 344162, 'cert': 19621, 'pt_none': 3088, 'node3': 3199, 'pt_unk': 49, 'node4': 553, 'depth0': 15, 'depth1': 95, 'curves': 2579, 'seeds': 2641, 'depth2': 4, 'node5': 22}
+left to special.py: [758, 2756, 3437, 6191]
+survivors: 0
+
+== python special.py
+757 contains a Fano plane: not realizable in characteristic 0
+758 contains a Fano plane: not realizable in characteristic 0
+759 contains a Fano plane: not realizable in characteristic 0
+762 contains a Fano plane: not realizable in characteristic 0
+771 contains a Fano plane: not realizable in characteristic 0
+772 contains a Fano plane: not realizable in characteristic 0
+1992 contains a Fano plane: not realizable in characteristic 0
+2742 10 of its points are already not realizable
+2756 10 of its points are already not realizable
+2757 contains AG(2,3), i.e. the STS(19) has a sub-STS(9): see hesse.py
+3437 rest rigid at [('s + 1', 's^2*t - 3*s*t + s + t^2', 't^2 + 4*t - 1')]
+   sqrt(5) family: extensions to an STS(19): 0 {'node0': 1, 'node1': 5, 'res': 416, 'pt_ok': 240, 'node2': 88, 'cert': 10, 'pt_none': 1}
+6191 rest rigid at [('s + t', 's^2 - s*t^2 - s*t + 2*t^2 - t', 't^2 + 4*t - 1')]
+   sqrt(5) family: extensions to an STS(19): 0 {'node0': 1, 'node1': 5, 'res': 334, 'pt_ok': 172, 'node2': 89, 'cert': 7}
+6195 10 of its points are already not realizable
+
+== python exceptions.py
+|Aut| = 57 ; independent 8-set: False ; conditions meet only at the roots of [x + (-1)], where three non-block points become collinear: not realizable
+|Aut| = 57 ; independent 8-set: True ; the non-block (1, 5, 10) is forced to be collinear: not realizable
+|Aut| = 171 ; independent 8-set: False ; two different block lines are forced to coincide: not realizable
+
+== python hesse.py
+3 points: 2 labellings, 2 (not tested) 0 s
+4 points: 27 labellings, 27 (not tested) 0 s
+5 points: 1314 labellings, 962 kept 10 s
+6 points: 32910 labellings, 15 kept 120 s
+7 points: 2 labellings, 2 kept 120 s
+8 points: 1 labellings, 1 kept 120 s
+9 points: 1 labellings, 1 kept 120 s
+10 points: 0 labellings, 0 kept 120 s
+
+== python control.py 1 ; 2 ; 3
+{'classes': 77, 'params': 2759, 'hits': 1720, 'ok': 828, 'auto': 892, 'deg': 41, 'dead': 8}
+{'classes': 73, 'params': 2730, 'hits': 1661, 'auto': 841, 'ok': 820, 'deg': 30, 'dead': 8}
+{'classes': 83, 'params': 3031, 'hits': 1834, 'ok': 901, 'auto': 933, 'deg': 49, 'dead': 12}
+
+== python check_line.py 1000000007 0 1
+2026 {'dead': 408, 'curve': 1618} survivors 0 depth {0: 408, 2: 1027, 3: 587, 4: 4} 12.8
+
+== python check_curve.py 0 1
+4157 {'curve': 3575, 'dead/empty': 542, 'surface': 40} survivors 0 depth {2: 1677, 3: 1822, 4: 72, 5: 4, 0: 582} 318.6
+
+== ./finite_field p 2 r, primes 5 to 151 (count of STS(19) found, both halves)
+p=5 r=0 STS=0
+p=5 r=1 STS=0
+p=7 r=0 STS=0
+p=7 r=1 STS=0
+p=11 r=0 STS=0
+p=11 r=1 STS=0
+p=13 r=0 STS=0
+p=13 r=1 STS=0
+p=17 r=1 STS=0
+p=17 r=0 STS=0
+p=19 r=0 STS=0
+p=19 r=1 STS=0
+p=23 r=0 STS=0
+p=23 r=1 STS=0
+p=29 r=1 STS=0
+p=29 r=0 STS=0
+p=31 r=0 STS=0
+p=31 r=1 STS=0
+p=37 r=0 STS=0
+p=37 r=1 STS=0
+p=41 r=0 STS=0
+p=41 r=1 STS=0
+p=43 r=0 STS=0
+p=43 r=1 STS=0
+p=47 r=0 STS=0
+p=47 r=1 STS=0
+p=53 r=0 STS=0
+p=53 r=1 STS=0
+p=59 r=0 STS=0
+p=59 r=1 STS=0
+p=61 r=0 STS=0
+p=61 r=1 STS=0
+p=67 r=0 STS=0
+p=67 r=1 STS=0
+p=71 r=0 STS=0
+p=71 r=1 STS=0
+p=73 r=0 STS=0
+p=73 r=1 STS=0
+p=79 r=1 STS=0
+p=79 r=0 STS=0
+p=83 r=0 STS=0
+p=83 r=1 STS=0
+p=89 r=0 STS=0
+p=89 r=1 STS=0
+p=97 r=0 STS=0
+p=97 r=1 STS=0
+p=101 r=0 STS=0
+p=101 r=1 STS=0
+p=103 r=0 STS=0
+p=103 r=1 STS=0
+p=107 r=0 STS=0
+p=107 r=1 STS=0
+p=109 r=0 STS=0
+p=109 r=1 STS=0
+p=113 r=0 STS=0
+p=113 r=1 STS=0
+p=127 r=0 STS=0
+p=127 r=1 STS=0
+p=131 r=0 STS=0
+p=131 r=1 STS=0
+p=137 r=0 STS=0
+p=137 r=1 STS=0
+p=139 r=0 STS=0
+p=139 r=1 STS=0
+p=149 r=0 STS=0
+p=149 r=1 STS=0
+p=151 r=0 STS=0
+p=151 r=1 STS=0
