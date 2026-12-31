@@ -15,6 +15,8 @@
 
 5. F has two disjoint minimal members, no three pairwise disjoint ones, and a "triangle" of members between the two whose parts satisfy a two-point condition. The exact conditions and the proof are in `two_disjoint_triangle.md`; the proof is by hand except for certificates in integers.
 
+**A sharper bound for breadth at most 2.** If F has breadth at most 2 and no point lies in all nonempty members, then there are two points that together hit all nonempty members and whose frequencies add up to at least 4/3 of the number of nonempty members, and the constant 4/3 is best possible. So one point lies in at least two thirds of the nonempty members. The proof is by hand, in `breadth_two_pairs.md`.
+
 `more_members.md` has a special case of result 3 with a proof by hand, and two criteria with weights on one member or on two disjoint members. They need no bound on the breadth. `small_transversal_member.md` also shows, with no bound on the breadth, that a minimal member of at most four points that meets every nonempty member contains a point of frequency at least N/2; for five points this is false.
 
 **What is open.** Families of breadth at most 3 with six or more minimal members, no three of them pairwise disjoint, that meet none of these conditions. There are two kinds: some two minimal members are disjoint, or any two of them meet. In the second kind, result 4 leaves only families in which every minimal member has at least six points. The example with 27 members at the end of `more_members.md`, which the earlier results did not reach, is settled by result 4.
@@ -37,8 +39,9 @@ These sources were read only in part, and their proofs were not checked here.
 - `small_member/check_small_member.py` lists all trace families on four and five points from scratch and checks the stored weights for result 4 in integer arithmetic. A separate AI session listed the families in another order, found the same maximal ones, and found other weights that also pass.
 - `three_disjoint/check.cpp` checks the 30 certificates for result 3. It was written separately from the programs that found them. `three_disjoint/second_check.cpp`, written by a separate AI session, accepts the same certificates. The lists of possible members behind these certificates were also compared with random families, and no member was missing; for the last five certificates this test did not include the choice of the extra member Y.
 - `triangle/check_triangle.py` checks the certificates for result 5. A separate AI session first found this result with another program and other certificates.
+- `breadth_two/check_pairs.py` tests the bound for breadth at most 2 on all families on at most four points and on random larger ones. The proof does not depend on it.
 
-**Search for earlier answers (31 December 2026).** arXiv, alphaXiv, OpenAlex, Zenodo and GitHub were searched for breadth three, VC dimension three and few minimal members. No proof for breadth at most 3 was found, and none of the results above. The search went by titles, abstracts and keywords, so work in other terms may have been missed. preprints.org was not searched.
+**Search for earlier answers (31 December 2026).** arXiv, alphaXiv, OpenAlex, Zenodo and GitHub were searched for breadth three, VC dimension three and few minimal members. No proof for breadth at most 3 was found, and none of the results above. The search went by titles, abstracts and keywords, so work in other terms may have been missed. preprints.org was not searched. The search for the breadth 2 bound is described in `breadth_two_pairs.md`.
 
 | File | Content |
 |---|---|
@@ -51,6 +54,8 @@ These sources were read only in part, and their proofs were not checked here.
 | `certificates.json.gz` | 286 certificates with rational numbers, for case 1 |
 | `two_disjoint_triangle.md` | result 5: two disjoint members and a triangle |
 | `triangle/` | the certificates for result 5 and the program that checks them (standard library only) |
+| `breadth_two_pairs.md` | the bound for breadth at most 2 |
+| `breadth_two/` | the test program for it (standard library only) |
 | `verify.py` | the checker for `certificates.json.gz` |
 | `independent_check.py` | the second checker |
 
@@ -61,4 +66,5 @@ python3 verify.py certificates.json.gz                 # about 15 seconds
 python3 independent_check.py certificates.json.gz      # about 20 seconds on 4 processes
 python3 small_member/check_small_member.py small_member/weights.json   # about 7 minutes
 python3 triangle/check_triangle.py triangle/certificates.json          # about 10 seconds
+python3 breadth_two/check_pairs.py                                     # about 10 seconds
 ```
