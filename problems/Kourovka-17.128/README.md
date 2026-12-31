@@ -41,7 +41,7 @@
 - `p7.py` with `engine.py` does the computation for Theorem 4. The relations are sampled at random, which can only make the computed space too large, so a zero result is safe. Two seeds agree. The dimensions predict the orders 7^5, 7^10, 7^20, 7^44, 7^94, 7^187, 7^407 for classes 2 to 8, the same as the ANU p-Quotient program gives for the group itself.
 
 ```
-cd Kourovka-17.128
+cd problems/Kourovka-17.128
 g++ -O2 -o lie lie.cpp
 ./lie 5 7 9 9                                  # 5^209
 MET=1 ./lie 5 6 9 9                            # T metabelian: 5^97

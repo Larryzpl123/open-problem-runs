@@ -64,7 +64,7 @@ Lower bounds for degree 3, found by a heuristic search and checked in exact arit
 - The sharp constant for maxima alone is open for d ≥ 3; `proof.md` has a conjecture.
 
 ```
-cd Cube-local-maxima
+cd problems/Cube-local-maxima
 pip install numpy scipy python-sat pynauty
 python3 tables.py all              # exact values for n ≤ 6 (output: tables.txt)
 python3 classify.py 8 15 2         # n = 8, r = 2: 15 points are impossible (output: classify.txt)

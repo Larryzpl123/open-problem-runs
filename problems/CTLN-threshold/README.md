@@ -6,7 +6,7 @@
 
 **Answer: yes to both, first shown by Atala Ríos** ([Zenodo 25727150](https://zenodo.org/records/25727150), 28 December 2026): q\*(n) > 0.089√n − 1.1 for all n. This folder has another proof that q\*(n) ≥ c√n for all large n. It was found independently, before that preprint was known here, and it is checked in Lean. Its constant is far worse.
 
-**Better constants.** `constant_row_sums.pdf` builds on the method of Atala Ríos and improves his bound to q\*(n) > 0.248√n − 1.9 for all n. His networks have non-edge matrices with constant row sums, and he showed that such networks satisfy q < √(2n) − 1. The same note improves this to q < √(n+2) − 0.6, and to q ≤ (0.752 + o(1))√n. These upper bounds do not apply to other networks.
+**Better constants.** `constant_row_sums.pdf` builds on the method of Atala Ríos and improves his bound to q\*(n) > 0.248√n − 1.9 for all n. This lower bound is also checked in Lean. His networks have non-edge matrices with constant row sums, and he showed that such networks satisfy q < √(2n) − 1. The same note improves this to q < √(n+2) − 0.6, and to q ≤ (0.752 + o(1))√n. These upper bounds do not apply to other networks.
 
 | | bound | source |
 |---|---|---|
@@ -15,7 +15,7 @@
 | lower | order (log n)^2 | Liu, arXiv:2612.31900 |
 | lower | 0.089√n − 1.1, all n | Atala Ríos, [Zenodo 25727150](https://zenodo.org/records/25727150) |
 | lower | c√n, large n | here (Lean) |
-| **lower** | **0.248√n − 1.9, all n** | **here** (`constant_row_sums.pdf`, not in Lean) |
+| **lower** | **0.248√n − 1.9, all n** | **here** (`constant_row_sums.pdf`; Lean) |
 | upper | n − 2 | Geneson, [arXiv:2607.21396](https://arxiv.org/abs/2607.21396) |
 | upper | o(n) | bigdog69-lab, [Left to Solve PR 387934](https://github.com/lefttosolve2/open-math-agents/pull/387934) (Lean) |
 
@@ -27,9 +27,10 @@
 
 **What was checked.**
 - `lean/` proves the theorem in Lean 4 with Mathlib. The statement in `Target.lean` is the one registered for this question by [Lean4Human](https://github.com/lean4human/L4H-20261211-221420-8AA8-LiuSquareRootLowerBoundForStabilityThreshold). The only axioms used are `propext`, `Classical.choice` and `Quot.sound`, and Lean's `leanchecker` and the independent checker NanoDa both accept the proof.
-- `sqrt_lower_bound.pdf` is a written proof. The Lean proof follows the same plan with a simpler core and other constants (c = 10^−12, n ≥ 2·10^17·(10^16 + 1)^2), so it confirms the theorem and not each line of the PDF.
+- `lean/Ctln/TriMain.lean` proves q\*(n) > 0.248√n − 1.9 for every n (`CTLN.qstar_lower`), with the same three axioms; `leanchecker` accepts it. The file also derives the registered statement from this bound, which shows that both use the same q\*(n). The Lean proof uses the same polynomial and the same kind of graph as the PDF, with two differences: the graph has 30m² + 9m vertices instead of 30m² + 7m + 1, and its walk counts are proved with generating functions instead of a tree. The upper bounds of the note are not in Lean.
+- `sqrt_lower_bound.pdf` is a written proof of the c√n bound. The first Lean proof (`lean/Solution.lean`) follows the same plan with a simpler core and other constants (c = 10^−12, n ≥ 2·10^17·(10^16 + 1)^2), so it confirms the theorem and not each line of the PDF.
 - `ctln_sqrt.py` builds small networks of this kind and checks them in exact arithmetic, for example q = 13.75 at n = 242,731 and q = 18.70 at n = 1,253,303.
-- `constant_row_sums.py` checks the graphs behind the better constant for small sizes and proves two inequalities of the note with interval arithmetic. The rest of that proof is written by hand and is not formalized.
+- `constant_row_sums.py` checks the graphs behind the better constant for small sizes and proves two inequalities of the note with interval arithmetic. One of them is used for the lower bound, and Lean proves what is needed there without this program. The proof of the upper bounds is written by hand and is not formalized.
 
 **Small networks.** `small_n.py` lists small networks found by computer and checks each one in exact arithmetic. All are lower bounds for q\*(n); most come from a random search and can probably be improved.
 
@@ -50,10 +51,10 @@ For n = 7 the search was exhaustive in the limit ε → 0. There the supremum of
 **Caveats.**
 - None of the proofs here has been checked by a human mathematician.
 - The square-root order is not new. An earlier version of this README said that no earlier polynomial lower bound had been found; the search had missed the preprint of Atala Ríos.
-- Whether √n is the true order is open. The constant in the Lean proof is very poor.
+- Whether √n is the true order is open. The constant in `lean/Solution.lean` is very poor; the one in `lean/Ctln/TriMain.lean` is 0.248.
 
 ```
-cd CTLN-threshold
+cd problems/CTLN-threshold
 python3 small_n.py                                # exact checks of the small networks
 python3 constant_row_sums.py                      # needs python-flint
 python3 ctln_sqrt.py                              # table of examples

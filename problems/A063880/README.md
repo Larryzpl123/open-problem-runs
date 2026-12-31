@@ -16,7 +16,7 @@
 **Search 2, last prime unbounded (`search_last_prime.c`).** For every powerful prefix P0 ≤ 10^16, solve exactly for one further prime factor q^2 or q^3 of any size. The condition reduces to a quadratic in q whose discriminant must be a perfect square. Only 108 appears.
 
 ```
-cd A063880
+cd problems/A063880
 gcc -O3 -march=native search_bounded.c -o sb -lm && ./sb 28 | python3 verify_exact.py
 gcc -O3 -march=native search_last_prime.c -o sl -lm && ./sl 16
 ```

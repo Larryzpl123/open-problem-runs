@@ -27,7 +27,7 @@
 - This does not contradict Proposition 2.1 for non-abelian H, or 19.108. Here |A| = 3^42, while a minimal counterexample has |A| < p^e·|H : C_H(λ)|. A proof along this route would have to use that bound, or other information about the characters.
 
 ```
-cd Kourovka-19.108
+cd problems/Kourovka-19.108
 gap -q --nointeract tables.g          # rewrites tables.txt (SmallGroup(27,3), element order of GAP's Elements)
 for i in 1 2 3; do python3 check_howell.py tables.txt example$i.json; done
 for i in 1 2 3; do python3 check_hnf.py tables.txt example$i.json; done   # slower

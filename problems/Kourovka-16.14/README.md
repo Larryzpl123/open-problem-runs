@@ -27,7 +27,7 @@
 - There is no counterexample to the theorem, and `table_check.c` also confirms the lemma for every group. Equality d = 2z holds for 38 groups.
 
 ```
-cd Kourovka-16.14
+cd problems/Kourovka-16.14
 for x in 2:1 4:2 8:5 16:14 32:51 64:267 128:2328 256:56092; do
   args="ORD:=${x%:*}; A:=1; B:=${x#*:};"
   gap -q -A --nointeract -c "$args OUT:=\"/tmp/s_${x%:*}.txt\";" structural.g
