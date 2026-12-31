@@ -1,6 +1,6 @@
 # Any number of minimal members: sufficient conditions
 
-Notation, (1.1)–(1.4) and Theorem 1 are in `proof.md`. Theorem 1 already allows any number of minimal members. Here are three more conditions. None of them restricts the number of minimal members. Theorems 4 and 5 need no bound on the breadth.
+Notation, (1.1)–(1.4) and Theorem 1 are in `proof.md`. Theorem 1 already allows any number of minimal members. Here are three more conditions; for three pairwise disjoint minimal members, `three_disjoint.md` has a stronger result. None of them restricts the number of minimal members. Theorems 4 and 5 need no bound on the breadth.
 
 ## One member
 
@@ -25,7 +25,7 @@ After these payments every nonempty member has a balance of at least 0. The memb
 
 ## Three disjoint minimal members
 
-In this section F has breadth at most 3, and V₁, V₂, V₃ are pairwise disjoint minimal members. There may be further minimal members. Let K₀ be the set of nonempty members that contain none of V₁, V₂, V₃.
+In this section F has breadth at most 3, and V₁, V₂, V₃ are pairwise disjoint minimal members. There may be further minimal members. Theorem 7 in `three_disjoint.md` gives the conclusion without any further condition, with the help of a computer; Theorem 6 is the part proved by hand. Let K₀ be the set of nonempty members that contain none of V₁, V₂, V₃.
 
 **Lemma.** *Every X ∈ K₀ lies in V₁ ∪ V₂ ∪ V₃ and meets at least two of V₁, V₂, V₃.*
 
@@ -62,7 +62,7 @@ So every nonempty member has a balance of at least 0, and V₁ ∪ V₂ ∪ V₃
 
 ## What is not covered
 
-Breadth at most 3 stays open for families with six or more minimal members that satisfy none of the following: two points hit all nonempty members; the condition of Theorem 1; the condition of Theorem 4, 5 or 6. Such families exist. An example has the six minimal members
+Breadth at most 3 stays open for families with six or more minimal members that satisfy none of the following: two points hit all nonempty members; the condition of Theorem 1; the condition of Theorem 4 or 5; three minimal members are pairwise disjoint (Theorem 7 in `three_disjoint.md`). Such families exist. An example has the six minimal members
 
 {0,1,2}, {2,3,6}, {0,3,4}, {1,3,5}, {4,5,6}, {1,2,4,5}
 

@@ -10,35 +10,38 @@
 
 1. F has at most five minimal members. For four or fewer the proof is by hand. For five it is by hand except for 13 configurations, which are settled by certificates in exact arithmetic.
 2. All minimal members except two disjoint ones have a common point. The number of minimal members does not matter.
-3. F has three pairwise disjoint minimal members that satisfy a condition on the other members (Theorem 6 in `more_members.md`), again with any number of minimal members.
+3. F has three pairwise disjoint minimal members. The number of other minimal members does not matter. The proof is in `three_disjoint.md`; it is by hand except for a small SAT problem and 30 certificates in integers.
 
-`more_members.md` also has two criteria with weights on one member or on two disjoint members. They need no bound on the breadth.
+`more_members.md` has a special case of result 3 with a proof by hand, and two criteria with weights on one member or on two disjoint members. They need no bound on the breadth.
 
-**What is open.** Families of breadth at most 3 with six or more minimal members that meet none of these conditions. The end of `more_members.md` gives an example with 27 members that the theorems here do not reach. (It is not a counterexample: one of its points lies in 20 members.)
+**What is open.** Families of breadth at most 3 with six or more minimal members, no three of them pairwise disjoint, that meet none of these conditions. There are two kinds: some two minimal members are disjoint, or any two of them meet. The end of `more_members.md` gives an example with 27 members that the theorems here do not reach. (It is not a counterexample: one of its points lies in 20 members.)
 
 **What was known.**
 - Breadth at most 2: Joshi and Waphare, *Frankl's conjecture for a subclass of semimodular lattices*, Categ. Gen. Algebr. Struct. Appl. 11 (2019); [Wu and Peng](https://github.com/zxcipo753/union-closed-vc-two-and-pair-record-entropy-barriers) (December 2026) with the cases of equality; a short proof in [Dugongue/MathProofs](https://github.com/Dugongue/MathProofs/tree/main/FranklThreePointTransversals).
 - If two points hit all nonempty members, one of them lies in at least half of the members. This starting point is also in the last source, which lists breadth three as an open question.
 - For every fixed bound on the VC dimension the conjecture holds for all sufficiently large families: [Martín Salvador](https://github.com/marcosmartinsalvador/conjecture-proofs/tree/main/conjectures/union_closed_bounded_vc) (December 2026, with a Lean proof). The families below that size remain.
-- Without a bound on the breadth, few minimal members do not make the problem easier: three pairwise disjoint minimal members with seven points each are already equivalent to the whole conjecture ([Dugongue/MathProofs](https://github.com/Dugongue/MathProofs/tree/main/FranklDisjointMinima)). So the bound on the breadth is essential in result 1.
+- Without a bound on the breadth, few minimal members do not make the problem easier: three pairwise disjoint minimal members with seven points each are already equivalent to the whole conjecture ([Dugongue/MathProofs](https://github.com/Dugongue/MathProofs/tree/main/FranklDisjointMinima)). So the bound on the breadth is essential in results 1 and 3.
 - Averaging the frequencies with well-chosen weights goes back to B. Poonen, *Union-closed families*, J. Combin. Theory Ser. A 59 (1992).
 
 These sources were read only in part, and their proofs were not checked here.
 
-**Idea.** Choose a weight on the points, so that it is enough to show that the average member carries at least half of the total weight. Bounded breadth gives small hitting sets: at most three points hit all traces on a given set, so a random one of them lies in each trace with probability at least 1/3. Members with too little weight are paid for by larger ones through the map X ↦ X ∪ V, which is injective on the members disjoint from V. With masses 3/4, 9/8, 9/8 on the common point and on the two disjoint members, this settles case 2, and case 2 gives everything up to four minimal members at once. For five, the same kind of argument is found by linear programming, one program for each configuration.
+**Idea.** Choose a weight on the points, so that it is enough to show that the average member carries at least half of the total weight. Bounded breadth gives small hitting sets: at most three points hit all traces on a given set, so a random one of them lies in each trace with probability at least 1/3. Members with too little weight are paid for by larger ones through the map X ↦ X ∪ V, which is injective on the members disjoint from V. With masses 3/4, 9/8, 9/8 on the common point and on the two disjoint members, this settles case 2, and case 2 gives everything up to four minimal members at once. For five, the same kind of argument is found by linear programming, one program for each configuration. For three disjoint minimal members, weights exist unless two members form a "conflict pair". The possible conflict pairs fall into 26 patterns, and each is settled by a certificate of the same kind (one pattern needs five).
 
 **What was checked.**
 - `verify.py` lists all 286 possible configurations of five minimal members and checks a certificate for each of them. Only 13 are needed; the other 273 fall under case 2.
 - `independent_check.py` was written by a separate AI session from the rules alone. It accepts the same 286 certificates.
 - Both programs reject certificates that were damaged on purpose.
+- `three_disjoint/check.cpp` checks the 30 certificates for result 3. It was written separately from the programs that found them. `three_disjoint/second_check.cpp`, written by a separate AI session, accepts the same certificates. The lists of possible members behind these certificates were also compared with random families, and no member was missing; for the last five certificates this test did not include the choice of the extra member Y.
 
 **Search for earlier answers (31 December 2026).** arXiv, alphaXiv, OpenAlex, Zenodo and GitHub were searched for breadth three, VC dimension three and few minimal members. No proof for breadth at most 3 was found, and none of the results above. The search went by titles, abstracts and keywords, so work in other terms may have been missed. preprints.org was not searched.
 
 | File | Content |
 |---|---|
 | `proof.md` | Theorem 1 (case 2), at most five minimal members (case 1), the rules behind the certificates |
-| `more_members.md` | the criteria for any number of minimal members (case 3 and the two weight criteria), and what is not covered |
-| `certificates.json.gz` | 286 certificates with rational numbers |
+| `more_members.md` | the criteria for any number of minimal members (part of case 3 and the two weight criteria), and what is not covered |
+| `three_disjoint.md` | case 3: three pairwise disjoint minimal members |
+| `three_disjoint/` | the 30 certificates and the programs for case 3; the commands are at the end of `three_disjoint.md` |
+| `certificates.json.gz` | 286 certificates with rational numbers, for case 1 |
 | `verify.py` | the checker |
 | `independent_check.py` | the second checker |
 
