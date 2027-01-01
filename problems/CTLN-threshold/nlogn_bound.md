@@ -1,6 +1,6 @@
 # A lower bound of order n/log n for the CTLN threshold q\*(n)
 
-**Status: proof found and written by Claude (Anthropic) under Larry Zhong's direction, 31 December 2026. The theorem is also proved in Lean (`CTLN.NGraph.step` and `CTLN.qstar_nlogn` in `lean/Ctln/NMain.lean`), and so are the main steps of the proof (`lean/Ctln/NPaper.lean`). A second run of Claude re-derived an earlier version, which differs in the number of hubs and in how the claim of Part 1 is stated, and found no error. No mathematician has read it.**
+**Status: proof found and written by Claude (Anthropic) under Larry Zhong's direction, 31 December 2026. The theorem is also proved in Lean (`CTLN.NGraph.step` and `CTLN.qstar_nlogn` in `lean/Ctln/NMain.lean`), and so are the main steps of the proof (`lean/Ctln/NPaper.lean`). A second run of Claude re-derived an earlier version, which differs in the number of hubs and in how the claim of Part 1 is stated, and found no error. No mathematician has read it. Correction, 1 January 2027: an earlier version wrote 2^k for M/2 in R' and stated the positivity in the check of Part 2 too broadly; the theorem and the Lean proof are unchanged.**
 
 **Definition of q\*(n).** Let N be an n×n 0/1 matrix with zero diagonal and N ≠ 0 (N_ab = 1 marks a non-edge of the graph, so N ≠ 0 means that the graph is not a clique). For 0 < ε < 1 and δ > 0 with ε < δ/(1+δ), put A = εI + (1−ε)J + (δ+ε)N, where J is the all-ones matrix, and q = δ(1−ε)/ε. Consider the triples (N, ε, δ) with q > 1 for which
 
@@ -9,7 +9,7 @@
 
 Then q\*(n) is the supremum of these q, and q\*(n) = 1 if there are none.
 
-**Theorem.** Let k ≥ 12, M = 2^(k+1) and 5M+16 ≤ n ≤ 10M+16. Then q\*(n) ≥ 3M/(64(k−1)) − 1. Hence q\*(n) ≥ n/(214·log₂ n) for all n ≥ 40976.
+**Theorem.** Let k ≥ 12 be an integer, M = 2^(k+1) and 5M+16 ≤ n ≤ 10M+16. Then q\*(n) ≥ 3M/(64(k−1)) − 1. Hence q\*(n) ≥ n/(214·log₂ n) for all n ≥ 40976.
 
 The known upper bound for all networks is o(n) (bigdog69-lab, Left to Solve PR 387934). So q\*(n) = n^(1−o(1)).
 
@@ -86,14 +86,14 @@ Proof. Put a = (1/t)/(2√2). We have ℓ = M/H ≥ M/(8(k−1)), so ℓa ≥ 8/
 
 ## Part 2: u ∈ U, and condition (P)
 
-**Fewer variables.** Let u ∈ U have class values y_v, y_i, y_p, y_r and let z ≠ 0 (z = 0 is harmless in (S)). The rows of b_i give z·y_i = 2^(i+1) y_v + 8y_r − μ. So y_i = α + γ2^i with zα = 8y_r − μ and zγ = 2y_v. In the coordinates y' = (y_v, α, γ, y_p, y_r) the conditions become R'y' = zy' + μ1' and s'ᵀy' = 0 with 1' = (1, 1, 0, 1, 1),
+**Fewer variables.** Let u ∈ U have class values y_v, y_i, y_p, y_r and let z ≠ 0 (z = 0 is harmless in (S)). The rows of b_i give z·y_i = 2^(i+1) y_v + 8y_r − μ. So y_i = α + γ2^i with zα = 8y_r − μ and zγ = 2y_v. In the coordinates y' = (y_v, α, γ, y_p, y_r) the conditions become R'y' = zy' + μ1' and s'ᵀy' = 0 with 1' = (1, 1, 0, 1, 1) (here 2^k = M/2, because M = 2^(k+1)),
 
 ```
-R' =  H   4k        4(2^k-1)         2  0        s' = M
+R' =  H   4k        4(M/2-1)         2  0        s' = M
       0   0         0                0  8             4M - 8 + e
       2   0         0                0  0             2kM + e
       0   M/4       M/4              0  0             16
-      M   2k + M/4  2(2^k-1) + M/4   0  0             8
+      M   2k + M/4  2(M/2-1) + M/4   0  0             8
 ```
 
 and y' ≠ 0. So f(z) := −det[[z−R', 1'],[s'ᵀ, 0]] = 0, a polynomial of degree 4.
@@ -103,7 +103,7 @@ In the same way, a solution of (R' + 1/t)x' = 1' gives a solution of (N + 1/t)x 
 **The check (in Lean: `CTLN.part2_stable` and `CTLN.part2_positive`).** Let k ≥ 12, M ≥ 4k³, M ≥ 8192, 4(k−1) ≤ H ≤ 8(k−1) and 0 ≤ e ≤ 5M be real numbers.
 
 - If Re z < 0, then R'y' = zy' + μ1' and s'ᵀy' = 0 hold only for y' = 0.
-- For 1/t = 64(k−1)/(3M), the system (R' + 1/t)x' = 1' has a solution for which the values on v, on every b_i, on p and on r are positive.
+- For 1/t = 64(k−1)/(3M), the system (R' + 1/t)x' = 1' has a solution for which the values on v, on p and on r are positive, and α + γy > 0 for every real y ≤ M/4. For our network the value on b_i is α + γ2^i, and 2^i ≤ 2^(k−1) = M/4, so it is positive.
 
 `nlogn_bound.py` checks the same two facts with computer algebra, in exact arithmetic and independently of Lean. The first one is the Hurwitz criterion for the degree 4 polynomial f(−z). The method is described at the top of the script.
 
