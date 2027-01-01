@@ -1,5 +1,7 @@
 # Benjamini–Kalai–Schramm conjecture: at most three large weights
 
+> A full proof of the conjecture was announced on 27 December 2026; see the status note in [README.md](README.md). If it is correct, it implies the theorem below.
+
 AI proof. A second AI session checked every step on 2026-12-31, reran the program of Proposition 3 and found no error. No mathematician has checked it.
 
 Notation: f = sgn(s), s = Σ ω_i x_i, Σω_i² = 1, no ties (s ≠ 0 always), W = W^{≤1}[f] = Σ f̂(i)², F(u) = erf(u/√2) = P(|g| < u) (odd in u), G = F' = g₀ e^{-u²/2}, g₀ = √(2/π), g a standard normal.

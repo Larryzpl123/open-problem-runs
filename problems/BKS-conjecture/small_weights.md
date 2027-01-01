@@ -1,5 +1,7 @@
 # Benjamini–Kalai–Schramm conjecture: the case of small weights
 
+> A full proof of the conjecture was announced on 27 December 2026; see the status note in [README.md](README.md). A theorem of the same form as the one below was posted before this page, by S. Premkrishna on 25 December 2026.
+
 Conjecture (Benjamini, Kalai, Schramm 1999, Remark 3.7; O'Donnell, *Analysis of Boolean Functions*, Conjecture 5.3): every linear threshold function f has W^{≤1}[f] ≥ 2/π.
 
 **Theorem.** There are δ₀ > 0 and c₀ > 0 such that every f(x) = sgn(ω·x) on {±1}ⁿ with ‖ω‖ = 1, max|ω_i| ≤ δ₀ and ω·x ≠ 0 for all x satisfies W^{≤1}[f] ≥ 2/π + c₀Σω_i⁴. In particular W^{≤1}[f] > 2/π, and the order Σω_i⁴ is right: majority on n variables (n odd) has W¹ = 2/π + 1/(πn) + O(n^{−2}) and Σω_i⁴ = 1/n.
