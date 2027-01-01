@@ -6,7 +6,7 @@
 
 **Theorem.** There are c > 0 and n₀ with q\*(n) ≥ c·n/(ln ln n)² for all n ≥ n₀.
 
-This is a statement about growth only. Neither c nor n₀ is computed, so it says nothing about any particular n. With `upper_bound.md`, for large n, n/(ln ln n)² and n/(ln ln n)^β (β < 1/3) enclose q\*(n) up to constants.
+This is a statement about growth only. Neither c nor n₀ is computed, so it says nothing about any particular n. With `upper_bound.md`, for large n, n/(ln ln n)² and n/(ln ln n)^β (β < 1/2) enclose q\*(n) up to constants.
 
 ## 0. What is new
 In [S] the class of level l has size ≍ M/B_l, and B_{l+1}/B_l must be bounded, because the loop that stabilises level l−1 in mode l has a gain at most the ratio of the sizes. Here that loop runs through a chain of many siblings (Lemma 1). The chain multiplies the gain, so B_{l+1} ≈ B_l^{1+ε} is possible, and ln M grows exponentially in the number L of levels. The price is O(L) arcs per ring neuron and level: K ≍ L².
@@ -85,7 +85,7 @@ Arcs of one neuron: O(G·B_{m−1}+ln B_m) in S, F of level m−1, O(G·U_{m−1
  |b_x| ≤ Σ_{y≥x}|κ_y|·min(V_{xy}/γ_y, 1/γ_x).
 *Proof.* det/∏(λ−p) = λ+g₀−Σ_y(γV)_y(V^{−1}b)_y/(λ−p_y). So (γV)_y(V^{−1}b)_y = −κ_y up to sign, and b = V·(κ_y/(γV)_y). V ≥ 0 because p_y > p_x for x < y. Hence (γV)_y ≥ max(γ_y, γ_xV_{xy}). ∎
 
-*Use in mode m.* The classes F, S, H of levels u+1,…,m−2. In modes > i+1 the rates of the classes of level i are: for S the sum (3.1)+(3.2), for H, F the self-leg plus the links (3.2), everything ≤ CG·D_{i+1} (≤ C·D_{i+1} at top levels). On the legs S → S, H → H, F → F of level i+1 (plain) we add constants to the group sums, which change nothing in modes ≤ i+1. So we arrange: the rates of F_P, H_P, S_P, F_U, H_U, S_U of level i are in ratios 1:2:4:8:16:32 and of size ≍ G·D_{i+1} (≍ D_{i+1} at top levels). This costs O(G) arcs per ring neuron. From level to level they grow by factors ≥ cB_{i+1}/G, at least cL. In Lemma 2 columns are sources. In this form the entries of N₀ are the legs S_{f,i} → level i−1, by (3.3), and inside a level S → H → F and S → F, by (3.2); in each case the source has the larger rate. So N₀ is upper triangular in the order of the rates. The products in κ_y are bounded, and |κ_y| ≤ C·p_yg₀. N₀ contains (3.2), (3.3) for gadgets ≤ m−1; all other legs between these classes vanish in mode m by (2.1). g₀ := 4Σp ≤ CG·D_{m−1}: the G disappears for top levels.
+*Use in mode m.* The classes F, S, H of levels u+1,…,m−2. In modes > i+1 the rates of the classes of level i are: for S the sum (3.1)+(3.2), for H, F the self-leg plus the links (3.2), everything ≤ CG·D_{i+1} (≤ C·D_{i+1} at top levels). On the legs S → S, H → H, F → F of level i+1 (plain) we add constants to the group sums, which change nothing in modes ≤ i+1. So we arrange: the rates of F_P, H, S_P, F_U, S_U of level i (without H if i ≤ u+2) are in ratios 1:2:4:8:16 and of size ≍ G·D_{i+1} (≍ D_{i+1} at top levels). This costs O(G) arcs per ring neuron. From level to level they grow by factors ≥ cB_{i+1}/G, at least cL. In Lemma 2 columns are sources. In this form the entries of N₀ are the legs S_{f,i} → level i−1, by (3.3), and inside a level S → H → F and S → F, by (3.2); in each case the source has the larger rate. So N₀ is upper triangular in the order of the rates. The products in κ_y are bounded, and |κ_y| ≤ C·p_yg₀. N₀ contains (3.2), (3.3) for gadgets ≤ m−1; all other legs between these classes vanish in mode m by (2.1). g₀ := 4Σp ≤ CG·D_{m−1}: the G disappears for top levels.
 
 *Sizes.* Path counts T₁ (x → H_m) and φ (H_m → x, signed, own against average): γ_x·b_x = T₁φ·D_m²/(4B_jU_m), j the level of x. By Lemma 2 with y = x,
  (4.1) T₁φ ≤ C·G²·U_mB_j/(B_{j+1}⋯B_{m−1}·B_{m−1}) (without G² at top levels).
@@ -173,7 +173,7 @@ This is [S], Section 6, with k = O(L) classes, Λ = L², and Õ(X) := ≤ M^{Cε
 So x > 0, and t = t\*(1+Õ(1/M)).
 
 ## 10. Conclusion
-t ≍ M/K ≍ M/L², n ≍ M, and ln ln n ≥ cL. So q\*(n) ≥ t−1 ≥ c·n/(ln ln n)². 
+By [S], Section 7, 1/t = (1+Õ(1/M))·4mπ₀K/((m−π₀)M) ≥ 4π₀/ℓ·(1+o(1)). Take π₀ larger than 10 and than the constant C₁′ of Section 6, which does not depend on π₀, m or K. Then all modes of Section 6 satisfy Re z > −1/t, and those of Section 8 satisfy Re z ≥ −(1−c)τ\* > −1/t. So (S) and (P) hold. Further t ≍ M/K ≍ M/L², n ≍ M, and ln ln n ≥ cL. So q\*(n) ≥ t−1 ≥ c·n/(ln ln n)². 
 
 *All large n.* Fix L and let ε′ run from ε/2 to ε in Section 1. All k_l = log₃B_l of the chain levels are nondecreasing in ε′. So one can go from the first profile to the last one by steps in which a single k_l increases by 2, and every intermediate profile satisfies the conditions of Section 1 with other constants. Each step multiplies M by 9. Here K, J, the base and the top levels stay fixed. At the end ln M ≥ (1+ε)^{L/4−C_ε ln L}, at the beginning ln M ≤ (1+ε/2)^{L/4+C_ε ln L}, so the ranges for L and L+1 overlap. So the values of M obtained have ratios ≤ 9 between neighbours, and ν ∈ [6,C₂] with C₂ ≥ 100 gives every large n. ∎
 
