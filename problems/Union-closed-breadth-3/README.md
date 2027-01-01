@@ -2,7 +2,7 @@
 
 [← All problems](../../README.md) · Produced by Claude (Anthropic), working under the direction of Peilin Larry Zhong.
 
-**This is a partial result, dated 31 December 2026. The case of breadth at most 3 is not finished, and no mathematician has checked the proofs.**
+**This is a partial result, dated 31 December 2026 and extended on 1 January 2027. The case of breadth at most 3 is not finished, and no mathematician has checked the proofs.**
 
 **Question.** A finite family of finite sets is union-closed if the union of any two members is a member. Frankl's conjecture (1979) says that in every such family with a nonempty member some point lies in at least half of the members. The breadth of the family is at most 3 if among any four members one lies in the union of the other three; when ∅ is a member, this is the same as VC dimension at most 3. Breadth at most 2 is known. Does the conjecture hold for breadth at most 3?
 
@@ -22,6 +22,8 @@
 **What is open.** Families of breadth at most 3 with six or more minimal members, no three of them pairwise disjoint, that meet none of these conditions. There are two kinds: some two minimal members are disjoint, or any two of them meet. In the second kind, result 4 leaves only families in which every minimal member has at least six points. The example with 27 members at the end of `more_members.md`, which the earlier results did not reach, is settled by result 4.
 
 `three_point_sets.md` describes the remaining problem from another side. For breadth at most 3 one may assume that three points meet every nonempty member and no two points do. The note gives a short counting criterion for such a set of three points, one extension of it, and two examples showing that stronger statements are false. It does not settle the case of breadth at most 3.
+
+`exchange_pairs.md` (1 January 2027) rules out one side case for breadth at most 3. Let C be a set of three points that meets every nonempty member, while no two points do. If one cannot replace two points of C by two new points and still meet every nonempty member, then some point lies in at least half of the members. So in a counterexample every such C can be exchanged in this way. The proof is by hand and holds for families of every size. This is a small step. It says nothing about the frequencies of the new points, and that is where the main difficulty lies, so breadth at most 3 stays open.
 
 `full_members.md` has a result for every breadth b. Call a member full if it is the union of b members each of which has a point outside the other b − 1. Then some point lies in at least half of the full members. The proof is by hand and half a page long. It says nothing about the other members, so it does not settle breadth 3 either.
 
@@ -61,8 +63,10 @@ These sources were read only in part, and their proofs were not checked here.
 | `breadth_two_pairs.md` | the bound for breadth at most 2 |
 | `breadth_two/` | the test program for it (standard library only) |
 | `three_point_sets.md` | three points that meet every nonempty member: a counting criterion, an extension, two examples |
+| `exchange_pairs.md` | in a counterexample of breadth at most 3, two points of every such three-point set can be exchanged |
+| `exchange_pairs_check.py` | checks the steps of that proof in one family, and an example of larger breadth (standard library only) |
 | `full_members.md` | some point lies in at least half of the full members, for every breadth; families made of long chains |
-| `three_point_sets/` | the programs for these two notes (standard library only) |
+| `three_point_sets/` | the programs for `three_point_sets.md` and `full_members.md` (standard library only) |
 | `verify.py` | the checker for `certificates.json.gz` |
 | `independent_check.py` | the second checker |
 
@@ -76,4 +80,5 @@ python3 triangle/check_triangle.py triangle/certificates.json          # about 1
 python3 breadth_two/check_pairs.py                                     # about 10 seconds
 python3 three_point_sets/check_three_point_sets.py                     # about 1 second
 python3 three_point_sets/check_full_members.py                         # about 1 second
+python3 exchange_pairs_check.py                                        # about 1 second
 ```
