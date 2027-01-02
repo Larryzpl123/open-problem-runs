@@ -42,6 +42,6 @@ Frankl's conjecture itself was already known for distributive lattices. Result 1
 | File | Content |
 |---|---|
 | `proofs.md` | Proofs of the six results |
-| `check.py` | Checks of the proofs and the example; Python 3, no packages, a few seconds |
+| `check.py` | Checks of the proofs and the two examples; Python 3, no packages, a few seconds |
 | `check_five_points.c` | All families on five points |
 | `check_stacks.cpp` | The finite check for Result 6 |
