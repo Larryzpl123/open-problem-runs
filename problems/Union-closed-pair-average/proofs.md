@@ -2,7 +2,7 @@
 
 [← Overview](README.md)
 
-**Partial result, 2 January 2027. No mathematician has checked these proofs.**
+**Partial result, 2 January 2027. No mathematician has checked these proofs.** Sections 1 to 5 were published first; sections 6 to 8 were added later the same day.
 
 Notation is as in the overview. We write f_F and m_F when the family matters, L(F) for the sum of 1/m_F(X, Y) over unordered pairs of different members of F, and L(F) = 0 for a single member. Conjecture H says L(F) ≤ |F| − 1.
 
@@ -112,3 +112,94 @@ In F the point c has frequency f(c) + w ≥ w + 1, and a point of a higher block
 T(w) = Σ_c A(c) − Σ_c (P(c) + w A(c))/(f(c) + w) = Σ_c d(c)/(f(c) + w),  d(c) = A(c) f(c) − P(c).
 
 By induction on the number of blocks it is enough that T(w) ≥ 0 for every w ≥ 0 and every union-closed B on at most five points. Add up d(c) over points of equal frequency and bring T(w) to the common denominator. The program `check_stacks.cpp` does this for all 2,771,071 families, and no coefficient of a numerator is negative. ∎
+
+## 6. Products and stacks together
+
+For a union-closed family F with N members and largest member V, and a real number w ≥ 0, put
+
+T(F, w) = N − 1 − Σ_{pairs} 1/(m_F(X, Y) + w) − Σ_{X≠V} w/(t_F(X) + w).
+
+T(F, 0) ≥ 0 is Conjecture H for F. Grouping the terms by the first separating point gives the sum Σ_c d(c)/(f(c) + w) of Section 5. In this section all families contain the empty set.
+
+*(a) Stacks.* If A is stacked below B, then T(stack, w) = T(A, |B| + w − 1) + T(B, w). The points of A have frequency f + |B| − 1 in the stack and come first. A member X ≠ V_A of A gives (|B| − 1)/(t + |B| − 1 + w) with the members above V_A and w/(t + |B| − 1 + w) from the last sum.
+
+*(b) Products.* If A and B have a and b members on disjoint sets of points, then T(A × B, w) ≥ b · T(A, w/b) + T(B, w/a). In the product a point of A has frequency b f_A, a point of B has a f_B.
+
+- Pairs that differ in the A-part: each pair of A comes from b² of them, each with m ≥ b m_A. They contribute at most b Σ 1/(m_A + w/b).
+- Pairs that agree in the A-part: each pair of B comes from a of them, with m = a m_B. They contribute Σ 1/(m_B + w/a).
+- Members whose A-part X is not V_A: b for each X, with t ≥ b t_A(X). They contribute at most b Σ (w/b)/(t_A(X) + w/b).
+- Members V_A ∪ Y with Y ≠ V_B: t = a t_B(Y). They contribute Σ (w/a)/(t_B(Y) + w/a).
+
+Together this is at most b(a − 1 − T(A, w/b)) + b − 1 − T(B, w/a), and b(a − 1) + b − 1 = ab − 1.
+
+**Theorem 7 (computer-assisted).** Let 𝒞 be the smallest class of families that contains every union-closed family with the empty set on at most five points and is closed under products and stacks. Every F in 𝒞 satisfies T(F, w) ≥ 0 for all w ≥ 0. In particular Conjecture H holds for F.
+
+*Proof.* Induction on the construction, by (a) and (b). For at most five points this is the check in Section 5. ∎
+
+**Theorem 8 (computer-assisted).** For F in 𝒞 and any w ≥ 0, T(F, w) = 0 only if F is a stack of power sets, where each element of a power set may be replaced by a set of points that occur together. So inside 𝒞 equality in Conjecture H holds exactly for these families (with w = 0), and for them T(F, w) = 0 for every w.
+
+*Proof.* A power set has one frequency N/2, and d = (N − 1)N/2 − N(N − 1)/2 = 0, so T = 0 for every w; by (a) the same holds for stacks of power sets.
+
+*At most five points.* Suppose T(F, w) = 0. If w > 0, then all coefficients of the numerator vanish, because none is negative. So T(F, 0) = 0 in every case, which is equality in H. Among the families on five points there are 4,732 with equality (`check_five_points.c`), and there are exactly 4,732 stacks of power sets there, families without the empty set included in both numbers (`check_products_stacks.py`).
+
+*Stacks.* By (a) both terms are zero, so both parts are stacks of power sets, and so is the whole.
+
+*Products of A and B with at least two members each.* By (b), T(A, w/b) = T(B, w/a) = 0, so A and B are stacks of power sets, and m = b m_A for all pairs that differ in the A-part. Hence the relative frequency m_B/b of any pair of B is at most the relative frequency m_A/a of any pair of A. Exchanging A and B gives the opposite inequality. So all pairs of A and of B have the same relative frequency. In a stack of at least two power sets this is false: the lowest one, with n_1 < N members, has pairs of relative frequency 1 − n_1/(2N) > 1/2, and the highest one, with n_k < N members, has pairs of relative frequency n_k/(2N) < 1/2. So A and B are power sets, and so is A × B. ∎
+
+There is no fixed gap. Put the family ∅, {1}, {2}, {1,2}, {1,3}, {1,2,3} below the power set of k points. The left side of H is then smaller than the right side by exactly 1/(2^k + 2).
+
+## 7. A limit model
+
+Very large union-closed families can be built by choosing one member of a small random union-closed family independently at many positions; this amplification is due to C. D. Long (long-mathematics/frankl-union-closed-sets). The following model describes their limit when the small families are power sets on part of the points. It is not a statement about finite families.
+
+**Model.** There are finitely many groups g with shares q_g > 0 of sum 1 and finitely many types t of points with weights v_t > 0. In group g a point of type t is free with probability a_g(t), always present with probability o_g(t) and always absent with probability z_g(t), of sum 1. A free point is present with probability 1/2. Every group has the same number of free points, Σ_t v_t a_g(t) = 1. Exact closure enters as the condition that the union of two independent patterns has no more free points than one:
+
+Σ_t v_t (a_g a_h + a_g z_h + z_g a_h) ≤ 1 for all g, h.  (3)
+
+The frequencies are p_g(t) = o_g(t) + a_g(t)/2 and p(t) = Σ_g q_g p_g(t). Two random members of groups g and h are separated by a point of every type that is free in g or in h.
+
+**Theorem 9.** In this model the mean of 1/p(most frequent separating type), over two independent members, is at most 2. This is the form that Conjecture H takes in the limit.
+
+*Proof.* Put B(h, g) = Σ_t v_t a_g(t) p_h(t). Writing out o = 1 − a − z shows B(h, g) + B(g, h) = 2 − Σ_t v_t (a_g a_h + a_g z_h + z_g a_h), so (3) says B(h, g) + B(g, h) ≥ 1, also for g = h.
+
+Let m_g be the largest p(t) over the types with a_g(t) > 0. As the v_t a_g(t) have sum 1, m_g ≥ Σ_h q_h B(h, g). So for every set S of groups with total share q(S)
+
+Σ_{g∈S} q_g m_g ≥ Σ_{g,h∈S} q_g q_h B(h, g) ≥ q(S)²/2.  (4)
+
+Order the groups by increasing m_g and let m(r), 0 < r ≤ 1, be the value at share r. Put φ(r) = ∫_0^r (m(s) − s) ds. By (4), φ ≥ 0 at the ends of the groups. Inside a group m is constant, so φ is concave there, and φ ≥ 0 everywhere. Members of groups g and h are separated by a type of frequency at least max(m_g, m_h), and the larger of two independent uniform ranks has density 2r. So the mean is at most
+
+∫_0^1 2r/m(r) dr = 2 − 2 ∫_0^1 (m(r) − r)/m(r) dr.
+
+The function 1/m is positive and decreasing, so summation by parts turns the last integral into φ(1)/m(1) plus a sum of values of φ times the drops of 1/m. It is ≥ 0. ∎
+
+## 8. Conjecture T
+
+The proof in the model uses the sets of groups with the smallest m_g. This suggests a statement about finite families.
+
+F is union-closed with N ≥ 2 members, p_i = f(i)/N, and the points are ordered by decreasing frequency. For a member X let w_i(X) be the share of the members that agree with X on the first i points, and w_0 = 1. Put ι_i(X) = ln(w_{i−1}(X)/w_i(X)). Different members differ somewhere, so Σ_i ι_i(X) = ln N for every single X. Let
+
+μ(X) = (1/ln N) Σ_i ι_i(X) p_i,
+
+the mean frequency of the points at which X carries its information.
+
+**Conjecture T.** For every set S of members, Σ_{X∈S} μ(X) ≥ |S|²/(2N).
+
+For S = F the left side is (N/ln N) Σ_i h_i p_i with the entropies h_i of Section 4. This case is the entropy inequality that is asked for, as an open question, in long-mathematics/frankl-union-closed-sets (`samples/`), and it implies Frankl's conjecture: if all p_i < 1/2, then Σ h_i p_i < ½ ln N.
+
+**Theorem 10.** If Conjecture T holds for all union-closed families, then the sum of 1/m(X, Y) over all pairs is at most (1 + o(1))(N − 1), where o(1) depends on N only and tends to 0.
+
+*Proof.* Use the notation of the proof of Theorem 5, and let G(v) be the share of members with μ(X) ≤ v. Fix 0 < δ < 1 and 0 < ε < 1.
+
+*(a) Small u.* By (c) and (d) there, for δ < ψ the part of the integral in (2) with u < δ is at most τ(δ) = (1/ψ) ∫_0^δ B(u)(1 + log₂(ψ/u)) du/u, and τ(δ) → 0 as δ → 0.
+
+*(b) u ≥ δ.* If X agrees on T_u with a share w ≥ N^{−ε} of the members, then X carries information ln(1/w) ≤ ε ln N on T_u, and all its other information at points with p_i ≤ u. So μ(X) ≤ u + ε. The sum of w² over the classes with w ≥ N^{−ε} is at most the square of their total share, hence at most G(u + ε)². The other classes give at most N^{−ε}. So E w_u ≤ G(u + ε)² + N^{−ε}, and
+
+∫_δ^1 E w_u · u^{−2} du ≤ (1 + ε/δ)² ∫_0^{1+ε} G(v)² v^{−2} dv + N^{−ε}/δ,
+
+because v/(v − ε) ≤ 1 + ε/δ for v ≥ δ + ε.
+
+*(c) Conjecture T.* All μ(X) are positive, by the conjecture for one member. Let μ(r) be the value at rank r when the members are ordered by increasing μ. The conjecture for the k members of smallest μ says ∫_0^{k/N} μ ≥ (k/N)²/2, and as in Theorem 9 it follows that ∫_0^1 2r/μ(r) dr ≤ 2. For two independent members the chance that both values are at most v is G(v)², and μ ≤ 1, so 1 + ∫_0^1 G(v)² v^{−2} dv = ∫_0^1 2r/μ(r) dr ≤ 2. The part from 1 to 1 + ε is at most ε.
+
+Together E[1/m ; X ≠ Y] ≤ 1 + τ(δ) + (1 + ε/δ)²(1 + ε) + N^{−ε}/δ. Let N → ∞ with ε = (ln N)^{−1/2}, then δ → 0: the right side tends to 2. The sum over unordered pairs is N/2 times the left side. ∎
+
+Conjecture T holds in the model of Section 7, where μ of a member of group g is Σ_t v_t a_g(t) p(t); the second inequality in (4), applied to parts of groups, proves it.
