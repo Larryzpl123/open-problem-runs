@@ -1,5 +1,5 @@
 """Checks for sections 6 and 8 of proofs.md. Python 3, no packages, a few seconds.
-Sets are bit masks. Sections 6: exact fractions. Section 8 (Conjecture T): floating point."""
+Sets are bit masks. Section 6: exact fractions. Section 8 (Conjecture T): floating point."""
 from fractions import Fraction as Q
 from itertools import combinations
 from math import log

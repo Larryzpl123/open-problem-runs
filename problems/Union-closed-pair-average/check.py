@@ -22,16 +22,11 @@ def posets(n):         # natural labellings, transitively closed
         if all((a,d) in r for a,b in r for c,d in r if b==c): yield r
 def check(n,rel):
     F=downsets(n,rel); N=len(F); assert L(F,n)<=N-1
-    for c in range(n):
-        if any(b==c for a,b in rel): continue
-        G=[x for x in F if x>>c&1]; K=[x for x in F if not x>>c&1]
-        assert {x|1<<c for x in K}<=set(G)
-        od=sorted((i for i in range(n) if i!=c),key=lambda i:-cnt(G,i))
-        PG,PK=first_pairs(G,od),first_pairs(K,od)
+    od=sorted(range(n),key=lambda i:-cnt(F,i)); P=first_pairs(F,od); A=dict.fromkeys(od,0)
+    for x in F:
         for i in od:
-            g,k=cnt(G,i),cnt(K,i)
-            assert PK[i]*g<=PG[i]*k if k else PK[i]==0       # claim (c)
-        assert L(F,n)<=len(K)+L(G,n)                          # step (d)
+            if not x>>i&1: A[i]+=1; break
+    assert sum(A.values())==N-1 and all(P[i]<=A[i]*cnt(F,i) for i in od)     # the claim
     return 1
 def excess(F,n):       # left side minus right side of Conjecture L
     f=[cnt(F,i) for i in range(n)]; V=max(F); N=len(F)
@@ -71,6 +66,21 @@ if __name__=="__main__":
             r|=e
         t+=check(n,r)
     print("random posets on 6, 7 points:",t)
+    # Theorem 1 (a): random families with prefixes added, and random families closed under larger sets
+    t=0
+    while t<600:
+        n=random.choice([4,5,6]); g=[random.randrange(1,1<<n) for _ in range(random.randint(1,5))]
+        if t%2: F=closure(g+[(1<<i)-1 for i in range(1,n+1)])
+        else: F={x for x in range(1<<n) if any(x&y==y for y in g)}
+        if len(F)<2: continue
+        od=sorted(range(n),key=lambda i:-cnt(F,i)); T=0; ok=True
+        for i in od: ok&=all(y>>i&1 or y|T in F for y in F); T|=1<<i
+        if not ok: assert t%2; continue
+        t+=1; P=first_pairs(F,od); V=max(F); A=dict.fromkeys(od,0)
+        for x in F:
+            if x!=V: A[next(i for i in od if not x>>i&1)]+=1
+        assert all(P[i]<=A[i]*cnt(F,i) for i in od) and L(F,n)<=len(F)-1
+    print("families that satisfy the condition of Theorem 1 (a):",t)
     # product rule
     def rnd(n):
         S={0} if random.random()<.5 else set()
