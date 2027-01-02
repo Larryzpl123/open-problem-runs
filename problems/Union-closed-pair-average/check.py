@@ -40,6 +40,26 @@ def closure(gens):
     F={0}
     for g in gens: F|={g|x for x in F}
     return sorted(F)
+def fast_L(F,n):        # left side of H, by splitting classes along the order of decreasing frequency
+    f=[cnt(F,i) for i in range(n)]; tot=Q(0); classes=[F]
+    for i in sorted(range(n),key=lambda i:-f[i]):
+        new=[]; pairs=0
+        for c in classes:
+            a=[x for x in c if x>>i&1]; b=[x for x in c if not x>>i&1]; pairs+=len(a)*len(b)
+            new+=[y for y in (a,b) if len(y)>1]
+        classes=new
+        if pairs: tot+=Q(pairs,f[i])
+    return tot
+def sixty():           # points (b,C), C a 3-subset of the six positions without b; generators: one position i,
+    P=[(b,C) for b in range(6) for C in combinations([x for x in range(6) if x!=b],3)]  # (b,C) present if i in C, free if i=b
+    base=[sum(1<<k for k,(b,C) in enumerate(P) if i in C) for i in range(6)]
+    gens=base+[base[b]|1<<k for k,(b,C) in enumerate(P)]
+    F=set(gens); todo=list(F)
+    while todo:
+        x=todo.pop()
+        for g in gens:
+            if x|g not in F: F.add(x|g); todo.append(x|g)
+    return sorted(F),len(P)
 if __name__=="__main__":
     for n in range(1,6): print("posets on",n,"points, natural labellings:",sum(check(n,r) for r in posets(n)))
     random.seed(1); t=0
@@ -64,3 +84,7 @@ if __name__=="__main__":
     F=closure([2911,1967,3679,3503,3423,2991,1887,3759,80,160]); f=[cnt(F,i) for i in range(12)]; c=f.index(max(f))
     Fc=[x for x in F if x>>c&1]; print("example:",len(F),"members, e(F) =",excess(F,12),", e(F_c) =",excess(Fc,12))
     assert len(F)==19 and all(a|b in F for a in F for b in F) and (excess(F,12),excess(Fc,12))==(57,59)
+    assert fast_L(F,12)==L(F,12)
+    F,n=sixty(); G=[x for x in F if x&1]; left,right=fast_L(F,n),len(F)-len(G)+fast_L(G,n)
+    print("60 points:",len(F),"members, H:",round(float(left),1),"<=",len(F)-1,", one step:",round(float(left),1),">",round(float(right),1))
+    assert len(F)==10125 and len({cnt(F,i) for i in range(n)})==1 and right<left<=len(F)-1

@@ -15,20 +15,23 @@ Equivalently, the harmonic mean of m(X, Y) over the pairs is at least N/2. If ev
 Conjecture L follows from Conjecture H and still implies Frankl's conjecture.
 
 ## Results
-Proofs are in [proofs.md](proofs.md); all are by hand.
+Proofs are in [proofs.md](proofs.md). Result 6 uses a computer check; the others are by hand, except that the constant 10 in Result 5 uses an integral evaluated numerically.
 
 1. Conjecture H holds for every union-closed family whose inclusion order is a distributive lattice.
 2. If Conjecture H holds for two families, it holds for their product on disjoint ground sets.
 3. Conjecture H for all families implies Conjecture L for all families.
+4. Conjecture L holds for every family when N(N−1)/2 is replaced by (ψ − 1/(e ln N)) · N(N−1), where ψ = (3 − √5)/2 ≈ 0.382.
+5. Conjecture H holds for every family when N − 1 is replaced by 10(N − 1).
+6. Conjecture H holds for every stack of union-closed families with at most five points each, of any height (computer-assisted).
 
-Frankl's conjecture itself was already known for distributive lattices. Result 1 is about the sharper inequality.
+Frankl's conjecture itself was already known for distributive lattices. Result 1 is about the sharper inequality. Results 4 and 5 rest on the entropy method of Gilmer and on the constant 0.382 that others derived from it, and they say nothing new about Frankl's conjecture itself.
 
 ## What was checked by computer
 - Conjectures H and L hold for all 2,771,071 union-closed families with at least two members on five labelled points (1,385,552 with the empty set, the others without it), in integer arithmetic: `check_five_points.c`, about 20 seconds. Equality in H occurs 4,732 times, and as often in L.
-- `check.py` tests the inequalities in the proof of Result 1 on 407 posets with at most five points and 60 random ones, Result 2 on 300 pairs, and the example below.
+- `check.py` tests the inequalities in the proof of Result 1 on 407 posets with at most five points and 60 random ones, Result 2 on 300 pairs, and the two examples below. `check_stacks.cpp` does the finite part of Result 6 for the same 2,771,071 families.
 - Searches by random changes, more than 400 million steps in floating point and up to about 1,500 members, found no failure of H. These programs are not included. Such searches are weak evidence: similar ones missed the counterexample to the shortcut below.
 
-**A tempting shortcut that fails.** Let e(F) be the left side of Conjecture L minus the right side, and let F_c be the members that contain c. If e(F) ≥ e(F_c) held for a most frequent point c, Conjecture L would follow by induction. It fails for a family with 19 members on 12 points: e(F) = 57, e(F_c) = 59. We know of no family in which it fails for every point c.
+**A tempting shortcut that fails.** Let F_c be the members that contain a point c, and b the number of the others. If the left side of H for F were at most b plus the left side of H for F_c, for some c, Conjecture H would follow by induction. This fails for every c in a family of 10,125 members on 60 points: 7270.9 on the left, 7206.3 on the right. All its points are equivalent, and H itself holds there, with N − 1 = 10,124. The idea of uniting relabelled copies of a small configuration is from long-mathematics/frankl-union-closed-sets, `union-products/equivalence.md`. The matching step for Conjecture L fails for a most frequent point in a family of 19 members on 12 points. Both examples are in `check.py`.
 
 ## What was known
 - **The arithmetic form is not ours.** That the ordinary mean of m(X, Y) is at least N/2 is the open "pair inequality" in [long-mathematics/frankl-union-closed-sets](https://github.com/long-mathematics/frankl-union-closed-sets/blob/main/research/full-conjecture/samples/README.md) (December 2026). They check it through six points, prove it for distributive lattices and show that it passes to products. They also show that an inequality between entropies would imply it. Conjecture H implies their inequality, and the plan of our proof of Result 1 follows their [split.md](https://github.com/long-mathematics/frankl-union-closed-sets/blob/main/research/full-conjecture/samples/split.md).
@@ -38,6 +41,7 @@ Frankl's conjecture itself was already known for distributive lattices. Result 1
 
 | File | Content |
 |---|---|
-| `proofs.md` | Proofs of the three results |
+| `proofs.md` | Proofs of the six results |
 | `check.py` | Checks of the proofs and the example; Python 3, no packages, a few seconds |
 | `check_five_points.c` | All families on five points |
+| `check_stacks.cpp` | The finite check for Result 6 |
