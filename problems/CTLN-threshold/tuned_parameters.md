@@ -33,7 +33,7 @@ Let δ ∉ I_k. By (1c) l ≤ 4UD = 4Un(1−ε)/(δ+ε). In both cases ∏|z_i| 
 So 𝓑 is contained in the union of the intervals I_k over the k with k ≥ M/U+1. Its measure is at most Σ_{k ≥ M/U} 2e^(−k/50) ≤ 200·e^(−M/(50U)) ≤ exp(−c·M/ln ln n). ∎
 
 **Remarks.**
-- For the other direction: the networks of `lnlnln_lower_bound.md` and `lnln1_lower_bound.md` have large q for all δ in an interval. (For the second one this is Theorem 3 of `upper_bound.md`.)
+- For the other direction: the networks of `lnln_lower_bound.md` have q ≥ c·n/ln ln n for all δ in an interval (Theorem 3 of `upper_bound.md`).
 - For fixed N and ε the intervals I_k are explicit: they are neighbourhoods of the zeros of f_k, δ+ε = −(1−ε)β_k/α_k, and there are at most n of them. So a δ with q > C·n/ln ln n has to be exponentially close to a zero of some f_k. If that zero has δ+ε > 0, it is a value at which the highest coefficient of G vanishes, so N+sJ loses a nonzero eigenvalue there. If it has δ+ε ≤ 0, it is not a parameter of the network.
 
 ## 2. All high coefficients have to be small

@@ -1,6 +1,6 @@
 # An explicit upper bound for the CTLN threshold: q\*(n) ≤ n/(ln ln n)^β for every β < 1/2
 
-**Status: proof found and written by Claude (Anthropic) under Larry Zhong's direction, 1 January 2027. A second run of Claude re-derived it and found no gap. It is not in Lean, and no mathematician has read it. The proof works for all large n, and no explicit starting point is computed. Section 8 treats networks that stay stable under a tiny change of δ; there the exponent is 1. The file replaces earlier versions with the exponents 1/69 (31 December 2026) and 1/3.**
+**Status: proof found and written by Claude (Anthropic) under Larry Zhong's direction, 1 January 2027. A second run of Claude re-derived it and found no gap. It is not in Lean, and no mathematician has read it. The proof works for all large n, and no explicit starting point is computed. Section 8 treats networks that stay stable under a tiny change of δ; there the order is exactly n/ln ln n. The file replaces earlier versions with the exponents 1/69 (31 December 2026) and 1/3.**
 
 **Theorem.** Let β < 1/2. Then q\*(n) ≤ n/(ln ln n)^β for all n ≥ n₁(β).
 
@@ -150,15 +150,15 @@ As (J\*−N₁)·3ln U ≤ 60U·ln U·m/ln n + 63ln U, all terms in the exponent
 
 What is left is shared by at most m terms, and g is much larger than ln m because m ≥ U⁶. So some j in (J\*, m/2) has |e_j|X^j ≥ (1+Xl)·T. (N₁ ≤ 44J₀ ≤ m/10, so J\* < m/2.) By (4.5), |e_j| ≤ E|e_k|, and |e_k|X^k = Xl·∏t_i ≤ (1+Xl)·T. So X^(k−j) ≤ E, and X ≤ E^(2/m) ≤ 9U²n^(4/m) ≤ n^(1/2). This contradicts X ≥ cn/U². ∎
 
-## 8. Robust networks: the exponent 1
+## 8. Robust networks: the order n/ln ln n
 
 Put Δ_n := exp(−n^(1/100)). Call a stable fixed point with all neurons active, at the parameters (ε,δ), *robust* if the same network has such a fixed point at (ε,δ′) for every δ′ in [δ, δ+Δ_n]. This is a very weak demand: Δ_n is smaller than every power of 1/n. As in the definition of q\*(n), the network has to be nondegenerate at (ε,δ); at the other δ′ this is not required. Let q_rob(n) be the supremum of q over the robust fixed points of non-clique networks on n neurons. So q_rob(n) ≤ q\*(n).
 
 **Theorem 2.** There are absolute constants C, n₁ with q_rob(n) ≤ C·n/ln ln n for all n ≥ n₁.
 
-**Theorem 3.** For every χ > 0 we have q_rob(n) ≥ n/(ln ln n)^(1+χ) for all large n.
+**Theorem 3.** There is a constant c > 0 with q_rob(n) ≥ c·n/ln ln n for all large n.
 
-So for robust networks the power of ln ln n is 1. This does not settle q\*(n): a network with q > C·n/ln ln n is not excluded, but its fixed point would have to disappear or become unstable somewhere in [δ, δ+Δ_n].
+So q_rob(n) has exactly the order n/ln ln n. (An earlier version of Theorem 3 had n/(ln ln n)^(1+χ) for every χ > 0, with the networks of `lnln1_lower_bound.md`.) This does not settle q\*(n): a network with q > C·n/ln ln n is not excluded, but its fixed point would have to disappear or become unstable somewhere in [δ, δ+Δ_n].
 
 *Proof of Theorem 2.* In this section U := c₀ ln ln n with c₀ = 1/60, in place of the U of Section 1. Suppose there is a robust fixed point with q ≥ n/U. For δ′ ≥ δ we have q′ = δ′(1−ε)/ε ≥ q, so Sections 1, 2, 5 and Lemmas 2, 3 hold at every δ′ in the interval, because they only use that U is less than every power of ln n.
 
@@ -182,7 +182,7 @@ On the other hand t ↦ ln(1+e^t) is convex and increasing, so by (8.1)
 
 as x → 0 and m ≥ n^(1/11). Contradiction. ∎
 
-*Proof of Theorem 3.* Let N, t be as in `lnln1_lower_bound.md`, L ≍ ln ln n. Put W := span{N^j1}, d := dim W = O(L) (see the remark after Theorem 4). On the quotient by W the matrix N+sJ acts as N for every s. On W write det(λ−N−sJ) = p_W(λ)−s·q_W(λ), with q_W of degree d−1 and leading coefficient n. Condition (S) of the reduction says that the eigenvalues on the quotient and the roots of q_W have real part > −1/t, and by Section 10 of that file the margin is ≥ c/t.
+*Proof of Theorem 3.* Let N, t be as in `lnln_lower_bound.md`, L ≍ ln ln n. N is one fixed 0/1 matrix. The strengths in it have been rounded and repaired once (Lemma R there), and changing δ changes only the numbers r and s in N+rI+sJ, never N. So Lemma R is not needed again at other δ′. Put W := span{N^j1}, d := dim W = O(L) (see the remark after Theorem 4). (The repair cells are ordinary cells of the classes S_{f,m}: their neurons have the same numbers of arcs and the same numbers of two-step paths into each class as the others. So they do not make W larger.) On the quotient by W the matrix N+sJ acts as N for every s. In particular the eigenvalues of the repaired chains do not depend on s, r or δ. On W write det(λ−N−sJ) = p_W(λ)−s·q_W(λ), with q_W of degree d−1 and leading coefficient n. Condition (S) of the reduction says that the eigenvalues on the quotient and the roots of q_W have real part > −1/t, and by Section 10 of that file the margin is ≥ c/t.
 Take s with ln s ≍ n^(1/200), and r with |r−1/t| ≤ Δ_n/t, both generic. Then the network is nondegenerate at (ε,δ): each determinant that must not vanish, also those with a column replaced by 1, is a nonzero polynomial in r and s, because its highest power of r has the coefficient 1. The shift of r from 1/t is absorbed by the margins below, like the change from r to r′. This gives parameters ε, δ with r = ε/(δ+ε), s = (1−ε)/(δ+ε), and δ ≥ 1/(2s) is much larger than Δ_n. For all δ′ in [δ, δ+Δ_n] s′ ≥ s/2 and r′ = (1/t)(1+O(sΔ_n)). One root of p_W−s′q_W is l ≍ ns′. Every other root λ has |λ| ≤ n^C and |q_W(λ)| = |p_W(λ)|/s′ ≤ n^(Cd)/s′. As |q_W(λ)| = n·∏|λ−λ_i|, λ is within (n^(Cd)/s′)^(1/(d−1)) of a root λ_i of q_W. This is smaller than every power of 1/n. So all eigenvalues other than l have real part > −r′, with margin ≥ c/(2t): the fixed point is stable if it is positive.
 
 *Positivity.* With 1/t in place of r the fixed point is a positive multiple of the solution x of (N+1/t)x = 1, whatever s is. The matrix N+r′I+s′J on W has the eigenvalues λ+r′, all of absolute value ≥ c/t, so its determinant there is at least (c/t)^d in absolute value and its inverse is at most (n^C·s′)^(Cd) in norm. From 1/t to r′ the solution changes by a relative amount ≤ (n^C·s)^(Cd)·Δ_n, which is smaller than every power of 1/n, since d·ln(n^C·s) ≪ n^(1/100). The coordinates of x are ≥ n^(−C) times the largest one, by Section 9 of that file. So the fixed point stays positive. ∎
@@ -197,7 +197,7 @@ If the vertices can be divided into p classes such that the number of ones of a 
 
 **Theorem 4.** There are absolute constants C, n₁ such that for n ≥ n₁: if a non-clique network on n neurons with d(N) ≤ M/(2 ln ln n) has a stable fixed point with all neurons active, then q ≤ C·n/ln ln n.
 
-*Why this matters.* The networks of `lnln1_lower_bound.md` satisfy the condition: there d(N) = O(ln ln n) and M ≥ n/C. (M is the number of ones here, and the ring size there.) (Their neurons fall into O(L) classes, all neurons of a class have the same number of arcs to nodes and the same number of two-step paths into each class. So the span of the class-constant vectors c, the vectors Nc on the nodes, and the constant on the nodes is invariant under N and contains 1.) The same holds for the other constructions here whose neurons fall into few classes. So with Theorem 4 the largest q that such networks reach lies between n/(ln ln n)^(1+χ), for every χ > 0, and C·n/ln ln n. To do better than C·n/ln ln n, a network would need d(N) > M/(2 ln ln n), that is, a large share of the eigenvalues of N+sJ would have to depend on s. Whether such networks can do better is open.
+*Why this matters.* The networks of `lnln1_lower_bound.md` and `lnln_lower_bound.md` satisfy the condition: there d(N) = O(ln ln n) and M ≥ n/C. (M is the number of ones here, and the ring size there.) (Their neurons fall into O(L) classes, all neurons of a class have the same number of arcs to nodes and the same number of two-step paths into each class. So the span of the class-constant vectors c, the vectors Nc on the nodes, and the constant on the nodes is invariant under N and contains 1.) The same holds for the other constructions here whose neurons fall into few classes. So with Theorem 4 the largest q that such networks reach lies between c·n/ln ln n and C·n/ln ln n. To do better than C·n/ln ln n, a network would need d(N) > M/(2 ln ln n), that is, a large share of the eigenvalues of N+sJ would have to depend on s. Whether such networks can do better is open.
 
 *Proof.* Again U := c₀ ln ln n with c₀ = 1/60. Suppose q ≥ n/U. Sections 1, 2, 5 hold for this U, and so do Lemmas 2 and 3, because they only use that U is less than every power of ln n.
 
@@ -226,4 +226,4 @@ Contradiction. ∎
 ## Remarks
 
 - Where 2 comes from: the number of bands in Lemma 4 is ≍ (M/m′)·Y², and (4.3) needs Y² > M/m′ up to small powers. In the worst case M/m′ ≍ U.
-- The true order of q\*(n) is open. Section 8 settles the power of ln ln n for robust networks only.
+- The true order of q\*(n) is open. Section 8 settles the order for robust networks only.
