@@ -12,7 +12,7 @@
 
 **n/log n is not the true order.** `sqrtlog_lower_bound.md` proves that there is a constant c > 0 with q\*(n) ≥ c·n/√(ln n) for all sufficiently large n (1 January 2027). This is a statement about growth only: neither c nor the n from which it holds is computed, so it gives no bound for any particular n. It is a proof by hand, it is not in Lean, and no mathematician has checked it. An earlier proof in the same direction, `better_lower_bound.md` (31 December 2026), gives the weaker growth q\*(n) ≥ n·ln ln n/(160000·ln n) for all sufficiently large n, with an explicit constant; there the Lean bound n/(214·log₂ n) is larger until ln ln n exceeds about 518.
 
-**q\*(n) is linear up to a power of ln ln n.** `lnln2_lower_bound.md` proves that there is a constant c > 0 with q\*(n) ≥ c·n/(ln ln n)² for all sufficiently large n (1 January 2027). `lnln1_lower_bound.md` improves this: for every χ > 0, q\*(n) ≥ n/(ln ln n)^(1+χ) for all sufficiently large n, where "sufficiently large" depends on χ. `lnlnln_lower_bound.md` replaces the small power by a smaller factor: there is a constant c > 0 with q\*(n) ≥ c·n/(ln ln n·(ln ln ln n)²) for all sufficiently large n. The upper bound above is n/(ln ln n)^β for every β < 1/2, so only the power of ln ln n is open, between 1/2 and 1. Section 8 of `upper_bound.md` settles this power for *robust* networks only, those whose stable fixed point survives every increase of δ by at most exp(−n^(1/100)): there q ≤ C·n/ln ln n, and the networks of `lnln1_lower_bound.md` are robust, so the exponent is 1. For q\*(n) itself it stays open. These are again statements about growth only: no constant and no starting point is computed. The three lower bounds use parts of `sqrtlog_lower_bound.md`. All these are proofs by hand, are not in Lean, and have not been checked by a mathematician.
+**q\*(n) is linear up to a power of ln ln n.** `lnln2_lower_bound.md` proves that there is a constant c > 0 with q\*(n) ≥ c·n/(ln ln n)² for all sufficiently large n (1 January 2027). `lnln1_lower_bound.md` improves this: for every χ > 0, q\*(n) ≥ n/(ln ln n)^(1+χ) for all sufficiently large n, where "sufficiently large" depends on χ. `lnlnln_lower_bound.md` replaces the small power by a smaller factor: there is a constant c > 0 with q\*(n) ≥ c·n/(ln ln n·ln ln ln n) for all sufficiently large n. The upper bound above is n/(ln ln n)^β for every β < 1/2, so only the power of ln ln n is open, between 1/2 and 1. Section 8 of `upper_bound.md` settles this power for *robust* networks only, those whose stable fixed point survives every increase of δ by at most exp(−n^(1/100)): there q ≤ C·n/ln ln n, and the networks of `lnln1_lower_bound.md` are robust, so the exponent is 1. For q\*(n) itself it stays open. `tuned_parameters.md` shows what a network with q above C·n/ln ln n would have to look like: for a fixed network, δ would have to lie in an exponentially small set and ε/(δ+ε) in a set of relative measure tending to 0. Whether such a network exists is open. These are again statements about growth only: no constant and no starting point is computed. The three lower bounds use parts of `sqrtlog_lower_bound.md`. All these are proofs by hand, are not in Lean, and have not been checked by a mathematician.
 
 | | bound | source |
 |---|---|---|
@@ -27,7 +27,7 @@
 | **lower** | **c·n/√(ln n), large n, c > 0 not computed** | **here** (`sqrtlog_lower_bound.md`; not in Lean) |
 | **lower** | **c·n/(ln ln n)², large n, c > 0 not computed** | **here** (`lnln2_lower_bound.md`; not in Lean) |
 | **lower** | **n/(ln ln n)^(1+χ) for every χ > 0, large n** | **here** (`lnln1_lower_bound.md`; not in Lean) |
-| **lower** | **c·n/(ln ln n·(ln ln ln n)²), large n, c > 0 not computed** | **here** (`lnlnln_lower_bound.md`; not in Lean) |
+| **lower** | **c·n/(ln ln n·ln ln ln n), large n, c > 0 not computed** | **here** (`lnlnln_lower_bound.md`; not in Lean) |
 | upper | n − 2 | Geneson, [arXiv:2607.21396](https://arxiv.org/abs/2607.21396) |
 | upper | o(n) | bigdog69-lab, [Left to Solve PR 387934](https://github.com/lefttosolve2/open-math-agents/pull/387934) (Lean; the pull request was still open on 31 December 2026) |
 | **upper** | **n/(ln ln n)^β for every β < 1/2, large n** | **here** (`upper_bound.md`; not in Lean) |
@@ -60,7 +60,7 @@
 - What a row of the chain matrix loses is its largest negative entry, not the sum of all of them. So one cell can receive the same small negative feedback from many cells at the price of one.
 - The cells of a block are arranged in layers, and consecutive layers are completely joined through common neurons. Each cell still has few arcs, but the number of paths grows quickly. This keeps all feedback small, and the loss of a block stays bounded however long the block is.
 - So blocks of length about L are enough, a level costs only L^χ arcs, and K is about L^(1+χ).
-- `lnlnln_lower_bound.md` uses the same network with other sizes: a level costs about ln L arcs, and the branching numbers grow more slowly, with the exponent 1+c/ln L from one level to the next. Then L is about ln ln n·ln ln ln n and K is about L·ln L.
+- `lnlnln_lower_bound.md` uses the same network with other sizes: a level costs a bounded number of arcs on average, and the branching numbers grow more slowly, with the exponent 1+c/ln L from one level to the next. Then L is about ln ln n·ln ln ln n and K is about L.
 
 **What was checked.**
 - `lean/` proves the theorem in Lean 4 with Mathlib. The statement in `Target.lean` is the one registered for this question by [Lean4Human](https://github.com/lean4human/L4H-20261211-221420-8AA8-LiuSquareRootLowerBoundForStabilityThreshold). The only axioms used are `propext`, `Classical.choice` and `Quot.sound`, and Lean's `leanchecker` and the independent checker NanoDa both accept the proof.
@@ -94,7 +94,7 @@ For n = 7 the search was exhaustive in the limit ε → 0. There the supremum of
 **Caveats.**
 - None of the proofs here has been checked by a human mathematician.
 - The square-root order is not new. An earlier version of this README said that no earlier polynomial lower bound had been found; the search had missed the preprint of Atala Ríos.
-- The true order of q\*(n) is open. For large n it lies between c·n/(ln ln n·(ln ln ln n)²) and n/(ln ln n)^β, for every β < 1/2. The constant in `lean/Solution.lean` is very poor; the one in `lean/Ctln/TriMain.lean` is 0.248.
+- The true order of q\*(n) is open. For large n it lies between c·n/(ln ln n·ln ln ln n) and n/(ln ln n)^β, for every β < 1/2. The constant in `lean/Solution.lean` is very poor; the one in `lean/Ctln/TriMain.lean` is 0.248.
 - An earlier version of this folder had a bound of order n^(2/3), found on the way. The n/log n bound replaces it.
 
 ```
