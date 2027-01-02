@@ -2,7 +2,7 @@
 
 [← All problems](../../README.md) · Produced by Claude (Anthropic), working under the direction of Peilin Larry Zhong.
 
-**This is a partial result, dated 31 December 2026 and extended on 1 January 2027. The case of breadth at most 3 is not finished, and no mathematician has checked the proofs.**
+**This is a partial result, dated 31 December 2026 and extended on 1 and 2 January 2027. The case of breadth at most 3 is not finished, and no mathematician has checked the proofs.**
 
 **Question.** A finite family of finite sets is union-closed if the union of any two members is a member. Frankl's conjecture (1979) says that in every such family with a nonempty member some point lies in at least half of the members. The breadth of the family is at most 3 if among any four members one lies in the union of the other three; when ∅ is a member, this is the same as VC dimension at most 3. Breadth at most 2 is known. Does the conjecture hold for breadth at most 3?
 
@@ -26,6 +26,10 @@
 `exchange_pairs.md` (1 January 2027) rules out one side case for breadth at most 3. Let C be a set of three points that meets every nonempty member, while no two points do. If one cannot replace two points of C by two new points and still meet every nonempty member, then some point lies in at least half of the members. So in a counterexample every such C can be exchanged in this way. The proof is by hand and holds for families of every size. This is a small step. It says nothing about the frequencies of the new points, and that is where the main difficulty lies, so breadth at most 3 stays open.
 
 `full_members.md` has a result for every breadth b. Call a member full if it is the union of b members each of which has a point outside the other b − 1. Then some point lies in at least half of the full members. The proof is by hand and half a page long. It says nothing about the other members, so it does not settle breadth 3 either.
+
+`pair_tools.md` (2 January 2027): breadth at most 3 remains open, and this note does not settle it. It studies the pair of points missed together by the fewest members. If more members contain both points than miss both, one of the two lies in at least half of the members. The note shows, for every breadth, that in a counterexample with the fewest members every two points are missed together by at least as many members as there are points. This raises the known lower bound 4q − 1 for the number of members of a counterexample to 4q + 3, where q is the smallest number of points in a counterexample; the gain is small. For breadth at most 3 it excludes one more case. It also lists statements about such pairs that are false, with examples. The proofs are by hand.
+
+`local_tools.md` has three tools with proofs by hand: a condition on one member under which two of its points have frequencies that add up to at least the number of nonempty members, a criterion with weights inside and outside one member, and an explicit law on the points of a family of breadth at most 2. The first two need no bound on the breadth. `local_tools_check.py` tests them on random families.
 
 **What was known.**
 - Breadth at most 2: Joshi and Waphare, *Frankl's conjecture for a subclass of semimodular lattices*, Categ. Gen. Algebr. Struct. Appl. 11 (2019); [Wu and Peng](https://github.com/zxcipo753/union-closed-vc-two-and-pair-record-entropy-barriers) (December 2026) with the cases of equality; a short proof in [Dugongue/MathProofs](https://github.com/Dugongue/MathProofs/tree/main/FranklThreePointTransversals).
@@ -64,6 +68,9 @@ These sources were read only in part, and their proofs were not checked here.
 | `breadth_two/` | the test program for it (standard library only) |
 | `three_point_sets.md` | three points that meet every nonempty member: a counting criterion, an extension, two examples |
 | `exchange_pairs.md` | in a counterexample of breadth at most 3, two points of every such three-point set can be exchanged |
+| `pair_tools.md` | pairs of points missed by few members: four results, and false statements with examples |
+| `pair_examples.py` | computes the examples in that note (standard library only) |
+| `local_tools.md`, `local_tools_check.py` | three tools for single members and for breadth at most 2, with a check on random families |
 | `exchange_pairs_check.py` | checks the steps of that proof in one family, and an example of larger breadth (standard library only) |
 | `full_members.md` | some point lies in at least half of the full members, for every breadth; families made of long chains |
 | `three_point_sets/` | the programs for `three_point_sets.md` and `full_members.md` (standard library only) |
@@ -81,4 +88,6 @@ python3 breadth_two/check_pairs.py                                     # about 1
 python3 three_point_sets/check_three_point_sets.py                     # about 1 second
 python3 three_point_sets/check_full_members.py                         # about 1 second
 python3 exchange_pairs_check.py                                        # about 1 second
+python3 pair_examples.py                                               # about 1 second
+python3 local_tools_check.py                                           # a few seconds
 ```
