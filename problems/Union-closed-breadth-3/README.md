@@ -29,6 +29,8 @@
 
 `pair_tools.md` (2 January 2027): breadth at most 3 remains open, and this note does not settle it. It studies the pair of points missed together by the fewest members. If more members contain both points than miss both, one of the two lies in at least half of the members. The note shows, for every breadth, that in a counterexample with the fewest members every two points are missed together by at least as many members as there are points. This raises the known lower bound 4q − 1 for the number of members of a counterexample to 4q + 3, where q is the smallest number of points in a counterexample; the gain is small. For breadth at most 3 it excludes one more case. It also lists statements about such pairs that are false, with examples. The proofs are by hand.
 
+`pair_entropy.md` (2 January 2027): a continuation of `pair_tools.md`; breadth at most 3 remains open. It shows, for every breadth, that in a counterexample with N members every two points are missed together by at least about N^0.618 members as N grows. The proof combines counting with a known entropy inequality. The note also states what is open for pairs at breadth at most 3, and lists three rules for choosing a third point that fail, with examples.
+
 `local_tools.md` has three tools with proofs by hand: a condition on one member under which two of its points have frequencies that add up to at least the number of nonempty members, a criterion with weights inside and outside one member, and an explicit law on the points of a family of breadth at most 2. The first two need no bound on the breadth. `local_tools_check.py` tests them on random families.
 
 **What was known.**
@@ -70,6 +72,8 @@ These sources were read only in part, and their proofs were not checked here.
 | `exchange_pairs.md` | in a counterexample of breadth at most 3, two points of every such three-point set can be exchanged |
 | `pair_tools.md` | pairs of points missed by few members: four results, and false statements with examples |
 | `pair_examples.py` | computes the examples in that note (standard library only) |
+| `pair_entropy.md` | every pair is missed by a power of N, and what is open for pairs |
+| `pair_entropy_check.py` | recomputes the examples and numbers in that note (standard library only) |
 | `local_tools.md`, `local_tools_check.py` | three tools for single members and for breadth at most 2, with a check on random families |
 | `exchange_pairs_check.py` | checks the steps of that proof in one family, and an example of larger breadth (standard library only) |
 | `full_members.md` | some point lies in at least half of the full members, for every breadth; families made of long chains |
@@ -89,5 +93,6 @@ python3 three_point_sets/check_three_point_sets.py                     # about 1
 python3 three_point_sets/check_full_members.py                         # about 1 second
 python3 exchange_pairs_check.py                                        # about 1 second
 python3 pair_examples.py                                               # about 1 second
+python3 pair_entropy_check.py                                          # under 1 second
 python3 local_tools_check.py                                           # a few seconds
 ```

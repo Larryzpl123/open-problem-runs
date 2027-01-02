@@ -1,6 +1,6 @@
 # Pairs of points missed by few members
 
-[← Breadth at most 3](README.md)
+[← Breadth at most 3](README.md) · [Every pair is missed by a power of N](pair_entropy.md)
 
 **Partial result, 2 January 2027. Frankl's conjecture for breadth at most 3 is still open, and this note does not settle it. No mathematician has checked the proofs.**
 
